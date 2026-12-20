@@ -59,6 +59,7 @@ const App = (function () {
             allows: State.allows,
             legacyFramePalette: State.section('token_palettes'),
             recolorFrame: Recolor.applyPalette,
+            loadImage: Portrait.loadImage,
             change: function (field, value) {
                 if (!Config.tokenFields.includes(field) || !Number.isInteger(value) ||
                     !State.allows(field, value) || State.selection[field] === value) return;

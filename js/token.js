@@ -140,13 +140,8 @@ window.TokenEditor = (function () {
   }
 
   async function loadImage(file) {
-    const image = new Image();
-    image.src = baseFolder + encodeURIComponent(file);
-    try {
-      await image.decode();
-    } catch {
-      throw new Error(file);
-    }
+    const image = await bindings.loadImage(baseFolder + encodeURIComponent(file));
+    if (!image) throw new Error(file);
     return image;
   }
 
@@ -312,7 +307,7 @@ window.TokenEditor = (function () {
     baseNumber.value = id;
     if (listState === 'ready') {
       baseSelect.value = String(id);
-      if (id !== selectedBase) {
+      if (id !== selectedBase || assets?.errorFile) {
         selectBase(id);
         return;
       }

@@ -25,6 +25,7 @@ const Random = (function () {
     // ---- Части лица ------------------------------------------------------------
     // Выбирается только из допустимых номеров (key_schema), которые есть в базе.
     function item(category, forNewPortrait = false) {
+        if (category === Config.shadow.field && Config.shadow.enabled === false) return;
         const fields = Config.itemGroups[category] || [category];
         fields.forEach(function (field) {
             const list = State.choices(field);
@@ -43,6 +44,7 @@ const Random = (function () {
     // Цвета выбираются только из допустимых номеров (key_schema) каждого канала.
     // NEW включает и вариант «без цвета», если он предусмотрен в палитре.
     function colors(group, forNewPortrait = false) {
+        if (group === Config.contour.field && Config.contour.enabled === false) return;
         const sel = State.selection;
         const channels = State.channelsOfGroup(group);
         const main = channels.find(function (c) { return c.main; });

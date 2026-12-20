@@ -42,12 +42,15 @@ const Portrait = (function () {
     const imageCache = new Map();       // путь → обещание картинки (чтобы не грузить файлы заново)
     const IMAGE_CACHE_LIMIT = 500;
     const reportedMissing = new Set();
+    let catalogReady;
 
-    let drawCounter = 0;                // номер последней отрисовки
+    let drawing = false;
+    let drawPending = false;
     let lastDraw = Promise.resolve();
 
     // ---- Подключение холста -----------------------------------------------------
     function init(canvasElement) {
+        catalogReady = readImageCatalog();  // одновременно с загрузкой database.json
         canvas = canvasElement;
         canvas.width = Config.canvas.width;
         canvas.height = Config.canvas.height;
@@ -77,14 +80,18 @@ const Portrait = (function () {
     }
 
     // ---- Адрес картинки ----------------------------------------------------------
+    function imageFolder() {
+        const folder = String(Config.imagesFolder || '').trim();
+        return folder && !folder.endsWith('/') ? folder + '/' : folder;
+    }
+
     // В database.json путь можно писать без папки: «nose_01.png» → «elements/nose_01.png».
     // Путь, который уже начинается с этой папки, и полные адреса (http://…, data:…, /…) не меняются.
     function imagePath(path) {
         if (!path) return path;
 
-        let folder = String(Config.imagesFolder || '').trim();
+        const folder = imageFolder();
         if (!folder) return path;
-        if (folder.slice(-1) !== '/') folder += '/';
 
         const clean = String(path).replace(/^\.\//, '');
         if (/^([a-z][a-z0-9+.-]*:|\/)/i.test(clean)) return clean;
@@ -267,23 +274,59 @@ const Portrait = (function () {
     }
 
     // ---- Загрузка картинок ---------------------------------------------------------
-    // Все картинки (слои, зубы, маска рта, заглушка) загружаются только здесь,
-    // поэтому папка Config.imagesFolder подставляется тоже только здесь.
-    function loadImage(path) {
-        const url = imagePath(path);
-        if (imageCache.has(url)) return imageCache.get(url);
+    // В каталоге лежат имена файлов и пути к ним внутри elements/, с учётом регистра.
+    async function readImageCatalog() {
+        const file = Config.imageCatalogFile;
+        const folder = imageFolder();
+        if (!file || !folder) return null;
+        try {
+            const response = await fetch(file, { cache: 'no-cache' });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const paths = await response.json();
+            if (!Array.isArray(paths) || !paths.length || !paths.every(function (path) {
+                return typeof path === 'string' && /\.png$/i.test(path) && !path.startsWith('/') &&
+                    !path.includes('\\') && !path.split('/').includes('..');
+            })) throw new Error('ожидается непустой список относительных путей PNG');
+            return { root: new URL(folder, document.baseURI), files: new Set(paths) };
+        } catch (error) {
+            console.warn('Не удалось прочитать ' + file + '. Загружаем картинки напрямую.', error);
+            return null;
+        }
+    }
 
+    // Адрес сайта может содержать имя репозитория. Внешние адреса каталог не ограничивает.
+    function inCatalog(catalog, url) {
+        if (!catalog) return true;
+        const full = new URL(url, document.baseURI);
+        if (!full.href.startsWith(catalog.root.href) || !/\.png$/i.test(full.pathname)) return true;
+        const path = full.pathname.slice(catalog.root.pathname.length);
+        try { return catalog.files.has(decodeURIComponent(path)); }
+        catch { return catalog.files.has(path); }
+    }
+
+    // Портрет и токен используют общий каталог и общий кеш. Одновременные запросы
+    // одного файла ждут одну загрузку. После сбоя следующая отрисовка запросит его снова.
+    async function loadImage(path) {
+        const url = imagePath(path);
+        if (!url) return null;
+        const catalog = await catalogReady;
+        if (imageCache.has(url)) return imageCache.get(url);
+        if (!inCatalog(catalog, url)) return null;
+
+        const img = new Image();
         const promise = new Promise(function (resolve) {
-            const img = new Image();
             img.onload = function () { resolve(img); };
-            img.onerror = function () { resolve(null); };
-            img.src = url;
+            img.onerror = function () {
+                if (imageCache.get(url) === promise) imageCache.delete(url);
+                resolve(null);
+            };
         });
 
         imageCache.set(url, promise);
         if (imageCache.size > IMAGE_CACHE_LIMIT) {
             imageCache.delete(imageCache.keys().next().value);   // выбросить самую старую
         }
+        img.src = url;
         return promise;
     }
 
@@ -532,22 +575,45 @@ const Portrait = (function () {
     }
 
     // ---- Главная функция -------------------------------------------------------------
+    // История и ключ меняются при каждом действии. Пока идёт сборка, достаточно
+    // запомнить, что нужна ещё одна. Она возьмёт последний выбор из State.selection.
     function draw() {
         if (!State.database || !ctx) return Promise.resolve();
 
-        const myNumber = ++drawCounter;
         canvas.removeAttribute('data-rendered');
+        drawPending = true;
+        if (!drawing) {
+            drawing = true;
+            // SAVE ждёт одно и то же обещание до завершения всей серии.
+            lastDraw = Promise.resolve().then(drawLatest);
+        }
+        return lastDraw;
+    }
 
-        // Сообщаем dev-инспектору, что портрет сейчас перерисуется
+    async function drawLatest() {
+        try {
+            while (drawPending) {
+                drawPending = false;
+                await drawOne();
+            }
+        } finally {
+            drawing = false;
+        }
+    }
+
+    async function drawOne() {
+        // Токен дождётся portrait:rendered перед обновлением и сохранением.
         document.dispatchEvent(new CustomEvent('portrait:draw'));
 
         // Что рисовать и какими цветами — фиксируем сразу, в момент вызова.
         // Если фона нет (выключен или выбран номер 0), его картинки даже не загружаются.
         const withBackground = backgroundVisible();
         const colorSnapshot = Recolor.snapshot();
-        const contour = State.find(Config.contour.field, State.selection[Config.contour.field]);
+        const contour = Config.contour.enabled === false ? null :
+            State.find(Config.contour.field, State.selection[Config.contour.field]);
         const contourColor = contour && contour.id !== 0 ? contour.colors[0] : null;
-        const shadowOpacity = Math.max(0, Math.min(100, Number(State.selection[Config.shadow.field]) || 0)) / 100;
+        const shadowOpacity = Config.shadow.enabled === false ? 0 :
+            Math.max(0, Math.min(100, Number(State.selection[Config.shadow.field]) || 0)) / 100;
         const assemblyContext = Assembly.context();
         const loading = Config.renderOrder.map(function (layerKey) {
             if (layerKey === 'titleplate') return null;
@@ -561,15 +627,13 @@ const Portrait = (function () {
         const captionLoading = Titleplate.prepare(captionSnapshot, loadImage, canvas.width, canvas.height);
         const lightLoading = loadLight(assemblyContext);
         const maskLoading = Censorship.loadMasks(assemblyContext, loadImage, canvas.width, canvas.height);
-        lastDraw = Promise.all([Promise.all(loading), lightLoading, maskLoading, captionLoading]).then(function (result) {
-            const [loadedLayers, lightLayers, masks, caption] = result;
-            // Если за это время запросили более новую отрисовку — эта уже устарела
-            if (myNumber !== drawCounter) return;
-            compose(loadedLayers, colorSnapshot, withBackground, contourColor, shadowOpacity, lightLayers, masks, caption);
-            canvas.setAttribute('data-rendered', '');
-            canvas.dispatchEvent(new Event('portrait:rendered'));
-        });
-        return lastDraw;
+        const [loadedLayers, lightLayers, masks, caption] = await Promise.all([
+            Promise.all(loading), lightLoading, maskLoading, captionLoading
+        ]);
+        if (drawPending) return;   // устаревшую сборку не показываем
+        compose(loadedLayers, colorSnapshot, withBackground, contourColor, shadowOpacity, lightLayers, masks, caption);
+        canvas.setAttribute('data-rendered', '');
+        canvas.dispatchEvent(new Event('portrait:rendered'));
     }
 
     function ready() {
@@ -592,6 +656,7 @@ const Portrait = (function () {
         ready: ready,
         setBackground: setBackground,
         imagePath: imagePath,
+        loadImage: loadImage,
         hiddenLayers: hiddenLayers,
         layerFile: layerFile
     };

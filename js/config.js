@@ -50,6 +50,8 @@ const Config = (function () {
         // Это касается всех файлов из базы (слои, зубы, маска рта, костюм …).
         // Пустая строка '' — ничего не добавлять, тогда в базе нужны полные пути.
         imagesFolder: 'elements/',
+        // Пути PNG относительно elements/. После изменения набора файлов запусти Update-Images.cmd.
+        imageCatalogFile: 'images.json',
         // Пустая картинка-заглушка для отсутствующих файлов. Лежит в папке с картинками;
         // если imagesFolder пустой, впишите сюда полный путь (например, 'elements/null.png').
         nullImage: 'null.png',
@@ -72,12 +74,13 @@ const Config = (function () {
         // ---------------------------------------------------------------------
         background: { enabled: true, color: '#2c2c2c', layers: ['background'], field: 'background' },
 
+        // Каждый эффект можно вернуть отдельно через enabled: true. Поля ключа сохраняются.
         // Одноимённые маски контура лежат в contour/ внутри imagesFolder. Номер 0 выключает контур.
-        contour: { field: 'contour_color', folder: 'contour/' },
+        contour: { enabled: false, field: 'contour_color', folder: 'contour/' },
 
         // Тень: белое убирается после сборки; тёмное накладывается в пределах
         // портрета с непрозрачностью 0–100%, записанной в ключе.
-        shadow: { field: 'shadow_opacity', folder: 'shadow/', color: '#18191a' },
+        shadow: { enabled: false, field: 'shadow_opacity', folder: 'shadow/', color: '#18191a' },
 
         // Слои головы: вариант с hide_layers: "all" скрывает именно их.
         // Шея относится к телу; helmet_back/medium/base здесь не перечислены.
@@ -107,13 +110,14 @@ const Config = (function () {
         // Значения при открытии страницы, в том числе при восстановлении ключа.
         startup: { head: 0, chest: 0, light_enabled: 1, contour_color: 0, titleplate: 0 },
 
-        // Значения по умолчанию для связок, подбородка, текста и токена.
+        // Значения по умолчанию для связок, подбородка, тени, текста и токена.
         defaults: {
             ...TOKEN_DEFAULTS,
             link_eyes: true,
             link_hair: true,
             link_teeth: true,
             chin: 1,
+            shadow_opacity: 0,
             title: ''
         },
 

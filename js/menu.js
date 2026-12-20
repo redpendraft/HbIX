@@ -170,6 +170,12 @@ const Menu = (function () {
     function init(changeCallback) {
         onChange = changeCallback;
 
+        // Firefox может восстановить галочки без значений прошлого портрета.
+        // Сначала берём отметки из HTML, затем bindCategory применит Config.startup.
+        document.querySelectorAll('input[id^="lock-"], input[id^="zero-"], input[id^="link_"]').forEach(function (box) {
+            box.checked = box.defaultChecked;
+        });
+
         Config.categories.forEach(bindCategory);
         bindDice();
         bindChin();

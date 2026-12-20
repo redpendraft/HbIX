@@ -1,0 +1,52 @@
+[
+  {
+    "path": "menuimg/generator_help_00.png",
+    "text": "1. Кнопка NEW генерирует новый портрет. 2. Кнопка SAVE сохраняет PNG-изображение текущего портрета.",
+    "text_en": "1. The NEW button generates a new portrait. 2. The SAVE button saves the current portrait as a PNG image."
+  },
+  {
+    "path": "menuimg/generator_help_01.png",
+    "text": "Есть кнопки ОТМЕНЫ и ПОВТОРА, запоминающие до 40 изменений ключа.",
+    "text_en": "The UNDO and REDO buttons keep track of up to 40 changes to the portrait numerical key."
+  },
+  {
+    "path": "menuimg/generator_help_02.png",
+    "text": "Здесь ключ твоего портрета, его можно скопировать, нажав на специальную кнопку справа. Ранее сохранённый ключ можно вставить в поле ключа (и нажать ENTER) и получить портрет. Этот же ключ будет названием PNG-изображения, которое ты скачаешь, нажав на SAVE.",
+    "text_en": "This is your portrait key. You can copy it using the button on the right. Paste a previously saved key into this field and press ENTER to restore its portrait. The same key will be used as the filename of the PNG image you download if you click SAVE."
+  },
+  {
+    "path": "menuimg/generator_help_03.png",
+    "text": "Нажатие на кубик (🎲) выбирает случайный вариант конкретного элемента.",
+    "text_en": "Clicking the dice button (🎲) selects a random variant of that particular element."
+  },
+  {
+    "path": "menuimg/generator_help_04.png",
+    "text": "Замок (🔒) блокирует текущее значение элемента. При активном замке текущее значение элемента не изменится, если генерировать портрет через NEW.",
+    "text_en": "The lock button (🔒) locks the current value of an element. While the lock is active, the element will remain unchanged when you generate a new portrait using NEW."
+  },
+  {
+    "path": "menuimg/generator_help_05.png",
+    "text": "Меню вышло длинным, но оно поделено на блоки. Вверху есть панель, через которую можно быстро переместиться к нужному блоку.",
+    "text_en": "The interface turned out quite big, but it's divided into sections. You can use the navigation bar at the top to quickly jump to the section you need. Or you can use mouse scrolling."
+  },
+  {
+    "path": "menuimg/generator_help_06.png",
+    "text": "Например, строка с выбором фона находится в самом низу, в блоке ПРОЧЕЕ. Нажав на ПРОЧЕЕ в верхней панели, мы перемещаемся к нужной нам строке.",
+    "text_en": "For example, the background selector is located at the very bottom, in the OTHER section. Clicking OTHER in the navigation bar takes you straight to this section."
+  },
+  {
+    "path": "menuimg/generator_help_08.png",
+    "text": "Рядом с некоторыми цветами может быть кнопка «X» — она означает, что цвета связаны и цвет вторичного элемента выбирается по цвету основного. Пример 1: цвет левого зрачка по цвету правого. Если её отжать, она превратится в «II», и тогда цвета можно будет выбирать отдельно. Пример 2: среди белых зубов будут зубы золотые.",
+    "text_en": "Some color selectors have an «X» button next to them. This means the colors are linked, and the secondary element's color is determined by the primary one. Example 1: the left pupil matches the color of the right pupil. Clicking the button changes it to «II», allowing you to select the colors independently. Example 2: you can have a few gold teeth among white ones."
+  },
+  {
+    "path": "menuimg/generator_help_09.png",
+    "text": "Некоторые элементы можно совсем отключить, выставив 0 в ячейке или нажав на кнопку ⭕. При нажатии она станет ❌, и сразу же выставится замок, закрепляющий нулевое значение элемента.",
+    "text_en": "Some elements can be disabled entirely by setting their value to 0 or clicking the ⭕ button. The button will change to ❌, and the lock will automatically activate to keep the element's value at zero. Example 1 (in the image above): the mustache is turned off for this character."
+  },
+  {
+    "path": "menuimg/generator_help_07.png",
+    "text": "Обрати внимание! Некоторые плашки цвета помечаются крестом. Это значит, что конкретного цвета нет в выбранном варианте элемента.",
+    "text_en": "Please note! Some color swatches are marked with a cross. This means that the corresponding color is not used by the respective element."
+  }
+]

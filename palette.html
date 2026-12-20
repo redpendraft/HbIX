@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Автоматический Инспектор Палитр + Референсы</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background-color: #141414;
+            color: #dcdcdc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 30px;
+        }
+        header {
+            max-width: 1200px;
+            margin: 0 auto 30px auto;
+            border-bottom: 1px solid #2a2a2a;
+            padding-bottom: 15px;
+        }
+        h1 { margin: 0 0 8px 0; color: #fff; font-size: 22px; letter-spacing: 0.5px; }
+        p { margin: 0; color: #777; font-size: 13px; }
+        .error-msg {
+            background: #421c1c;
+            color: #ff9999;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #6b2d2d;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .category {
+            background: #1b1b1b;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #262626;
+        }
+        .category-title {
+            margin: 0 0 15px 0;
+            font-size: 16px;
+            color: #ffb74d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 3px solid #ffb74d;
+            padding-left: 10px;
+        }
+        .palette-row {
+            display: table;
+            width: 100%;
+            margin-bottom: 10px;
+            background: #222;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+        }
+        .palette-row.is-reference {
+            background: #1f252e;
+            border: 1px solid #344256;
+        }
+        .palette-row:last-child { margin-bottom: 0; }
+
+        .palette-info {
+            display: table-cell;
+            width: 180px;
+            padding: 10px 15px;
+            vertical-align: middle;
+            font-size: 13px;
+            background: #262626;
+            border-right: 1px solid #2a2a2a;
+        }
+        .palette-row.is-reference .palette-info {
+            background: #252e3b;
+            border-right: 1px solid #344256;
+        }
+        .palette-info .id { color: #666; font-size: 11px; font-family: monospace; }
+        .palette-row.is-reference .palette-info .id { color: #5c789a; font-weight: bold; }
+        .palette-info .name { color: #fff; font-weight: 500; margin-top: 2px; }
+
+        .colors-container { display: table-cell; vertical-align: middle; padding: 0; }
+        .colors-grid { display: block; font-size: 0; }
+
+        .color-block {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            position: relative;
+            cursor: pointer;
+        }
+        .color-block:hover {
+            transform: scale(1.12);
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(0,0,0,0.7);
+        }
+
+        /* Стили для подсветки дубликатов в референсах */
+        .color-block.is-duplicate {
+            outline: 2px dashed #ff4444;
+            outline-offset: -3px;
+        }
+        .color-block.is-duplicate::after {
+            content: "⚠️";
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            font-size: 10px;
+            line-height: 1;
+            z-index: 2;
+        }
+
+        .color-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #000;
+            color: #fff;
+            padding: 4px 6px;
+            font-size: 10px;
+            border-radius: 3px;
+            white-space: nowrap;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.1s ease;
+            pointer-events: none;
+            margin-bottom: 6px;
+            z-index: 100;
+            font-family: monospace;
+            border: 1px solid #333;
+            letter-spacing: 0.5px;
+        }
+        .color-block:hover .color-tooltip { visibility: visible; opacity: 1; }
+
+        /* Изменение цвета подсказки для дубликатов */
+        .color-block.is-duplicate .color-tooltip {
+            background: #421c1c;
+            border-color: #ff4444;
+            color: #ff9999;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Динамический инспектор палитр</h1>
+    <p>Авто-импорт из <strong>database.json</strong>. Ключи "*_palettes". Референсы подсвечены синеватым. <span style="color: #ff6b6b; font-weight: bold;">⚠️ Пунктиром выделены дубликаты среди оригинальных цветов.</span></p>
+</header>
+
+<div class="container">
+    <div id="error" class="error-msg"></div>
+    <div id="main-container"></div>
+</div>
+
+<script>
+    const titlesRu = {
+        "skin_palettes": "Палитры Кожи",
+        "iris_palettes": "Палитры Радужки Глаз",
+        "beard_palettes": "Палитры Волос и Бороды",
+        "helmet_palettes": "Палитры Экипировки / Шлемов"
+    };
+
+    const container = document.getElementById('main-container');
+    const errorContainer = document.getElementById('error');
+
+    // Функция создания строки с цветами (универсальная для референсов и обычных элементов)
+    function createPaletteRow(title, name, colors, isReference = false, duplicateColorsSet = new Set()) {
+        const row = document.createElement('div');
+        row.className = `palette-row ${isReference ? 'is-reference' : ''}`;
+
+        const info = document.createElement('div');
+        info.className = 'palette-info';
+        info.innerHTML = `<div class="id">${title}</div><div class="name">${name}</div>`;
+        row.appendChild(info);
+
+        const colorsContainer = document.createElement('div');
+        colorsContainer.className = 'colors-container';
+
+        const colorsGrid = document.createElement('div');
+        colorsGrid.className = 'colors-grid';
+
+        colors.forEach(color => {
+            const block = document.createElement('div');
+            block.className = 'color-block';
+            block.style.backgroundColor = color;
+
+            const normalizedColor = color.toLowerCase().trim();
+
+            // Если это строка референса и этот цвет признан дубликатом внутри категории
+            if (isReference && duplicateColorsSet.has(normalizedColor)) {
+                block.classList.add('is-duplicate');
+            }
+
+            const tooltip = document.createElement('div');
+            tooltip.className = 'color-tooltip';
+
+            if (block.classList.contains('is-duplicate')) {
+                tooltip.innerText = `${color.toUpperCase()} [ДУБЛИКАТ РЕФЕРЕНСА]`;
+            } else {
+                tooltip.innerText = color.toUpperCase();
+            }
+
+            block.appendChild(tooltip);
+            colorsGrid.appendChild(block);
+        });
+
+        colorsContainer.appendChild(colorsGrid);
+        row.appendChild(colorsContainer);
+        return row;
+    }
+
+    function renderPalettes(database) {
+        container.innerHTML = '';
+
+        for (const key in database) {
+            if (database.hasOwnProperty(key) && key.endsWith('_palettes')) {
+                const categoryData = database[key];
+
+                const catDiv = document.createElement('div');
+                catDiv.className = 'category';
+
+                const catTitle = document.createElement('h2');
+                catTitle.className = 'category-title';
+                catTitle.innerText = titlesRu[key] || key;
+                catDiv.appendChild(catTitle);
+
+                // --- ШАГ 1: Поиск дубликатов среди всех референсов этой категории ---
+                const allRefColors = [];
+                const duplicateColors = new Set();
+                const seenColors = new Set();
+
+                for (const subKey in categoryData) {
+                    if (categoryData.hasOwnProperty(subKey) && subKey.startsWith('reference')) {
+                        const colorsArray = categoryData[subKey];
+                        if (Array.isArray(colorsArray)) {
+                            colorsArray.forEach(c => {
+                                const norm = c.toLowerCase().trim();
+                                if (seenColors.has(norm)) {
+                                    duplicateColors.add(norm);
+                                } else {
+                                    seenColors.add(norm);
+                                }
+                            });
+                        }
+                    }
+                }
+                // -----------------------------------------------------------------
+
+                let hasContent = false;
+
+                // 2. ВЫВОДИМ РЕФЕРЕНСЫ
+                for (const subKey in categoryData) {
+                    if (categoryData.hasOwnProperty(subKey) && subKey.startsWith('reference')) {
+                        const refColors = categoryData[subKey];
+                        if (Array.isArray(refColors) && refColors.length > 0) {
+                            const label = subKey.replace('_', ' ').toUpperCase();
+                            // Передаем сет найденных дубликатов
+                            const refRow = createPaletteRow(label, 'Оригинал / Сетка', refColors, true, duplicateColors);
+                            catDiv.appendChild(refRow);
+                            hasContent = true;
+                        }
+                    }
+                }
+
+                // 3. ВЫВОДИМ ОБЫЧНЫЕ ЦВЕТА ИЗ МАССИВА ITEMS
+                if (categoryData.items && categoryData.items.length > 0) {
+                    categoryData.items.forEach(item => {
+                        const itemRow = createPaletteRow(`ID: ${item.id}`, item.name || '—', item.colors, false);
+                        catDiv.appendChild(itemRow);
+                        hasContent = true;
+                    });
+                }
+
+                if (hasContent) {
+                    container.appendChild(catDiv);
+                }
+            }
+        }
+    }
+
+    fetch('database.json')
+        .then(response => {
+            if (!response.ok) throw new Error(`Статус: ${response.status}`);
+            return response.json();
+        })
+        .then(data => renderPalettes(data))
+        .catch(error => {
+            errorContainer.style.display = 'block';
+            errorContainer.innerText = `Ошибка загрузки файла базы данных: ${error.message}. Запустите страницу через Live Server / локальный сервер.`;
+        });
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+.custom-select-dropdown.open {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: var(--dropdown-room-width, calc(100vw - 16px));
+  max-height: min(300px, var(--dropdown-room-height, 300px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.name-select .custom-select-dropdown.open {
+  min-width: min(var(--dropdown-anchor-width, 0px), var(--dropdown-room-width, 100vw), 420px);
+  max-width: min(420px, var(--dropdown-room-width, 100vw));
+}
+
+.custom-select-dropdown.open > .custom-select-option {
+  flex: 0 0 auto;
+}
+
+.custom-select-dropdown.palette-dropdown {
+  width: 176px;
+  padding: 5px;
+  border: 1px solid #5c4b44;
+  border-radius: 3px;
+  box-shadow: 0 5px 16px rgb(0 0 0 / 45%);
+}
+
+.custom-select-dropdown.palette-dropdown-skin {
+  width: 208px;
+}
+
+.custom-select-dropdown.palette-dropdown-grid {
+  width: 248px;
+}
+
+.palette-dropdown-grid.open {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 5px;
+}
+
+.palette-dropdown > .custom-select-option {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+.palette-dropdown > .custom-select-option:hover {
+  outline: none;
+  border-color: #a98e7b;
+}
+
+.palette-dropdown > .custom-select-option.is-selected {
+  border-color: #e7c59b;
+}
+
+.palette-dropdown > .palette-preview {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 6px;
+  background: #262120;
+  color: #f4e8df;
+  font-size: 12px;
+  font-style: normal;
+  text-align: left;
+}
+
+.palette-dropdown-grid > .palette-preview {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  height: auto;
+  padding: 5px;
+}
+
+.palette-strip {
+  display: flex;
+  flex: 0 0 28px;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.palette-dropdown-grid .palette-strip {
+  flex: none;
+  height: 18px;
+}
+
+.palette-strip > span {
+  flex: 1;
+}
+
+.palette-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

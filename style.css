@@ -1,0 +1,1225 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&display=swap');
+
+body {
+    background-color: #181818 !important;
+    color: #c1a78e;
+    font-family: "Montserrat";
+    margin: 0;
+    overflow: hidden;
+}
+/* //////////////////////////////////////////////////////////////////////////////// */
+.all {
+  display: grid;
+  grid-template-columns: minmax(320px, 640px) 640px minmax(280px, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: auto hidden;
+}
+/* //////////////////////////////////////////////////////////////////////////////// */
+#portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  background: repeating-conic-gradient(rgb(41, 38, 37) 0deg, rgb(41, 38, 37) 25%, rgb(32, 30, 30) 0deg, rgb(32, 30, 30) 50%) 0px 0px / 16px 16px;
+}
+
+.portrait-workspace {
+  position: relative;
+  isolation: isolate;
+}
+
+.generator-help-toggle,
+.generator-help-navigation button {
+  min-height: 30px;
+  border: 1px solid #705050;
+  background-color: #262626;
+  color: #c1a78e;
+  cursor: pointer;
+  font: 600 13px "Montserrat", sans-serif;
+}
+
+.generator-help-toggle {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 0 10px;
+}
+
+.generator-help-toggle:is(:hover, [aria-expanded="true"]),
+.generator-help-navigation button:enabled:hover {
+  background-color: #c1a78e;
+  color: #181818;
+}
+
+.generator-help-toggle:focus-visible,
+.generator-help-navigation button:focus-visible {
+  outline: 2px solid #c1a78e;
+  outline-offset: 2px;
+}
+
+.generator-help {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 52px 12px 12px;
+  border: 1px solid #705050;
+  background-color: #181818;
+  color: #c1a78e;
+}
+
+.generator-help[hidden],
+.generator-help [hidden] {
+  display: none;
+}
+
+.generator-help-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-color: #705050 #181818;
+}
+
+.generator-help-slide {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.generator-help-slide img {
+  display: block;
+  justify-self: center;
+  max-width: 100%;
+  max-height: 64vh;
+  max-height: 64dvh;
+  object-fit: contain;
+}
+
+.generator-help-slide figcaption,
+.generator-help-status {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #705050;
+  background-color: #262626;
+  font: 500 14px / 1.5 "Montserrat", sans-serif;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.generator-help-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font: 600 13px "Montserrat", sans-serif;
+}
+
+.generator-help-navigation button {
+  width: 36px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.generator-help-navigation button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  color: #ffffff;
+  background-color: #181818;
+}
+.token-workspace {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-left: 1px solid #705050;
+}
+/* //////////////////////////////////////////////////////////////////////////////// */
+.menu-toolbar {
+  position: relative;
+  flex: none;
+  z-index: 20;
+  background-color: #181818;
+}
+.toolbar-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 16px 4px;
+}
+.heading {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+}
+.heading img {
+  display: block;
+}
+.language-switch {
+  position: absolute;
+  /* top: 2px; */
+  right: -16px;
+  z-index: 1;
+  padding: 4px 4px;
+  border: none;
+  /* border-radius: 3px; */
+  background: #181818;
+  color: #705050;
+  font: 600 11px / 1 "Montserrat", sans-serif;
+  cursor: pointer;
+}
+.language-switch[aria-pressed="false"] [lang="ru"],
+.language-switch[aria-pressed="true"] [lang="en"] {
+  color: #c1a78e;
+}
+.language-switch:hover,
+.language-switch:focus-visible {
+  border-color: #ba9d79;
+}
+.language-switch:focus-visible {
+  outline: 2px solid #ba9d79;
+  outline-offset: 0;
+}
+html[lang="en"] .menu-label {
+  font-size: 13px;
+}
+.keyline {
+  color: #c1a78e;
+  display: grid;
+  text-align: center;
+  align-items: center;
+  gap: 4px;
+  grid-template-columns: 64px 30px 30px minmax(0, 1fr) 30px 64px;
+}
+#btn-copy {
+  font-size: 18px;
+  cursor: pointer;
+}
+.key-copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.menu-navigation {
+  display: flex;
+  gap: 4px;
+}
+.menu-navigation button {
+  flex: 1 1 auto;
+  min-height: 30px;
+  padding: 0 7px;
+  border: 1px solid #705050;
+  background-color: #262626;
+  color: #c1a78e;
+  font: 600 13px "Montserrat", sans-serif;
+  cursor: pointer;
+}
+.menu-navigation button:hover {
+  background-color: #c1a78e;
+  color: #181818;
+}
+.menu-navigation button:focus-visible,
+#btn-copy:focus-visible {
+  outline: 2px solid #c1a78e;
+  outline-offset: -2px;
+}
+.menu-scroll {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #705050 #181818;
+}
+
+@supports selector(::-webkit-scrollbar-thumb) {
+  .menu-scroll {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  .menu-scroll::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  .menu-scroll::-webkit-scrollbar-track {
+    background: #181818;
+  }
+
+  .menu-scroll::-webkit-scrollbar-thumb {
+    background: #705050;
+    border-radius: 0;
+  }
+}
+
+:is(.menu-scroll, .token-editor) input[type="number"]::-webkit-inner-spin-button {
+  --chevron-color: #C1A78E;
+  --slash: linear-gradient(135deg, transparent 40%, var(--chevron-color) 40% 60%, transparent 60%);
+  --backslash: linear-gradient(45deg, transparent 40%, var(--chevron-color) 40% 60%, transparent 60%);
+
+  appearance: none;
+  display: block;
+  width: 16px;
+  height: 24px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  background:
+    var(--slash) 4px 4px / 4px 4px no-repeat,
+    var(--backslash) 8px 4px / 4px 4px no-repeat,
+    var(--backslash) 4px 16px / 4px 4px no-repeat,
+    var(--slash) 8px 16px / 4px 4px no-repeat;
+}
+:is(.menu-scroll, .token-editor) input[type="number"]:focus::-webkit-inner-spin-button {
+  --chevron-color: #262626;
+}
+
+:is(.menu-scroll, .token-editor) input[type="number"]:hover::-webkit-inner-spin-button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menu {
+  color: #c1a78e;
+  --menu-width: 608px;
+  width: var(--menu-width);
+  margin: 0 0 12px;
+  /* При широкой системной полосе прокрутки уменьшается отступ слева. */
+  margin-inline-start: clamp(0px, 100% - var(--menu-width), 16px);
+  text-align: right;
+}
+.menu[open]:last-child {
+  /* Даёт последнему разделу подняться под верхнюю панель при переходе. */
+  min-height: 100%;
+  margin-bottom: 0;
+}
+.menu-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 0 4px;
+  border-bottom: 1px solid #705050;
+  color: #c1a78e;
+  text-align: left;
+  font: 800 18px "Montserrat";
+  cursor: pointer;
+  list-style: none;
+}
+.menu-section-title::-webkit-details-marker {
+  display: none;
+}
+.menu-section-title > h2 {
+  margin: 0;
+  font: inherit;
+}
+.menu-section-title::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  flex: 0 0 24px;
+  height: 22px;
+  font: 600 16px / 1 "Montserrat", sans-serif;
+}
+.menu[open] > .menu-section-title::after {
+  content: "−";
+}
+.menu-section-title:hover::after,
+.menu-section-title:focus-visible::after {
+  background-color: #c1a78e;
+  color: #181818;
+}
+.menu-section-title:focus-visible {
+  outline: 2px solid #c1a78e;
+  outline-offset: -2px;
+}
+.menu-section-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+}
+/* //////////////////////////////////////////////////////////////////////////////// */
+.line {
+  font-family: "Montserrat";
+  font-size: 14;
+  margin: 4px 0px 0px 0px;
+  height: 30px;
+  display: grid;
+  grid-template-columns: 100px 65px 215px auto auto;
+  align-items: center;
+}
+
+input {
+  width: 64px;
+  height: 30px;
+  font-family: "Montserrat";
+  font-size: 18px;
+  background-color: #262626;
+  color: #c1a78e;
+  font-weight: bold;
+  text-align: center;
+  border: 1px solid #705050;
+}
+input:focus {
+    outline: none;
+    color: #262626;
+    background-color: #c1a78e;
+}
+/*
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    appearance: none;
+} */
+
+/* /// НАЗВАНИЯ: выпадающие списки ///////////////////////////////////////////////////////
+   Брови, челюсть, рот, серьги, метки, причёска, усы, борода, шлем, фон.
+   Закрытый список выглядит как прежнее поле с названием, открытый — как списки цветов.
+   Сами списки строит js/menu-names.js, а ширина каждого задаётся ниже классами name… */
+.name-select {
+  width: 100% !important;
+  position: relative;
+  height: 30px;
+  margin: 0px;
+  font-family: "Montserrat";
+  font-size: 14px;
+  user-select: none;
+}
+/* Кнопка (то, что видно, пока список закрыт) */
+.name-select .custom-select-trigger {
+  position: relative;
+  box-sizing: border-box;
+  height: 30px;
+  line-height: 30px;
+  padding: 0px 10px 0px 10px;
+  /* padding: 0px calc(100% - var(--free, 100%) + 28px) 0px 10px; */
+  background: #705050;
+  color: #181818;
+  font-style: normal;
+  font-weight: 500;
+  text-align: left;
+  text-transform: uppercase;
+}
+.name-select .custom-select-trigger:focus {
+  outline: none;
+}
+.name-select .custom-select-trigger:hover,
+.name-select .custom-select-trigger:focus-visible,
+.name-select.is-open .custom-select-trigger {
+  background: #c1a78e;
+}
+/* Стрелка справа: «вниз», а пока список открыт — «вверх» */
+.name-select .custom-select-trigger::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: calc(100% - var(--free, 100%) + 10px);
+  border: 5px solid transparent;
+  border-top-color: #181818;
+}
+.name-select.is-open .custom-select-trigger::after {
+  top: 7px;
+  border-top-color: transparent;
+  border-bottom-color: #181818;
+}
+/* В строках «брови», «волосы», «усы», «борода» кнопка цвета лежит поверх правого края поля
+   (так было и раньше). --free — ширина поля до этой кнопки: текст и стрелка остаются в ней. */
+.linelongthree .name-select {
+  /* --free: 336px;*/
+}
+.line_hair .name-select {
+  /* --free: 166px;*/
+}
+/* Кнопки «ноль» и замки лежат поверх полей названий (в строках усов и бороды поле заходит под кнопку «ноль») */
+.lock-wrapper,
+.lock-wrapper-iris {
+  position: relative;
+}
+/* Сам список: по ширине самого длинного названия, но не уже кнопки и не шире 420px */
+.name-select .custom-select-dropdown {
+  box-sizing: border-box;
+  right: auto;
+  min-width: 100%;
+  width: max-content;
+  max-width: 420px;
+  scrollbar-width: thin;
+  scrollbar-color: #705050 #1a1a1a;
+}
+.name-select .custom-select-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0px 16px 0px 10px;
+  font-style: normal;
+  text-transform: uppercase;
+}
+.name-select .name-num {
+  flex: none;
+  min-width: 3ch;
+  color: #c1a78e;
+  font-variant-numeric: tabular-nums;
+}
+.name-select .name-text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* Выбранный сейчас вариант и вариант под клавиатурным курсором */
+.name-select .custom-select-option.is-selected {
+  background: #705050;
+  color: #181818;
+}
+.name-select .custom-select-option.is-selected .name-num {
+  color: #181818;
+}
+.name-select .custom-select-option.is-active {
+  outline: 2px solid #fff;
+}
+/* Ширина списков: в тех же размерах, что были у полей с названиями */
+.name-select.name {
+  width: 215px;
+}
+
+/* /// ЛИНИЯ Борода, Шлем /////////////////////////////////////////////////////////////// */
+.name-select.namelong {
+  width: 336px;
+}
+.menuline {
+  font-family: "Montserrat";
+  font-size: 14;
+  display: grid;
+  gap: 4px;
+  align-items: center;
+
+}
+.linelong {
+  grid-template-columns: 64px 64px 30px 404px 30px;
+}
+.linelongearring {
+  grid-template-columns: 64px 64px 30px 268px 30px 30px 30px 30px 30px;
+}
+.linelongone {
+  grid-template-columns: 64px 64px 30px 166px 30px 166px 30px 30px 30px;
+}
+.linelongtwo {
+  grid-template-columns: 64px 64px 30px 370px 30px 30px;
+}
+.linelongthree {
+  grid-template-columns: 64px 64px 30px 30px 64px 64px 30px 166px 30px 30px;
+}
+.linemiddle {
+  grid-template-columns: 64px 64px 30px 30px 336px 30px 30px;
+}
+.line_hair {
+  grid-template-columns: 64px 64px 30px 336px 30px 30px 30px;
+}
+.lineitem {
+  grid-template-columns: 64px 64px 30px 166px 30px 30px 30px 30px 30px 30px 30px 30px;
+}
+.linehat {
+  font-style: italic;
+  text-align: center;
+  font-size: 13px;
+}
+.linehat2 {
+  grid-template-columns: 64px 30px 30px 30px 64px 30px 30px 64px 30px 30px 30px 30px 30px 30px 30px;
+}
+
+.linenamecolors {
+  display: grid;
+  grid-template-columns: 166px 132px 132px 98px 64px;
+  justify-content: end;
+  gap: 4px;
+}
+.linepose {
+  grid-template-columns: 166px 64px 30px 200px 64px 30px 30px;
+}
+.lineboob{
+  display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #705050;
+    color: #c1a78e;
+    text-align: left;
+    list-style: none;
+}
+.linedoob{
+  height: 30px;
+}
+.linekoob{
+  display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    color: #c1a78e;
+    text-align: left;
+    list-style: none;
+}
+.name-select.namelongtwo {
+  width: 370px;
+}
+
+.name-select.namelongthree {
+  width: 364px;
+}
+/* /// ЛИНИЯ Челюсть /////////////////////////////////////////////////////////////// */
+.name-select.namemiddle166 {
+  width: 166px;
+}
+.name-select.namemiddle200 {
+  width: 200px;
+}
+
+/* ВОЛОСЫ /////////////////////////////////////////////////////////////////////////////// */
+.line-haircolor {
+  grid-template-columns: 98px 30px 64px 30px 64px 64px 64px 64px 64px 30px;
+}
+.custom-select-wrapper-hair {
+    position: relative;
+    display: inline-block;
+    height: 30px;
+    user-select: none;
+    text-align: center;
+    align-content: center;
+}
+
+/* /// КНОПКА /////////////////////////////////////////////////////////////// */
+button.keybutton {
+  width: 64px;
+  height: 30px;
+  font-family: "Montserrat";
+  font-size: 20;
+  background-color: #705050;
+  color: #181818;
+  font-weight: bold;
+  text-align: center;
+  border: none;
+  padding: 0px 0px 0px 0px;
+  margin: 0px 0px 0px 0px;
+}
+
+button.keybutton:hover {
+    background-color: #c1a78e;
+}
+
+button.undorendo {
+  width: 30px;
+  height: 30px;
+  font-family: "Montserrat";
+  font-size: 20;
+  background-color: #705050;
+  color: #181818;
+  font-weight: bold;
+  text-align: center;
+  border: none;
+  padding: 0px 0px 0px 0px;
+  margin: 0px 0px 0px 0px;
+}
+
+button.undorendo:hover {
+    background-color: #c1a78e;
+}
+
+button.random_button {
+  width: 30px;
+  height: 30px;
+  font-family: "Montserrat";
+  font-size: 18;
+  background-color: #705050;
+  color: #c1a78e;
+  text-align: center;
+  border: none;
+  padding: 0px 0px 0px 0px;
+  margin: 0px 0px 0px 0px;
+}
+
+button.random_button:hover {
+    background-color: #c1a78e;
+}
+
+/* ////////////////////////////////////////////////////////////////////////// */
+
+#key {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0px 8px 0px 8px;
+  font-style: italic;
+  font-size: 14px;
+}
+
+input.colorselection {
+  width: 110px;
+}
+
+
+/* /// СТИЛИЗАЦИЯ CHECKBOX-а ЧЕРЕЗ LABEL //////////////////////////////////// */
+/* Полностью скрываем стандартный чекбокс */
+.lock {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.lock-wrapper {
+  width: 30px;
+}
+
+/* Стилизуем кастомный переключатель (label) */
+.lock-label {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  background-color: #705050;
+  cursor: pointer;
+  font-family: "Montserrat";
+  font-weight: bold;
+  font-size: 18px;
+  text-transform: uppercase;
+  transition: all 0.3s ease; /* Плавная смена цветов */
+  border: none;          /* Убираем рамку полностью */
+  border-radius: 0;      /* Убираем скругления углов */
+  text-align: center;
+  align-content: center;
+}
+
+/* Меняем текст по умолчанию (когда чекбокс НЕ активен) */
+.lock-text::before {
+  content: "🔓";
+  /* text-decoration: line-through; */
+}
+
+/* Меняем фоновый цвет и цвет текста при клике */
+.lock:checked + .lock-label {
+  background-color: #c1a78e; /* цвет для заблокированного состояния */
+  color: #121212;
+}
+
+/* Меняем текст с "🔓" на "🔒" при клике */
+.lock:checked + .lock-label .lock-text::before {
+  content: "🔒";
+  text-decoration: none;
+}
+
+.lock-label:hover {
+  background-color: #c1a78e; /* цвет для заблокированного состояния */
+}
+
+/* //////////////////////////////////////////////////////////////////////////////// */
+h3 {
+  color: #ffffff;
+  font-family: "Montserrat";
+  margin: 20px 0px 0px 0px;
+}
+h4 {
+  color: #ffffff;
+  font-family: "Montserrat";
+  font-style: italic;
+  margin: 0px 0px 0px 0px;
+}
+
+/* ЗРАЧКИ /////////////////////////////////////////////////////////////////////////////// */
+.custom-select-wrapper-iris {
+    position: relative;
+    display: inline-block;
+    width: 166px;
+    height: 30px;
+    user-select: none;
+    text-align: center;
+    align-content: center;
+}
+.line-iris {
+  grid-template-columns: 64px 64px 30px 166px 30px 166px 30px 30px;
+}
+/* Стилизуем кастомный переключатель (label) */
+.lock-label-iris {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  background-color: #705050;
+  cursor: pointer;
+  font-family: "Montserrat";
+  font-weight: bold;
+  font-size: 14px;
+  text-transform: uppercase;
+  transition: all 0.3s ease; /* Плавная смена цветов */
+  border: none;          /* Убираем рамку полностью */
+  border-radius: 0;      /* Убираем скругления углов */
+  text-align: center;
+  align-content: center;
+  margin-right: 5px;
+}
+/* Меняем текст по умолчанию (когда чекбокс НЕ активен) */
+.lock-text-iris::before {
+  content: "II";
+}
+
+/* Меняем фоновый цвет и цвет текста при клике */
+.lock:checked + .lock-label-iris {
+  background-color: #c1a78e; /* цвет для заблокированного состояния */
+  color: #121212;
+}
+
+/* Меняем текст с "🔓" на "🔒" при клике */
+.lock:checked + .lock-label-iris .lock-text-iris::before {
+  content: "X";
+}
+
+/* \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ */
+/* Стилизуем кастомный переключатель (label) */
+.show_chin-label {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  background-color: #705050;
+  cursor: pointer;
+  font-family: "Montserrat";
+  font-weight: bold;
+  font-size: 14px;
+  text-transform: uppercase;
+  transition: all 0.3s ease; /* Плавная смена цветов */
+  border: none;          /* Убираем рамку полностью */
+  border-radius: 0;      /* Убираем скругления углов */
+  text-align: center;
+  align-content: center;
+  margin-right: 4px;
+}
+/* Меняем текст по умолчанию (когда чекбокс НЕ активен) */
+.show_chin-text::before {
+  content: "U";
+}
+
+/* Меняем фоновый цвет и цвет текста при клике */
+.lock:checked + .show_chin-label {
+  background-color: #c1a78e; /* цвет для заблокированного состояния */
+  color: #121212;
+}
+
+/* Меняем текст с "O" на "Y" при клике */
+.lock:checked + .show_chin-label .show_chin-text::before {
+  content: "Y";
+}
+/* \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ */
+/* Стилизуем кастомный переключатель (label) */
+.lock-label-zero {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  background-color: #705050;
+  cursor: pointer;
+  font-family: "Montserrat";
+  font-weight: bold;
+  font-size: 14px;
+  text-transform: uppercase;
+  transition: all 0.3s ease; /* Плавная смена цветов */
+  border: none;          /* Убираем рамку полностью */
+  border-radius: 0;      /* Убираем скругления углов */
+  text-align: center;
+  align-content: center;
+}
+.lock-label-zero:hover {
+  background-color: #c1a78e; /* цвет для заблокированного состояния */
+  color: #121212;
+}
+/* Меняем текст по умолчанию (когда чекбокс НЕ активен) */
+.lock-text-zero::before {
+  content: "⭕";
+}
+
+/* Меняем фоновый цвет и цвет текста при клике */
+.lock:checked + .lock-label-zero {
+  background-color: #c1a78e; /* цвет для заблокированного состояния */
+  color: #121212;
+}
+
+/* Меняем текст с "O" на "Y" при клике */
+.lock:checked + .lock-label-zero .lock-text-zero::before {
+  content: "❌";
+}
+
+.lock-label-toggle::before {
+  content: "X";
+}
+
+.lock:checked + .lock-label-toggle::before {
+  content: "V";
+}
+
+.lock:not(:checked) + .lock-label-toggle:hover {
+  background-color: #705050;
+  color: #c1a78e;
+}
+
+.lock:focus-visible + .lock-label-toggle {
+  outline: 2px solid #c1a78e;
+  outline-offset: 2px;
+}
+
+/* //////////////////////////////////////////////////////////////////////////////// */
+
+/* Контейнер для кастомного селекта */
+.custom-select-wrapper {
+    position: relative;
+    display: inline-block;
+    height: 30px;
+    user-select: none;
+    text-align: center;
+    align-content: center;
+}
+
+/* Главная кнопка селекта */
+.custom-select-trigger {
+    width: 100%;
+    height: 30px;
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 0px solid #444; /* Сделай рамку как у остальных твоих инпутов */
+    cursor: pointer;
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    align-content: center;
+}
+.custom-select-trigger_short {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 0px solid #444; /* Сделай рамку как у остальных твоих инпутов */
+    cursor: pointer;
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    align-content: center;
+}
+
+/* Выпадающее окно */
+.custom-select-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #1a1a1a;
+    border: 4px solid #262626;
+    z-index: 100;
+    display: none; /* Изначально скрыто */
+    max-height: 300px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #705050 #1a1a1a;
+}
+
+/* Класс, который мы будем добавлять через JS для открытия списка */
+.custom-select-dropdown.open {
+  display: flex;
+  gap: 4px;
+  flex-direction: column;
+}
+
+/* Элементы списка (опции) */
+.custom-select-option {
+    color: #ffffff;
+    font-style: italic;
+    height: 30px;
+    cursor: pointer;
+    font-weight: normal;
+    align-content: center;
+}
+
+.custom-select-option:last-child {
+    border-bottom: none;
+}
+
+/* Подсветка при наведении мыши */
+.custom-select-option:hover {
+    outline: 2px solid #fff; /* Или цвет интерфейса */
+}
+
+.is-disabled {
+    background-image: url('menuimg/not_a_work_mask.png');
+}
+
+.is-palette-unused {
+    background-image: url('menuimg/hidden_color.png');
+}
+.is-disabled {
+    opacity: 0.5;
+}
+
+.is-palette-unused {
+    opacity: 0.7;
+}
+
+/* Зона сборки токена в token.html */
+.token-editor {
+  color-scheme: dark;
+  --token-panel: #181818;
+  --token-field: #262626;
+  --token-edge: #705050;
+  --token-text: #c1a78e;
+  font: 14px/1.4 "Montserrat", system-ui, sans-serif;
+}
+
+.token-editor,
+.token-editor * {
+  box-sizing: border-box;
+}
+
+.token-editor body {
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  background-color: var(--token-panel);
+  color: var(--token-text);
+  font: inherit;
+}
+
+.token-editor main {
+  max-width: 514px;
+  /*margin: auto;*/
+}
+
+.token-editor h1 {
+  margin: 0 0 12px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--token-edge);
+  font-size: 17px;
+}
+
+.token-editor canvas {
+  display: block;
+  width: 514px;
+  height: 514px;
+  border: 1px solid var(--token-edge);
+  background: repeating-conic-gradient(#292625 0 25%, #201e1e 0 50%) 0 0 / 16px 16px;
+  image-rendering: pixelated;
+}
+
+.token-editor .controls {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.token-editor .base-choice,
+.token-editor .color-choice,
+.token-editor .slider {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+}
+
+.token-editor .base-choice,
+.token-editor .color-choice {
+  margin-bottom: 12px;
+}
+
+.token-editor .color-choice {
+  grid-template-columns: 98px minmax(0, 1fr) 30px;
+}
+
+.token-editor .base-choice,
+.token-editor .slider {
+  grid-template-columns: 98px 64px minmax(0, 1fr) 30px;
+}
+
+@media (max-width: 325px) {
+  .token-editor .base-choice,
+  .token-editor .slider {
+    grid-template-columns: 64px minmax(0, 1fr) 30px;
+  }
+
+  .token-editor :is(.base-choice, .slider) label {
+    grid-column: 1 / -1;
+  }
+}
+
+.token-editor input[type="range"] {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--token-text);
+}
+
+.token-editor :is(select, .token-save, .token-reset) {
+  min-height: 30px;
+  padding: 3px 8px;
+  border: 1px solid var(--token-edge);
+  border-radius: 0;
+  background: var(--token-field);
+  color: var(--token-text);
+  font: inherit;
+}
+
+.token-editor .color-choice .custom-select-trigger {
+  font: inherit;
+  font-style: italic;
+  vertical-align: top;
+}
+
+.token-editor :is(select, button:enabled) {
+  cursor: pointer;
+}
+
+.token-editor .token-save {
+  width: 100%;
+  font-weight: 600;
+}
+
+.token-editor .token-reset {
+  width: 30px;
+  padding: 0;
+  font-size: 18px;
+}
+
+.token-editor :is(.token-save, .token-reset):enabled:hover {
+  background: var(--token-text);
+  color: var(--token-panel);
+}
+
+.token-editor button:disabled {
+  opacity: 0.5;
+}
+
+.token-editor :is(select, input[type="range"], button):focus-visible {
+  outline: 2px solid var(--token-text);
+  outline-offset: 2px;
+}
+
+.token-editor #status {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+
+.token-editor #status:empty {
+  display: none;
+}
+
+.information {
+  box-sizing: border-box;
+  position: relative;
+  min-height: 608px;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  background: #181818 var(--information-image, none) center / cover no-repeat;
+  text-align: left;
+}
+.information > .information-censorship {
+  position: absolute;
+  left: 508px;
+  top: 508px;
+  z-index: 1;
+}
+
+.information-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.information-censorship {
+  position: absolute;
+  left: 420px;
+  top: 110px;
+  z-index: 1;
+}
+
+.censorship-icon {
+  display: block;
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 0, 0, 0) url('menuimg/nsfw.png') center / contain no-repeat;
+  cursor: pointer;
+}
+
+#censorship_enabled:checked + .censorship-icon {
+  background-image: url('menuimg/sfw.png');
+}
+
+#censorship_enabled:focus-visible + .censorship-icon {
+  outline: 2px solid #c1a78e;
+  outline-offset: 2px;
+}
+
+.information-links {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.information-links .button {
+  display: flex;
+  width: 202px;
+  height: 30px;
+  background: #705050;
+  color: white;
+  text-decoration: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.information-links .button:is(:hover, :focus-visible) {
+  background: #1d4ed8;
+}
+
+.information-links .button:focus-visible {
+  outline: 2px solid #c1a78e;
+  outline-offset: 2px;
+}
+
+.information-notes {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  background: rgb(24 24 24 / 88%);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.information-notes p {
+  margin: 0;
+}
+
+.lastword {
+  text-align: center;
+}
+b.gogodance {
+  color: red;
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru" class="token-editor">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Token editor">Сборка токена</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dropdowns.css">
+  <script src="js/menu-dropdown.js" defer></script>
+  <script src="js/token.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1 id="token-heading" data-en="TOKEN">ТОКЕН</h1>
+    <div class="base-choice">
+      <label id="token_base_label" for="token_base" data-en="base">основа</label>
+      <input id="token_base" class="numb" type="number" step="1" value="1" disabled>
+      <select id="token_base_select" aria-labelledby="token_base_label" disabled></select>
+      <button id="random_token_base" class="random_button" type="button" title="Случайная основа" data-en-title="Random base" disabled>🎲</button>
+    </div>
+    <div class="color-choice">
+      <label id="token_color_label" for="token_color" data-en="frame color">цвет рамки</label>
+      <div class="custom-select-wrapper">
+        <button id="token_color" class="custom-select-trigger" type="button" aria-labelledby="token_color_label token_color"
+                aria-controls="token_color_dropdown" aria-expanded="false" disabled></button>
+        <div id="token_color_dropdown" class="custom-select-dropdown palette-dropdown palette-dropdown-skin"
+             role="group" aria-labelledby="token_color_label"></div>
+      </div>
+      <button id="random_token_color" class="random_button" type="button" title="Случайный цвет рамки" data-en-title="Random frame color" disabled>🎲</button>
+    </div>
+    <div class="color-choice">
+      <label id="token_text_color_label" for="token_text_color" data-en="text color">цвет текста</label>
+      <div class="custom-select-wrapper">
+        <button id="token_text_color" class="custom-select-trigger" type="button" aria-labelledby="token_text_color_label token_text_color"
+                aria-controls="token_text_color_dropdown" aria-expanded="false" disabled></button>
+        <div id="token_text_color_dropdown" class="custom-select-dropdown palette-dropdown palette-dropdown-skin"
+             role="group" aria-labelledby="token_text_color_label"></div>
+      </div>
+      <button id="random_token_text_color" class="random_button" type="button" title="Случайный цвет текста" data-en-title="Random text color" disabled>🎲</button>
+    </div>
+    <canvas id="preview" width="512" height="512" aria-labelledby="token-heading"></canvas>
+    <div class="controls">
+      <div class="slider">
+        <label id="token_zoom_label" for="token_zoom" data-en="zoom">масштаб</label>
+        <input id="token_zoom" class="numb" type="number" step="1" value="100" disabled>
+        <input id="token_zoom_range" type="range" aria-labelledby="token_zoom_label" disabled>
+        <button id="reset_token_zoom" class="token-reset" type="button" title="Сбросить масштаб" data-en-title="Reset zoom" disabled>↺</button>
+      </div>
+      <div class="slider">
+        <label id="token_hor_label" for="token_hor" data-en="horizontal">горизонталь</label>
+        <input id="token_hor" class="numb" type="number" step="1" value="0" disabled>
+        <input id="token_hor_range" type="range" aria-labelledby="token_hor_label" disabled>
+        <button id="reset_token_hor" class="token-reset" type="button" title="Сбросить сдвиг по горизонтали" data-en-title="Reset horizontal position" disabled>↺</button>
+      </div>
+      <div class="slider">
+        <label id="token_ver_label" for="token_ver" data-en="vertical">вертикаль</label>
+        <input id="token_ver" class="numb" type="number" step="1" value="-100" disabled>
+        <input id="token_ver_range" type="range" aria-labelledby="token_ver_label" disabled>
+        <button id="reset_token_ver" class="token-reset" type="button" title="Сбросить сдвиг по вертикали" data-en-title="Reset vertical position" disabled>↺</button>
+      </div>
+    </div>
+    <button id="save-token" class="token-save" type="button" disabled data-en="download PNG · 512 × 512">скачать PNG · 512 × 512</button>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>

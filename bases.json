@@ -1,0 +1,56 @@
+{
+  "token_palettes": {
+    "reference": ["#9F213C", "#B82022", "#CF2B2B", "#EA6C4C", "#640E26", "#7D1533"],
+    "items": [
+      { "id": 0, "name": "Красный",  "name_en": "Red",       "colors": ["#9F213C", "#B82022", "#CF2B2B", "#EA6C4C", "#640E26", "#7D1533"]},
+      { "id": 1, "name": "Сталь",    "name_en": "Steel",     "colors": ["#687e82", "#8c9698", "#a0abae", "#bdc6c9", "#374649", "#4b5f63"] },
+      { "id": 2, "name": "Серебро",  "name_en": "silver",    "colors": ["#4c737d", "#628992", "#76a6b1", "#98c4cd", "#34464a", "#3e636c"] },
+      { "id": 3, "name": "Железо",   "name_en": "Iron",      "colors": ["#4d5c6b", "#677583", "#8593a1", "#b7bdc3", "#2e363e", "#3d4955"] },
+      { "id": 4, "name": "Золото",   "name_en": "Gold",      "colors": ["#b9752b", "#c88b2e", "#e0ba46", "#f2ce62", "#61271f", "#95562b"] },
+      { "id": 5, "name": "Медь",     "name_en": "Copper",    "colors": ["#91751e", "#ae7925", "#b99346", "#e5bd70", "#414a25", "#5b601c"] },
+      { "id": 6, "name": "Кость",    "name_en": "Bone",      "colors": ["#b4a594", "#c2b5a4", "#cec7be", "#dcd8d2", "#826b5e", "#9f8877"] },
+      { "id": 7, "name": "Синий",    "name_en": "Blue",      "colors": ["#4850B8", "#597CC9", "#2B9BCF", "#48C4E0", "#462268", "#4D3088"] }
+    ]
+  },
+
+  "token_text_palettes": {
+    "items": [
+      {"id": 0, "name": "Как у подписи", "name_en": "Match portrait caption", "colors": []},
+      {"id": 1, "name": "самый тёмный",  "name_en": "Darkest", "colors": ["#18191a"]},
+      {"id": 2, "name": "тёмный",        "name_en": "Dark", "colors": ["#262626"]},
+      {"id": 3, "name": "светлый",       "name_en": "Light", "colors": ["#dcd8d2"]},
+      {"id": 4, "name": "гранатовый",    "name_en": "Garnet", "colors": ["#960016"]},
+      {"id": 5, "name": "Красный",       "name_en": "Red", "colors": ["#cc2828"]},
+      {"id": 6, "name": "Золотой",       "name_en": "Gold", "colors": ["#c99a43"]},
+      {"id": 7, "name": "Зелёный",       "name_en": "Green", "colors": ["#466e48"]},
+      {"id": 8, "name": "Синий",         "name_en": "Blue", "colors": ["#3d5989"]},
+      {"id": 9, "name": "Фиолетовый",    "name_en": "Purple", "colors": ["#74518a"]}
+    ]
+  },
+
+  "bases": [
+      {"id": 0, "name": "Круг", "name_en": "Circle", "path": "frame_000.png", "mask": "mask_frame_000.png"},
+
+      {"id": 1, "name": "Лента", "name_en": "Ribbon", "path": "frame_001.png", "mask": "mask_frame_001.png",
+       "tags": ["text"], "text": {"curve": {"p0": [51, 385], "p1": [179, 481], "p2": [333, 491], "p3": [461, 395]},
+       "font_file": "fonts/PotsdamC.ttf", "font_size": 48, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}},
+
+      {"id": 2, "name": "Крышечка", "name_en": "Bottle Cap", "path": "frame_002.png", "mask": "mask_frame_002.png",
+       "tags": ["text"], "text": {"curve": {"p0": [100, 340], "p1": [200, 420], "p2": [340, 420], "p3": [430, 340]},
+       "font_file": "fonts/PotsdamC.ttf", "font_size": 42, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}},
+
+      {"id": 3, "name": "Фигурная рамка", "name_en": "Shaped Frame", "path": "frame_003.png", "mask": "mask_frame_003.png"},
+
+      {"id": 4, "name": "Фигурная рамка с клиньями", "name_en": "Wedged Frame", "path": "frame_004.png", "mask": "mask_frame_004.png"},
+
+      {"id": 5, "name": "Рамка с узором", "name_en": "Patterned Frame", "path": "frame_005.png", "mask": "mask_frame_005.png"},
+
+      {"id": 6, "name": "Широкая рамка", "name_en": "Wide Frame", "path": "frame_006.png", "mask": "mask_frame_006.png",
+       "tags": ["text"], "text": {"curve": {"p0": [80, 390], "p1": [190, 515], "p2": [350, 500], "p3": [440, 390]},
+       "font_file": "fonts/PotsdamC.ttf", "font_size": 40, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}},
+
+      {"id": 7, "name": "Широкое основание", "name_en": "Wide Base", "path": "frame_007.png", "mask": "mask_frame_007.png",
+       "tags": ["text"], "text": {"curve": {"p0": [80, 390], "p1": [190, 515], "p2": [350, 500], "p3": [440, 390]},
+       "font_file": "fonts/PotsdamC.ttf", "font_size": 40, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}}
+  ]
+}

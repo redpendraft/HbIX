@@ -1,0 +1,8 @@
+{
+  "background": "background.gif",
+  "links": [
+    {"text": "telegram", "url":   "https://t.me/RedPenGroup",                     "background": "tg.gif", "aria_label": "Telegram"},
+    {"text": "donate on boosty",  "url": "https://boosty.to/redpendraft/donate",         "background": "boosty.gif"},
+    {"text": "discord",  "url":   "https://discord.com/users/480200805362696192", "background": "discord.gif"}
+  ]
+}

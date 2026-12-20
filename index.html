@@ -1,0 +1,942 @@
+<html lang="ru">
+  <!--///////////////////////////////////////////////////////////////////////-->
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="icon" href="/favicon.ico" sizes="any">
+      <link rel="stylesheet" href="style.css">
+      <link rel="stylesheet" href="dropdowns.css">
+      <!-- Скрипты -->
+      <script src="js/menu-language.js" defer></script>
+      <script src="js/menu-info.js" defer></script>
+      <script src="js/config.js" defer></script>
+      <script src="js/state.js" defer></script>
+      <script src="js/portrait-rules.js" defer></script>
+      <script src="js/titleplate.js" defer></script>
+      <script src="js/key.js" defer></script>
+      <script src="js/key-history.js" defer></script>
+      <script src="js/key-random.js" defer></script>
+      <script src="js/portrait-recolor.js" defer></script>
+      <script src="js/portrait-censorship.js" defer></script>
+      <script src="js/portrait.js" defer></script>
+      <script src="js/menu.js" defer></script>
+      <script src="js/menu-dropdown.js" defer></script>
+      <script src="js/menu-palettes.js" defer></script>
+      <script src="js/menu-names.js" defer></script>
+      <script src="js/menu-keyline.js" defer></script>
+      <script src="js/menu-titleplate.js" defer></script>
+      <script src="js/app.js" defer></script>
+      <script src="js/generator-help.js" defer></script>
+      <title data-en="TTRPG PORTRAIT GENERATOR">ГЕНЕРАТОР ОСРных БОМЖЕЙ</title>
+  </head>
+  <!--///////////////////////////////////////////////////////////////////////-->
+  <body>
+      <div class="all">
+          <div class="left portrait-workspace">
+            <canvas id="portrait"></canvas>
+            <button type="button" id="generator-help-toggle" class="generator-help-toggle"
+                    aria-controls="generator-help" aria-expanded="false" data-en="Generator help">Помощь по генератору</button>
+            <section id="generator-help" class="generator-help" aria-labelledby="generator-help-toggle" hidden>
+              <nav id="generator-help-navigation" class="generator-help-navigation"
+                   aria-label="Страницы справки" data-en-aria-label="Help pages" hidden>
+                <button type="button" id="generator-help-previous" aria-label="Предыдущая страница" data-en-aria-label="Previous page">‹</button>
+                <span id="generator-help-count" aria-live="polite"></span>
+                <button type="button" id="generator-help-next" aria-label="Следующая страница" data-en-aria-label="Next page">›</button>
+              </nav>
+              <div id="generator-help-body" class="generator-help-body">
+                <p id="generator-help-status" class="generator-help-status" role="status" hidden></p>
+                <figure id="generator-help-slide" class="generator-help-slide" hidden>
+                  <img id="generator-help-image" alt="" hidden>
+                  <figcaption id="generator-help-caption" hidden></figcaption>
+                </figure>
+              </div>
+
+            </section>
+          </div>
+          <!--///////////////////////////////////////////////////////////////-->
+          <div class="right">
+            <div id="menu-toolbar" class="menu-toolbar">
+              <header class="heading">
+                <button id="language-switch" class="language-switch" type="button" aria-pressed="false"
+                        aria-label="Английский язык интерфейса" data-en-aria-label="English interface"
+                        title="Переключить на английский" data-en-title="Switch to Russian">
+                  <span lang="ru">RU</span> / <span lang="en">EN</span>
+                </button>
+                <img src="heading.png" data-en-src="heading_en.png" width="608" height="80" alt="ГЕНЕРАТОР ОСРных БОМЖЕЙ" data-en-alt="OSR Hobo Generator">
+              </header>
+              <div class="toolbar-controls">
+                <div class="keyline">
+                  <button id="generatekey" class="keybutton" title="Новый портрет" data-en-title="Generate a portrait"> NEW </button>
+                  <button id="btn-undo" title="Отменить (Ctrl+Z)" disabled class="undorendo" data-en-title="Undo (Ctrl+Z)">↶</button>
+                  <button id="btn-redo" title="Повторить (Ctrl+Y)" disabled class="undorendo" data-en-title="Redo (Ctrl+Y)">↷</button>
+                  <input id="key" type="text" aria-label="Ключ персонажа" data-en-aria-label="Portrait key"><!--уникальный ключ-->
+                  <button id="btn-copy" class="undorendo" type="button" title="Копировать ключ" aria-label="Копировать ключ"
+                          data-en-title="Copy key" data-en-aria-label="Copy key">⧉</button>
+                  <button id="download-btn" class="keybutton" title="Скачать портрет PNG" data-en-title="Download portrait PNG"> SAVE </button>
+                </div>
+                <nav id="menu-navigation" class="menu-navigation" aria-label="Разделы настроек" data-en-aria-label="Settings sections">
+                  <button type="button" aria-controls="panel-face"      data-en="FACE">ЛИЦО</button>
+                  <button type="button" aria-controls="panel-hair"      data-en="HAIR & BEARD">ВОЛОСЫ и БОРОДА</button>
+                  <button type="button" aria-controls="panel-body"      data-en="BODY & POSE">ТЕЛО и ПОЗА</button>
+                  <button type="button" aria-controls="panel-equipment" data-en="CLOTHES & WEAPONS">ОДЕЖДА и ОРУЖИЕ</button>
+                  <button type="button" aria-controls="panel-other"     data-en="OTHER">ПРОЧЕЕ</button>
+                </nav>
+                <span id="key-copy-status" class="key-copy-status" role="status"></span>
+              </div>
+            </div>
+
+            <div class="menu-scroll" id="menu-scroll">
+              <details id="panel-face" class="menu" aria-labelledby="heading-face" open>
+                <summary class="menu-section-title">
+                  <h2 id="heading-face" data-en="FACE">ЛИЦО</h2>
+                </summary>
+                <div class="menu-section-content">
+                  <!--////// ГОЛОВА //////-->
+                  <div class="linelongtwo menuline"> <span class="menu-label" data-en="head">голова</span>
+                    <input id="head" class="numb" type="number" min="0" max="1" value="0" aria-label="Вариант головы" data-en-aria-label="Head variant">
+                    <button id="random_head" class="random_button" type="button" title="Случайный вариант головы" aria-label="Случайный вариант головы" data-en-title="Random head variant" data-en-aria-label="Random head variant"> 🎲 </button>
+                    <div id="head_name" class="name-select namelongtwo"></div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-head" class="lock" checked aria-label="Стандартная голова" data-en-aria-label="Standard head">
+                      <label for="zero-head" class="lock-label-zero" title="Стандартная голова" data-en-title="Standard head"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-head" class="lock" checked aria-label="Закрепить вариант головы при NEW" data-en-aria-label="Keep head variant when clicking NEW">
+                      <label for="lock-head" class="lock-label" title="Закрепить вариант головы при NEW" data-en-title="Keep head variant when clicking NEW"><span class="lock-text"></span></label>
+                    </div>
+                  </div>
+
+                  <!--////// ЦВЕТ КОЖИ //////-->
+                  <div class="linelong menuline"> <span class="menu-label" data-en="skin">кожа</span>
+                    <input id="skin_color" class="numb" type="number">
+                    <button id="random_skin" class="random_button"> 🎲 </button>
+                    <div class="custom-select-wrapper">
+                      <div id="skin_color_trigger" class="custom-select-trigger" data-en="Base skin">Базовая кожа</div>
+                      <div id="skin_color_dropdown" class="custom-select-dropdown"></div>
+                      <input class="colorselection" style="visibility: hidden;">
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-skin" class="lock">
+                      <label for="lock-skin" class="lock-label"><span class="lock-text"></span></label>
+                    </div>
+                  </div>
+
+                  <!--////// НОС //////-->
+                  <div class="linelong menuline"> <span class="menu-label" data-en="nose">нос</span>
+                    <input id="nose" class="numb" type="number">
+                    <button id="random_nose" class="random_button"> 🎲 </button>
+                    <div></div>
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-nose" class="lock">
+                      <label for="lock-nose" class="lock-label"><span class="lock-text"></span></label>
+                    </div>
+                  </div>
+
+
+                  <!--////// БРОВИ //////-->
+                  <div class="linelongearring menuline">
+                    <span class="menu-label" data-en="brows">брови</span>
+                    <input id="brow" class="numb" type="number">
+                    <button id="random_brow" class="random_button"> 🎲 </button>
+                    <!--<div id="brow_name" class="name-select namelongthree"></div>-->
+                    <div></div><div></div><div></div><div></div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="brow_b_trigger" class="custom-select-trigger_short"></div>
+                      <div id="brow_b_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-brow" class="lock">
+                      <label for="lock-brow" class="lock-label"><span class="lock-text"></span></label>
+                    </div>
+                  </div>
+
+                  <!--////// ГЛАЗА //////-->
+                  <div class="linelongthree menuline"> <span class="menu-label" data-en="eyes">глаза</span>
+                    <input id="eyes" class="numb" type="number">
+                    <button id="random_eyes" class="random_button"> 🎲 </button>
+                    <div></div><div></div><div></div><div></div><div></div><div></div>
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-eyes" class="lock">
+                      <label for="lock-eyes" class="lock-label"><span class="lock-text"></span></label>
+                    </div>
+                  </div>
+
+
+                  <!--////// ЗРАЧКИ //////-->
+                  <div class="line-iris menuline"> <span class="menu-label" data-en="irises">зрачки</span>
+                    <input id="iris" class="numb" type="number">
+                    <button id="random_iris" class="random_button"> 🎲 </button>
+                    <div class="custom-select-wrapper-iris">
+                      <div id="left_eye_trigger" class="custom-select-trigger" data-en="right">правый</div>
+                      <div id="left_eye_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="link_eyes" class="lock" checked>
+                      <label for="link_eyes" class="lock-label-iris" title="Связать цвета глаз" data-en-title="Link eye colors"><span class="lock-text-iris"></span></label>
+                    </div>
+
+                    <div class="custom-select-wrapper-iris">
+                      <div id="right_eye_trigger" class="custom-select-trigger" data-en="left">левый</div>
+                      <div id="right_eye_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <button id="random_iris_color" class="random_button"> 🎲 </button>
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-iris-color" class="lock">
+                      <label for="lock-iris-color" class="lock-label"><span class="lock-text"></span></label>
+                    </div>
+                  </div>
+
+                  <!--////// ЧЕЛЮСТЬ //////-->
+                  <div class="linemiddle menuline">
+                    <span class="menu-label" data-en="skull">череп</span>
+                    <input id="skull" class="numb" type="number">
+                    <button id="random_skull" class="random_button"> 🎲 </button>
+                    <div></div><div></div><div></div>
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-skull" class="lock">
+                      <label for="lock-skull" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="linemiddle menuline">
+                    <span class="menu-label" data-en="jaw">челюсть</span>
+                    <input id="jaw" class="numb" type="number">
+                    <button id="random_jaw" class="random_button"> 🎲 </button>
+                    <!-- <div id="jaw_name" class="name-select namemiddle166"></div> -->
+                    <div></div>
+                    <span class="menu-label" data-en="cleft chin">жопный подбородок</span>
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="show_chin" class="lock" checked>
+                      <label for="show_chin" class="show_chin-label" title="жопный подбородок" data-en-title="Cleft chin"><span class="show_chin-text"></span></label>
+                    </div>
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-jaw" class="lock">
+                      <label for="lock-jaw" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!--////// РОТ //////-->
+                  <div class="linelongone menuline"> <span class="menu-label" data-en="mouth">рот</span>
+                    <input id="mouth" class="numb" type="number">
+                    <button id="random_mouth" class="random_button"> 🎲 </button>
+                    <div id="mouth_name" class="name-select namemiddle166"></div>
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-mouth" class="lock">
+                      <label for="lock-mouth" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+
+                    <div class="custom-select-wrapper-iris">
+                      <div id="mouth_color_trigger" class="custom-select-trigger" data-en="lips">губы</div>
+                      <div id="mouth_color_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <button id="random_mouth_color" class="random_button"> 🎲 </button>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-mouth_color" class="lock">
+                      <label for="lock-mouth_color" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!--////// ЗУБЫ //////-->
+                  <div class="line-iris menuline"> <span class="menu-label" data-en="teeth">зубы</span>
+                    <input id="teeth" class="numb" type="number">
+                    <button id="random_teeth" class="random_button"> 🎲 </button>
+
+                    <div class="custom-select-wrapper-iris">
+                      <div id="teeth_a_trigger" class="custom-select-trigger" data-en="base">основа</div>
+                      <div id="teeth_a_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="link_teeth" class="lock" checked>
+                      <label for="link_teeth" class="lock-label-iris" title="Связать цвета зубов" data-en-title="Link tooth colors"><span class="lock-text-iris"></span></label>
+                    </div>
+
+                    <div class="custom-select-wrapper-iris">
+                      <div id="teeth_b_trigger" class="custom-select-trigger" data-en="accent">дополнение</div>
+                      <div id="teeth_b_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <button id="random_teethcolor" class="random_button"> 🎲 </button>
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-teeth" class="lock">
+                      <label for="lock-teeth" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!--////// УШИ //////-->
+                  <div class="linelong menuline"> <span class="menu-label" data-en="ears">уши</span>
+                    <input id="ear" class="numb" type="number">
+                    <button id="random_ear" class="random_button"> 🎲 </button>
+                    <div></div>
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-ear" class="lock">
+                      <label for="lock-ear" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!--////// СЕРЬГИ //////-->
+                  <div class="linelongearring menuline">
+                    <span class="menu-label" data-en="earrings">серьги</span>
+                    <input id="earring" class="numb" type="number">
+                    <button id="random_earring" class="random_button"> 🎲 </button>
+                    <div id="earring_name" class="name-select namemiddle200"></div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="earring_a_trigger" class="custom-select-trigger_short"></div>
+                      <div id="earring_a_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="earring_b_trigger" class="custom-select-trigger_short"></div>
+                      <div id="earring_b_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <button id="random_earring_color" class="random_button"> 🎲 </button>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-earring" class="lock">
+                      <label for="zero-earring" class="lock-label-zero" title="без серьг" data-en-title="No earrings"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-earring" class="lock">
+                      <label for="lock-earring" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+
+
+                  <!--////// МЕТКИ //////-->
+                  <div class="linelongtwo menuline"> <span class="menu-label" data-en="marks">метки</span>
+                    <input id="facemark" class="numb" type="number">
+                    <button id="random_facemark" class="random_button"> 🎲 </button>
+                    <div id="facemark_name" class="name-select namelongtwo"></div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-facemark" class="lock">
+                      <label for="zero-facemark" class="lock-label-zero" title="без меток" data-en-title="No face marks"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-facemark" class="lock">
+                      <label for="lock-facemark" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!--////// ШЕЯ //////-->
+                  <div class="linelong menuline"> <span class="menu-label" data-en="neck">шея</span>
+                    <input id="neck" class="numb" type="number">
+                    <button id="random_neck" class="random_button"> 🎲 </button>
+                    <div></div>
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-neck" class="lock">
+                      <label for="lock-neck" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details id="panel-hair" class="menu" aria-labelledby="heading-hair" open>
+                <summary class="menu-section-title">
+                  <h2 id="heading-hair" data-en="HAIR & BEARD">ВОЛОСЫ и БОРОДА</h2>
+                </summary>
+                <div class="menu-section-content">
+                  <!--////// ПРИЧЁСКА //////-->
+                  <div class="line_hair menuline"> <span class="menu-label" data-en="hair">волосы</span>
+                    <input id="hair" class="numb" type="number">
+                    <button id="random_hair" class="random_button"> 🎲 </button>
+                    <div id="hair_name" class="name-select namemiddle200"></div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="hair_a_main_trigger" class="custom-select-trigger_short"></div>
+                      <div id="hair_a_main_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-hair" class="lock">
+                      <label for="zero-hair" class="lock-label-zero" title="без волос" data-en-title="No hair"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-hair" class="lock">
+                      <label for="lock-hair" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!--////// УСЫ //////-->
+                  <div class="line_hair menuline"> <span class="menu-label" data-en="mustache">усы</span>
+                    <input id="tache" class="numb" type="number">
+                    <button id="random_tache" class="random_button"> 🎲 </button>
+                    <div id="tache_name" class="name-select namelongtwo"></div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="tache_c_trigger" class="custom-select-trigger_short"></div>
+                      <div id="tache_c_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-tache" class="lock">
+                      <label for="zero-tache" class="lock-label-zero" title="без усов" data-en-title="No mustache"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-tache" class="lock">
+                      <label for="lock-tache" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!--////// БОРОДА //////-->
+                  <div class="line_hair menuline" style="grid-template-columns: 64px 64px minmax(max-content, 1fr) 64px repeat(4, 30px);">
+                    <label for="beard" data-en="beard">борода</label>
+                    <input id="beard" class="numb" type="number">
+                    <label for="stubble" data-en="stubble">щетина</label>
+                    <input id="stubble" class="numb" type="number" min="0" max="9" step="1">
+                    <button id="random_beard" class="random_button" type="button" title="Случайные борода и щетина" aria-label="Случайные борода и щетина" data-en-title="Random beard and stubble" data-en-aria-label="Random beard and stubble"> 🎲 </button>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="beard_d_trigger" class="custom-select-trigger_short"></div>
+                      <div id="beard_d_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-beard" class="lock" aria-label="Без бороды и щетины" data-en-aria-label="No beard or stubble">
+                      <label for="zero-beard" class="lock-label-zero" title="Без бороды и щетины" data-en-title="No beard or stubble"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-beard" class="lock" aria-label="Закрепить бороду и щетину при NEW" data-en-aria-label="Keep beard and stubble when clicking NEW">
+                      <label for="lock-beard" class="lock-label" title="Закрепить бороду и щетину при NEW" data-en-title="Keep beard and stubble when clicking NEW">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <!--////// ЦВЕТ ВОЛОС //////-->
+                  <div class="line-haircolor menuline"> <span class="menu-label" data-en="hair color">цвет волос</span>
+                    <button id="random_haircolor" class="random_button"> 🎲 </button>
+                    <div class="custom-select-wrapper-hair">
+                      <div id="hair_a_trigger" class="custom-select-trigger" data-en="hair">волосы</div>
+                      <div id="hair_a_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="link_hair" class="lock" checked>
+                      <label for="link_hair" class="lock-label-iris" title="Связать цвета растительности" data-en-title="Link hair and facial hair colors"><span class="lock-text-iris"></span></label>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="hair_b_trigger" class="custom-select-trigger" data-en="brows">брови</div>
+                      <div id="hair_b_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="hair_c_trigger" class="custom-select-trigger" data-en="mustache">усы</div>
+                      <div id="hair_c_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="hair_d_trigger" class="custom-select-trigger" data-en="beard">борода</div>
+                      <div id="hair_d_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="hair_e_trigger" class="custom-select-trigger" data-en="extra">доп.</div>
+                      <div id="hair_e_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="hair_f_trigger" class="custom-select-trigger" data-en="extra">доп.</div>
+                      <div id="hair_f_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-hair_color" class="lock">
+                      <label for="lock-hair_color" class="lock-label"><span class="lock-text"></span></label>
+                    </div>
+                  </div>
+                  <!--//////-->
+                </div>
+              </details>
+
+              <details id="panel-body" class="menu" aria-labelledby="heading-body" open>
+                <summary class="menu-section-title">
+                  <h2 id="heading-body" data-en="BODY & POSE">ТЕЛО и ПОЗА</h2>
+                </summary>
+                <div class="menu-section-content">
+                  <!--////// ТЕЛО //////-->
+                  <div class="linelong menuline"> <span class="menu-label" data-en="body">тело</span>
+                    <input id="body" class="numb" type="number">
+                    <button id="random_body" class="random_button"> 🎲 </button>
+                    <div id="body_name" class="name-select namelong"></div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-body" class="lock">
+                      <label for="lock-body" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <!--////// ГРУДЬ //////-->
+                  <div class="linelongtwo menuline"> <span class="menu-label" data-en="chest">грудь</span>
+                    <input id="chest" class="numb" type="number" aria-label="Вариант груди" data-en-aria-label="Chest variant">
+                    <button id="random_chest" class="random_button" type="button" title="Случайный вариант груди" data-en-title="Random chest variant"> 🎲 </button>
+                    <div id="chest_name" class="name-select namelongtwo"></div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-chest" class="lock" aria-label="Вариант груди 0" data-en-aria-label="Chest variant 0">
+                      <label for="zero-chest" class="lock-label-zero" title="Обнулить вариант груди" data-en-title="Set chest variant to 0"><span class="lock-text-zero"></span></label>
+                    </div>
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-chest" class="lock" aria-label="Закрепить вариант груди при NEW" data-en-aria-label="Keep chest variant when clicking NEW">
+                      <label for="lock-chest" class="lock-label" title="Закрепить вариант груди при NEW" data-en-title="Keep chest variant when clicking NEW"><span class="lock-text"></span></label>
+                    </div>
+                  </div>
+
+                  <!--////// ПОЗА //////-->
+
+                  <div class="linepose menuline">
+                    <span class="menu-label" data-en="right arm pose">поза право</span>
+                    <input id="pose_right" class="numb" type="number">
+                    <button id="random_pose_right" class="random_button"> 🎲 </button>
+                    <span class="menu-label" data-en="left arm pose">поза лево</span>
+                    <input id="pose_left" class="numb" type="number">
+                    <button id="random_pose_left"  class="random_button"> 🎲 </button>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-pose" class="lock">
+                      <label for="lock-pose" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details id="panel-equipment" class="menu" aria-labelledby="heading-equipment" open>
+                <summary class="menu-section-title">
+                  <h2 id="heading-equipment" data-en="CLOTHES & WEAPONS">ОДЕЖДА и ОРУЖИЕ</h2>
+                </summary>
+                <div class="menu-section-content">
+                  <!--////// ШЛЕМ //////-->
+                  <div class="linelongtwo menuline"> <span class="menu-label" data-en="headwear">шапка</span>
+                    <input id="helmet" class="numb" type="number">
+                    <button id="random_helmet" class="random_button"> 🎲 </button>
+                    <div id="helmet_name" class="name-select namelongtwo"></div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-helmet" class="lock">
+                      <label for="zero-helmet" class="lock-label-zero" title="без головного убора" data-en-title="No headwear"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-helmet" class="lock">
+                      <label for="lock-helmet" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!--////// ЦВЕТ ШАПКИ //////-->
+                  <div class="linenamecolors linehat">
+                    <div data-en="fabric & paint">ткани</div>
+                    <div data-en="fur & straw">мех и солома</div>
+                    <div data-en="metal & bone">металл и кость</div>
+                    <div data-en="leather">кожа</div>
+                  </div>
+
+                  <!--////// ЦВЕТ ШАПКИ //////-->
+                  <div class="linenamecolors">
+                    <div class="lineboob">
+                      <!-- Ткань -->
+                      <div class="custom-select-wrapper-hair">
+                        <div id="helmet_a_trigger" class="custom-select-trigger_short" title="Ткань: цвет 1" aria-label="Ткань: цвет 1" data-en-title="Fabric color 1" data-en-aria-label="Fabric color 1">a</div>
+                        <div id="helmet_a_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                      <div class="custom-select-wrapper-hair">
+                        <div id="helmet_b_trigger" class="custom-select-trigger_short" title="Ткань: цвет 2" aria-label="Ткань: цвет 2" data-en-title="Fabric color 2" data-en-aria-label="Fabric color 2">b</div>
+                        <div id="helmet_b_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                      <div class="custom-select-wrapper-hair">
+                        <div id="helmet_c_trigger" class="custom-select-trigger_short" title="Ткань: цвет 3" aria-label="Ткань: цвет 3" data-en-title="Fabric color 3" data-en-aria-label="Fabric color 3">c</div>
+                        <div id="helmet_c_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                    </div>
+                    <div class="lineboob">
+                      <!-- Шерсть и войлок -->
+                      <div class="custom-select-wrapper-hair">
+                        <div id="helmet_d_trigger" class="custom-select-trigger_short" title="Шерсть и войлок: цвет 1" aria-label="Шерсть и войлок: цвет 1" data-en-title="Wool and felt color 1" data-en-aria-label="Wool and felt color 1" >d</div>
+                        <div id="helmet_d_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                      <div class="custom-select-wrapper-hair">
+                        <div id="helmet_e_trigger" class="custom-select-trigger_short" title="Шерсть и войлок: цвет 2" aria-label="Шерсть и войлок: цвет 2" data-en-title="Wool and felt color 2" data-en-aria-label="Wool and felt color 2">e</div>
+                        <div id="helmet_e_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                    </div>
+                    <div class="lineboob">
+                      <!-- Металл -->
+                      <div class="custom-select-wrapper-hair">
+                        <div id="helmet_f_trigger" class="custom-select-trigger_short" title="Металл: цвет 1" aria-label="Металл: цвет 1" data-en-title="Metal color 1" data-en-aria-label="Metal color 1">f</div>
+                        <div id="helmet_f_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                      <div class="custom-select-wrapper-hair">
+                        <div id="helmet_g_trigger" class="custom-select-trigger_short" title="Металл: цвет 2" aria-label="Металл: цвет 2" data-en-title="Metal color 2" data-en-aria-label="Metal color 2">j</div>
+                        <div id="helmet_g_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                    </div>
+                    <div class="lineboob">
+                      <!-- Кожа -->
+                      <div class="custom-select-wrapper-hair">
+                        <div id="helmet_h_trigger" class="custom-select-trigger_short" title="Кожа: цвет 1" aria-label="Кожа: цвет 1" data-en-title="Leather color 1" data-en-aria-label="Leather color 1">h</div>
+                        <div id="helmet_h_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                    </div>
+                    <div class="linekoob">
+                      <button id="random_helmetcolor" class="random_button" type="button" title="Случайные цвета шапки" data-en-title="Random headwear colors"> 🎲 </button>
+                      <div class="lock-wrapper">
+                        <input type="checkbox" id="lock-helmet_color" class="lock">
+                        <label for="lock-helmet_color" class="lock-label" title="Сохранить цвета шапки при NEW" data-en-title="Keep headwear colors when clicking NEW"><span class="lock-text"></span></label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="linedoob"></div>
+
+                  <!--////// КОСТЮМ //////-->
+                  <div class="linelongtwo menuline"> <span class="menu-label" data-en="outfit">костюм</span>
+                    <input id="dress" class="numb" type="number">
+                    <button id="random_dress" class="random_button"> 🎲 </button>
+                    <div id="dress_name" class="name-select namelong"></div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-dress" class="lock" aria-label="Без костюма" data-en-aria-label="No outfit">
+                      <label for="zero-dress" class="lock-label-zero" title="Без костюма" data-en-title="No outfit"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-dress" class="lock">
+                      <label for="lock-dress" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!--////// ЦВЕТ КОСТЮМА  //////-->
+                  <div class="linenamecolors linehat">
+                    <div data-en="fabric & paint">ткани</div>
+                    <div data-en="fur & straw">мех и солома</div>
+                    <div data-en="metal & bone">металл и кость</div>
+                    <div data-en="leather">кожа</div>
+                  </div>
+
+                  <!--////// ЦВЕТ КОСТЮМА //////-->
+                  <div class="linenamecolors">
+                    <div class="lineboob">
+                      <div class="custom-select-wrapper-hair">
+                        <div id="dress_a_trigger" class="custom-select-trigger_short" title="Ткань A" aria-label="Ткань A" data-en-title="Fabric color A" data-en-aria-label="Fabric color A" >a</div>
+                        <div id="dress_a_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                      <div class="custom-select-wrapper-hair">
+                        <div id="dress_b_trigger" class="custom-select-trigger_short" title="Ткань B" aria-label="Ткань B" data-en-title="Fabric color B" data-en-aria-label="Fabric color B">b</div>
+                        <div id="dress_b_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                      <div class="custom-select-wrapper-hair">
+                        <div id="dress_c_trigger" class="custom-select-trigger_short" title="Ткань C" aria-label="Ткань C" data-en-title="Fabric color C" data-en-aria-label="Fabric color C">c</div>
+                        <div id="dress_c_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                      <div class="custom-select-wrapper-hair">
+                        <div id="dress_d_trigger" class="custom-select-trigger_short" title="Ткань D" aria-label="Ткань D" data-en-title="Fabric color D" data-en-aria-label="Fabric color D">d</div>
+                        <div id="dress_d_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                    </div>
+                    <div class="lineboob">
+                      <div class="custom-select-wrapper-hair">
+                        <div id="dress_e_trigger" class="custom-select-trigger_short" title="Мех E" aria-label="Мех E" data-en-title="Fur color E" data-en-aria-label="Fur color E" >e</div>
+                        <div id="dress_e_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                      <div class="custom-select-wrapper-hair">
+                        <div id="dress_f_trigger" class="custom-select-trigger_short" title="Мех F" aria-label="Мех F" data-en-title="Fur color F" data-en-aria-label="Fur color F">f</div>
+                        <div id="dress_f_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                    </div>
+                    <div class="lineboob">
+                      <div class="custom-select-wrapper-hair">
+                        <div id="dress_g_trigger" class="custom-select-trigger_short" title="Металл G" aria-label="Металл G" data-en-title="Metal color G" data-en-aria-label="Metal color G" >g</div>
+                        <div id="dress_g_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                      <div class="custom-select-wrapper-hair">
+                        <div id="dress_h_trigger" class="custom-select-trigger_short" title="Металл H" aria-label="Металл H" data-en-title="Metal color H" data-en-aria-label="Metal color H">h</div>
+                        <div id="dress_h_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                      <div class="custom-select-wrapper-hair">
+                        <div id="dress_i_trigger" class="custom-select-trigger_short" title="Металл I" aria-label="Металл I" data-en-title="Metal color I" data-en-aria-label="Metal color I">i</div>
+                        <div id="dress_i_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                    </div>
+                    <div class="lineboob">
+                      <div class="custom-select-wrapper-hair">
+                        <div id="dress_j_trigger" class="custom-select-trigger_short" title="Кожа J" aria-label="Кожа J" data-en-title="Leather color J" data-en-aria-label="Leather color J">j</div>
+                        <div id="dress_j_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                      <div class="custom-select-wrapper-hair">
+                        <div id="dress_k_trigger" class="custom-select-trigger_short" title="Кожа K" aria-label="Кожа K" data-en-title="Leather color K" data-en-aria-label="Leather color K">k</div>
+                        <div id="dress_k_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+                    </div>
+                    <div class="linekoob">
+                      <button id="random_dresscolor" class="random_button" type="button" title="Случайные цвета костюма" aria-label="Случайные цвета костюма" data-en-title="Random outfit colors" data-en-aria-label="Random outfit colors"> 🎲 </button>
+                      <div class="lock-wrapper">
+                        <input type="checkbox" id="lock-dress_color" class="lock" aria-label="Сохранить цвета костюма при NEW" data-en-aria-label="Keep outfit colors when clicking NEW">
+                        <label for="lock-dress_color" class="lock-label" title="Сохранить цвета костюма при NEW" data-en-title="Keep outfit colors when clicking NEW"><span class="lock-text"></span></label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="linedoob"></div>
+
+                  <!--////// ПРЕДМЕТ В ПРАВОЙ //////-->
+                  <div class="lineitem menuline"> <span class="menu-label" data-en="right">правая</span>
+                    <input id="item_right" class="numb" type="number">
+                    <button id="random_item_right" class="random_button"> 🎲 </button>
+                    <div id="item_right_name" class="name-select namelong"></div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="item_right_a_trigger" class="custom-select-trigger_short" title="Цвет A предмета в правой руке" data-en-title="Right-hand item color A">a</div>
+                      <div id="item_right_a_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="item_right_b_trigger" class="custom-select-trigger_short" title="Цвет B предмета в правой руке" data-en-title="Right-hand item color B">b</div>
+                      <div id="item_right_b_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="item_right_c_trigger" class="custom-select-trigger_short" title="Цвет C предмета в правой руке" data-en-title="Right-hand item color C">c</div>
+                      <div id="item_right_c_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="item_right_d_trigger" class="custom-select-trigger_short" title="Цвет D предмета в правой руке" data-en-title="Right-hand item color D">d</div>
+                      <div id="item_right_d_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="item_right_e_trigger" class="custom-select-trigger_short" title="Цвет E предмета в правой руке" data-en-title="Right-hand item color E">e</div>
+                      <div id="item_right_e_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <button id="random_item_right_color" class="random_button" type="button" title="Случайные цвета предмета в правой руке" data-en-title="Random right-hand item colors"> 🎲 </button>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-item_right" class="lock">
+                      <label for="zero-item_right" class="lock-label-zero" title="без предмета в правой" data-en-title="No right-hand item"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-item_right" class="lock">
+                      <label for="lock-item_right" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <!--////// ПРЕДМЕТ В ЛЕВОЙ //////-->
+                  <div class="lineitem menuline">
+                    <span class="menu-label" data-en="left">левая</span>
+                    <input id="item_left" class="numb" type="number">
+                    <button id="random_item_left" class="random_button"> 🎲 </button>
+                    <div id="item_left_name" class="name-select namelong"></div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="item_left_a_trigger" class="custom-select-trigger_short" title="Цвет A предмета в левой руке" data-en-title="Left-hand item color A">a</div>
+                      <div id="item_left_a_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="item_left_b_trigger" class="custom-select-trigger_short" title="Цвет B предмета в левой руке" data-en-title="Left-hand item color B">b</div>
+                      <div id="item_left_b_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="item_left_c_trigger" class="custom-select-trigger_short" title="Цвет C предмета в левой руке" data-en-title="Left-hand item color C">c</div>
+                      <div id="item_left_c_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="item_left_d_trigger" class="custom-select-trigger_short" title="Цвет D предмета в левой руке" data-en-title="Left-hand item color D">d</div>
+                      <div id="item_left_d_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="item_left_e_trigger" class="custom-select-trigger_short" title="Цвет E предмета в левой руке" data-en-title="Left-hand item color E">e</div>
+                      <div id="item_left_e_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <button id="random_item_left_color" class="random_button" type="button" title="Случайные цвета предмета в левой руке" data-en-title="Random left-hand item colors"> 🎲 </button>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-item_left" class="lock">
+                      <label for="zero-item_left" class="lock-label-zero" title="без предмета в левой" data-en-title="No left-hand item"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-item_left" class="lock">
+                      <label for="lock-item_left" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details id="panel-other" class="menu" aria-labelledby="heading-other" open>
+                <summary class="menu-section-title">
+                  <h2 id="heading-other" data-en="OTHER">ПРОЧЕЕ</h2>
+                </summary>
+                <div class="menu-section-content">
+                  <!--////// ФОН //////-->
+                  <div class="linelongtwo menuline"> <span class="menu-label" data-en="backdrop">фон</span>
+                    <input id="background" class="numb" type="number">
+                    <button id="random_background" class="random_button"> 🎲 </button>
+                    <div id="background_name" class="name-select namelong"></div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-background" class="lock">
+                      <label for="zero-background" class="lock-label-zero" title="без фона" data-en-title="No background"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-background" class="lock">
+                      <label for="lock-background" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!--////// ТЕНЬ и СВЕТ
+                  <div class="linelongthree menuline">
+                    <label id="light-label" for="light_enabled" data-en="light">свет</label>
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="light_enabled" class="lock" checked aria-labelledby="light-label">
+                      <label for="light_enabled" class="lock-label-zero light-label lock-label-toggle" aria-hidden="true"></label>
+                    </div>
+                    <div></div>
+                    <div></div>
+                    <span class="menu-label" data-en="shadow">тень</span>
+                    <input id="shadow_opacity" class="numb" type="number" min="0" max="100" step="1" aria-label="Непрозрачность тени в процентах" title="0 — без тени, 100 — полностью непрозрачная тень" data-en-title="0 hides the shadow. 100 makes it fully opaque." data-en-aria-label="Shadow opacity in percent">
+                    <button id="random_shadow_opacity" class="random_button" type="button" title="Случайная непрозрачность тени" aria-label="Случайная непрозрачность тени" data-en-title="Random shadow opacity" data-en-aria-label="Random shadow opacity"> 🎲 </button>
+                    <span data-en="opacity, %">непрозрачность, %</span>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-shadow_opacity" class="lock" aria-label="Без тени" data-en-aria-label="No shadow">
+                      <label for="zero-shadow_opacity" class="lock-label-zero" title="Без тени" data-en-title="No shadow"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-shadow_opacity" class="lock" aria-label="Закрепить тень при NEW" data-en-aria-label="Keep the shadow when clicking NEW">
+                      <label for="lock-shadow_opacity" class="lock-label" title="Закрепить тень при NEW" data-en-title="Keep the shadow when clicking NEW"><span class="lock-text"></span></label>
+                    </div>
+                  </div>
+
+
+                  <div class="linelongtwo menuline"> <span class="menu-label" data-en="outline">контур</span>
+                    <input id="contour_color" class="numb" type="number" aria-label="Номер цвета контура" data-en-aria-label="Outline color number">
+                    <button id="random_contour_color" class="random_button" type="button" title="Случайный цвет контура" aria-label="Случайный цвет контура" data-en-title="Random outline color" data-en-aria-label="Random outline color"> 🎲 </button>
+                    <div class="custom-select-wrapper">
+                      <div id="contour_color_trigger" class="custom-select-trigger" data-en="No outline">Без контура</div>
+                      <div id="contour_color_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-contour_color" class="lock" aria-label="Без контура" data-en-aria-label="No outline">
+                      <label for="zero-contour_color" class="lock-label-zero" title="Без контура" data-en-title="No outline"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-contour_color" class="lock" aria-label="Закрепить контур при NEW" data-en-aria-label="Keep the outline when clicking NEW">
+                      <label for="lock-contour_color" class="lock-label" title="Закрепить контур при NEW" data-en-title="Keep the outline when clicking NEW"><span class="lock-text"></span></label>
+                    </div>
+                  </div>
+                  //////-->
+
+
+                  <!--////// ПОДПИСЬ //////-->
+                  <div class="linelongearring menuline"> <span class="menu-label" data-en="caption">подпись</span>
+                      <input id="titleplate" class="numb" type="number">
+                      <button id="random_titleplate" class="random_button"> 🎲 </button>
+                      <input id="title" class="name-select namemiddle200" type="text" maxlength="40" placeholder="Имя или подпись" aria-label="Текст подписи" data-en-aria-label="Caption text" data-en-placeholder="Name or caption">
+
+                      <div class="custom-select-wrapper-hair">
+                        <div id="titleplate_trigger" class="custom-select-trigger_short" title="Палитра плашки" data-en-title="Nameplate palette"></div>
+                        <div id="titleplate_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+
+                      <div class="custom-select-wrapper-hair">
+                        <div id="title_trigger" class="custom-select-trigger_short" title="Цвет текста" data-en-title="Text color"></div>
+                        <div id="title_dropdown" class="custom-select-dropdown"></div>
+                      </div>
+
+                      <button id="random_titleplate_color" class="random_button"> 🎲 </button>
+
+                      <div class="lock-wrapper-iris">
+                        <input type="checkbox" id="zero-titleplate" class="lock">
+                        <label for="zero-titleplate" class="lock-label-zero" title="без подписи" data-en-title="No caption"><span class="lock-text-zero"></span></label>
+                      </div>
+
+                      <div class="lock-wrapper">
+                        <input type="checkbox" id="lock-titleplate" class="lock">
+                        <label for="lock-titleplate" class="lock-label">
+                          <span class="lock-text"></span>
+                        </label>
+                      </div>
+                    </div>
+                  <footer class="information">
+                    <div class="information-controls">
+                      <nav class="information-links" aria-label="Соцсети" data-en-aria-label="Social links"></nav>
+                    </div>
+                    <div class="information-notes">
+                      <p data-en="Hello, dear friend! I'm glad you stopped by. I hope you'll find my generator useful.">Здравствуй, дорогой друг! Рад, что ты заглянул. Надеюсь, моё творение для себя ты найдёшь полезным.</p>
+                      <p data-en="I'd love to hear your suggestions, feedback, and bug reports. Find me wherever you can (social media links are above).">Жду твоих пожеланий, замечаний и наводок на баги. Ищи меня там, где найдёшь (выше есть ссылки на соцсети).</p>
+                      <p data-en="МИРУМИР!">МИРУМИР!</p>
+                    </div>
+                    <div class="information-censorship">
+                      <input type="checkbox" id="censorship_enabled" class="lock" checked
+                             aria-label="Цензура" data-en-aria-label="Censorship">
+                      <label for="censorship_enabled" class="censorship-icon"></label>
+                    </div>
+                  </footer>
+                  <p class="lastword">НЫХ - 261220 </p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <iframe class="token-workspace" src="token.html" title="Сборка токена" data-en-title="Token editor"></iframe>
+      </div>
+
+  </body>
+  <!--///////////////////////////////////////////////////////////////////////-->
+</html>

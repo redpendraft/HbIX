@@ -105,7 +105,7 @@ const Config = (function () {
         storageKey: 'portrait_key',
 
         // Значения при открытии страницы, в том числе при восстановлении ключа.
-        startup: { head: 0, light_enabled: 1, contour_color: 0, titleplate: 0 },
+        startup: { head: 0, chest: 0, light_enabled: 1, contour_color: 0, titleplate: 0 },
 
         // Значения по умолчанию для связок, подбородка, текста и токена.
         defaults: {

@@ -1,3 +1,5 @@
 .vscode/
 Update-Images.cmd
 Update-Images.ps1
+elements/compress.bat
+elements/optipng.exe

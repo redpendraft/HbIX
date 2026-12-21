@@ -46,7 +46,7 @@
 
     {"name": "helmet_color_h",     "length": 2, "min":     1, "max":   1},
 
-    {"name": "background",         "length": 2, "min":     0, "max":  14},
+    {"name": "background",         "length": 2, "min":     0, "max":  15},
     {"name": "facemark",           "length": 2, "min":     0, "max":  26},
 
     {"name": "body",               "length": 2, "min":     0, "max":  9},
@@ -396,21 +396,22 @@
     "x": 0,
     "y": 0,
     "items": [
-      {"id":  0, "name": "без фона",                               "name_en": "No background",                                    "path": "",                  "tags": []},
-      {"id":  1, "name": "Драппировка-серь",                       "name_en": "Gray drapery",                                     "path": "background_01.png", "tags": []},
-      {"id":  2, "name": "Драппировка-гранат",                     "name_en": "Garnet drapery",                                   "path": "background_02.png", "tags": []},
-      {"id":  3, "name": "Драппировка-синева",                     "name_en": "Blue drapery",                                     "path": "background_03.png", "tags": []},
-      {"id":  4, "name": "Драппировка-охра",                       "name_en": "Ochre drapery",                                    "path": "background_04.png", "tags": []},
-      {"id":  5, "name": "Драппировка-зелень",                     "name_en": "Green drapery",                                    "path": "background_05.png", "tags": []},
-      {"id":  6, "name": "Старый балкон",                          "name_en": "The old balcony",                                                                                             "path": "background_06.png", "tags": []},
-      {"id":  7, "name": "Теремной дворец (1877) Поленов В.Д.",    "name_en": "Terem Palace (1877), V. D. Polenov",               "path": "background_07.png", "tags": []},
-      {"id":  8, "name": "Спокойный зимний лес",                   "name_en": "Quiet winter forest",                              "path": "background_08.png", "tags": []},
-      {"id":  9, "name": "Берёзовая роща осенью",                  "name_en": "Birch grove in autumn",                            "path": "background_09.png", "tags": []},
-      {"id": 10, "name": "Рабоче-технический",                     "name_en": "Working backdrop",                                 "path": "background_10.png", "tags": []},
-      {"id": 11, "name": "Это точно PNG?",                         "name_en": "It's PNG, I swear!",                                      "path": "background_11.png", "tags": []},
-      {"id": 12, "name": "гринскрин",                              "name_en": "Green screen",                                     "path": "background_12.png", "tags": []},
-      {"id": 13, "name": "Арест гугенотки... (1875) Поленов В.Д.", "name_en": "Arrest of a Huguenot Woman (1875), V. D. Polenov", "path": "background_13.png", "tags": []},
-      {"id": 14, "name": "Руины",                                  "name_en": "Ruins",                                            "path": "background_14.png", "tags": []}
+      {"id":  0, "name": "без фона",                                "name_en": "No background",                                    "path": "",                  "tags": []},
+      {"id":  1, "name": "Драппировка-серь",                        "name_en": "Gray drapery",                                     "path": "background_01.png", "tags": []},
+      {"id":  2, "name": "Драппировка-гранат",                      "name_en": "Garnet drapery",                                   "path": "background_02.png", "tags": []},
+      {"id":  3, "name": "Драппировка-синева",                      "name_en": "Blue drapery",                                     "path": "background_03.png", "tags": []},
+      {"id":  4, "name": "Драппировка-охра",                        "name_en": "Ochre drapery",                                    "path": "background_04.png", "tags": []},
+      {"id":  5, "name": "Драппировка-зелень",                      "name_en": "Green drapery",                                    "path": "background_05.png", "tags": []},
+      {"id":  6, "name": "Старый балкон",                           "name_en": "The old balcony",                                  "path": "background_06.png", "tags": []},
+      {"id":  7, "name": "Теремной дворец (1877) Поленов В.Д.",     "name_en": "Terem Palace (1877), V. D. Polenov",               "path": "background_07.png", "tags": []},
+      {"id":  8, "name": "Спокойный зимний лес",                    "name_en": "Quiet winter forest",                              "path": "background_08.png", "tags": []},
+      {"id":  9, "name": "Берёзовая роща осенью",                   "name_en": "Birch grove in autumn",                            "path": "background_09.png", "tags": []},
+      {"id": 10, "name": "Рабоче-технический",                      "name_en": "Working backdrop",                                 "path": "background_10.png", "tags": []},
+      {"id": 11, "name": "Это точно PNG?",                          "name_en": "It's PNG, I swear!",                               "path": "background_11.png", "tags": []},
+      {"id": 12, "name": "гринскрин",                               "name_en": "Green screen",                                     "path": "background_12.png", "tags": []},
+      {"id": 13, "name": "Арест гугенотки... (1875) Поленов В.Д.",  "name_en": "Arrest of a Huguenot Woman (1875), V. D. Polenov", "path": "background_13.png", "tags": []},
+      {"id": 14, "name": "Руины",                                   "name_en": "Ruins",                                            "path": "background_14.png", "tags": []},
+      {"id": 15, "name": "Набережная Невы... (1835) Воробьёв М.Н.", "name_en": "Sphinxes lining a quay... (1835), M. N. Vorobyov", "path": "background_14.png", "tags": []}
     ]
   },
 
@@ -708,7 +709,7 @@
       {"id": 43, "name": "Норманский с кольчугой",           "name_en": "Norman helmet with mail",       "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_bfgh"]},
       {"id": 44, "name": "Норманский шлем с подшлемником",   "name_en": "Norman helmet with arming cap", "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_abgh"]},
       {"id": 45, "name": "Тюркский шлем",                    "name_en": "Turkic helmet",                 "tags": ["closetop", "fullhead", "hidebeardwidth", "colors_afg"]},
-      {"id": 46, "name": "Славянский шлем",                  "name_en": "Slavic helmet",                 "tags": ["closetop", "fullhead", "colors_afg"]},
+      {"id": 46, "name": "Славянский шлем",                  "name_en": "Slavic helmet",                 "tags": ["closetop", "fullhead", "hidebeardwidth", "colors_afg"]},
       {"id": 47, "name": "Шапель с кольчугой и тканью",      "name_en": "Kettle hat with mail and cloth","tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_abfgh"]},
       {"id": 48, "name": "Шапель с кольчужным капюшоном",    "name_en": "Kettle hat with mail coif",     "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_abcfgh"]},
       {"id": 49, "name": "Волчья накидка",                   "name_en": "Wolf pelt cloak",               "tags": ["closetop", "fullhead", "colors_defh"]},

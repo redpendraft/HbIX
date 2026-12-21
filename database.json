@@ -25,12 +25,12 @@
     {"name": "beard",              "length": 2, "min":     0, "max":  25},
     {"name": "stubble",            "length": 1, "min":     0, "max":   4},
 
-    {"name": "hair_color_a",       "length": 2, "min":     1, "max":  16},
-    {"name": "hair_color_b",       "length": 2, "min":     1, "max":  16},
-    {"name": "hair_color_c",       "length": 2, "min":     1, "max":  16},
-    {"name": "hair_color_d",       "length": 2, "min":     1, "max":  16},
-    {"name": "hair_color_e",       "length": 2, "min":     1, "max":  16},
-    {"name": "hair_color_f",       "length": 2, "min":     1, "max":  16},
+    {"name": "hair_color_a",       "length": 2, "min":     1, "max":  17},
+    {"name": "hair_color_b",       "length": 2, "min":     1, "max":  17},
+    {"name": "hair_color_c",       "length": 2, "min":     1, "max":  17},
+    {"name": "hair_color_d",       "length": 2, "min":     1, "max":  17},
+    {"name": "hair_color_e",       "length": 2, "min":     1, "max":  17},
+    {"name": "hair_color_f",       "length": 2, "min":     1, "max":  17},
 
     {"name": "helmet",             "length": 3, "min":     0, "max":  61},
 
@@ -320,7 +320,8 @@
       {"id": 13, "name": "синий",           "name_en": "Blue",         "colors": ["#414c93", "#5f51a5", "#5b72bf", "#7799d8", "#2c315f", "#414183"]},
       {"id": 14, "name": "голубой",         "name_en": "Light blue",   "colors": ["#3c7797", "#4a91ab", "#5ea9be", "#74c0d1", "#2a4765", "#2d5d7d"]},
       {"id": 15, "name": "фиолетовый",      "name_en": "Purple",       "colors": ["#724a7c", "#90587c", "#aa729b", "#c386ad", "#4e3859", "#5f4366"]},
-      {"id": 16, "name": "розовый",         "name_en": "Pink",         "colors": ["#af5669", "#c86c7b", "#dd7b77", "#ec9693", "#743851", "#984860"]}
+      {"id": 16, "name": "розовый",         "name_en": "Pink",         "colors": ["#af5669", "#c86c7b", "#dd7b77", "#ec9693", "#743851", "#984860"]},
+      {"id": 17, "name": "золотой",         "name_en": "Gold",         "colors": ["#c2813a", "#e4a240", "#ebba58", "#f7cf68", "#7f5646", "#a56241"]}
     ]
   },
 

@@ -46,7 +46,7 @@
 
     {"name": "helmet_color_h",     "length": 2, "min":     1, "max":   1},
 
-    {"name": "background",         "length": 2, "min":     0, "max":  15},
+    {"name": "background",         "length": 2, "min":     0, "max":  16},
     {"name": "facemark",           "length": 2, "min":     0, "max":  26},
 
     {"name": "body",               "length": 2, "min":     0, "max":  9},
@@ -411,7 +411,9 @@
       {"id": 12, "name": "гринскрин",                               "name_en": "Green screen",                                     "path": "background_12.png", "tags": []},
       {"id": 13, "name": "Арест гугенотки... (1875) Поленов В.Д.",  "name_en": "Arrest of a Huguenot Woman (1875), V. D. Polenov", "path": "background_13.png", "tags": []},
       {"id": 14, "name": "Руины",                                   "name_en": "Ruins",                                            "path": "background_14.png", "tags": []},
-      {"id": 15, "name": "Набережная Невы... (1835) Воробьёв М.Н.", "name_en": "Sphinxes lining a quay... (1835), M. N. Vorobyov", "path": "background_15.png", "tags": []}
+      {"id": 15, "name": "Набережная Невы... (1835) Воробьёв М.Н.", "name_en": "Sphinxes lining a quay... (1835), M. N. Vorobyov", "path": "background_15.png", "tags": []},
+      {"id": 16, "name": "Поле перед грозой",                       "name_en": "The field before a thunderstorm",                  "path": "background_16.png", "tags": []},
+      {"id": 17, "name": "Красная штора",                           "name_en": "Red drapes",                                       "path": "background_17.png", "tags": []}
     ]
   },
 

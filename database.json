@@ -4,7 +4,7 @@
     {"name": "nose",               "length": 2, "min":     1, "max":  27},
     {"name": "brow",               "length": 2, "min":     0, "max":  16},
     {"name": "eyes",               "length": 2, "min":     1, "max":  15},
-    {"name": "iris",               "length": 2, "min":     1, "max":  27},
+    {"name": "iris",               "length": 2, "min":     1, "max":  29},
     {"name": "right_eye_color",    "length": 2, "min":     1, "max":  19},
     {"name": "left_eye_color",     "length": 2, "min":     1, "max":  19},
     {"name": "jaw",                "length": 2, "min":     1, "max":   9},
@@ -761,7 +761,9 @@
       {"id": 24, "name": " ", "path": "iris_24.png", "tags": ["", ""]},
       {"id": 25, "name": " ", "path": "iris_25.png", "tags": ["", ""]},
       {"id": 26, "name": " ", "path": "iris_26.png", "tags": ["", ""]},
-      {"id": 27, "name": " ", "path": "iris_27.png", "tags": ["", ""]}
+      {"id": 27, "name": " ", "path": "iris_27.png", "tags": ["", ""]},
+      {"id": 28, "name": " ", "path": "iris_28.png", "tags": ["", ""]},
+      {"id": 29, "name": " ", "path": "iris_29.png", "tags": ["", ""]}
     ]
   },
 

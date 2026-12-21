@@ -3,3 +3,5 @@ Update-Images.cmd
 Update-Images.ps1
 elements/compress.bat
 elements/optipng.exe
+menuimg/compress.bat
+menuimg/optipng.exe

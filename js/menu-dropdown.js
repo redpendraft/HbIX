@@ -32,7 +32,9 @@ const Dropdown = (function () {
         const viewport = window.visualViewport;
         const left = viewport ? viewport.offsetLeft : 0;
         const viewportTop = viewport ? viewport.offsetTop : 0;
-        const top = Math.max(viewportTop, toolbar?.getBoundingClientRect().bottom ?? viewportTop);
+        // Списки из прокручиваемого меню не перекрывают шапку. У самой шапки есть свой список.
+        const top = toolbar && !toolbar.contains(trigger)
+            ? Math.max(viewportTop, toolbar.getBoundingClientRect().bottom) : viewportTop;
         const width = viewport ? viewport.width : document.documentElement.clientWidth;
         const height = viewport ? viewport.height : document.documentElement.clientHeight;
         const right = left + width;

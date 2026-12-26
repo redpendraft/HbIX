@@ -6,7 +6,7 @@
      1. ПОРТРЕТ — слои друг на друга на прозрачном холсте, затем перекраска по
         палитрам (перекраска — в portrait-recolor.js). Фон сюда не попадает.
      2. ТЕНЬ — отдельный холст; белое убирается, тёмное обрезается по портрету.
-     3. ИТОГ — фон, контур, портрет с тенью, свет в режиме screen, мозаика, подпись.
+     3. ИТОГ — фон, подсветка силуэта, портрет с тенью, свет по тегам, мозаика, подпись.
    Поэтому палитры никогда не перекрашивают фон, а фон можно выключить целиком.
    Какие слои считаются фоном — Config.background.layers.
 
@@ -31,7 +31,7 @@ const Portrait = (function () {
     let ctx = null;
     let portraitCanvas = null;   // скрытый прозрачный холст: сюда собирается ТОЛЬКО портрет, здесь же идёт перекраска
     let portraitCtx = null;
-    let contourCtx = null;
+    let shineCtx = null;
     let shadowCtx = null;
     let captionFreeCtx = null;
     let hasCaption = false;
@@ -43,6 +43,7 @@ const Portrait = (function () {
     const IMAGE_CACHE_LIMIT = 500;
     const reportedMissing = new Set();
     let catalogReady;
+    let imageCatalog = null;
 
     let drawing = false;
     let drawPending = false;
@@ -61,7 +62,7 @@ const Portrait = (function () {
         portraitCanvas.height = canvas.height;
         // Мы часто читаем пиксели для перекраски — браузеру так удобнее работать
         portraitCtx = portraitCanvas.getContext('2d', { willReadFrequently: true });
-        contourCtx = null;
+        shineCtx = null;
         shadowCtx = null;
         captionFreeCtx = null;
         hasCaption = false;
@@ -215,7 +216,7 @@ const Portrait = (function () {
         }
 
         if (Assembly.handles(layerKey)) {
-            return withHeadFolder(Assembly.resolve(layerKey, assemblyContext), head);
+            return withHeadFolder(Assembly.resolve(layerKey, assemblyContext, catalogVariant), head);
         }
 
         const category = categoryOfLayer(layerKey);
@@ -304,6 +305,13 @@ const Portrait = (function () {
         catch { return catalog.files.has(path); }
     }
 
+    // Вариант ищем только по уже загруженному списку. Без каталога берём базовый PNG.
+    function catalogVariant(path, suffix) {
+        if (!imageCatalog) return null;
+        const variant = withSuffix(path, suffix);
+        return inCatalog(imageCatalog, imagePath(variant)) ? variant : null;
+    }
+
     // Портрет и токен используют общий каталог и общий кеш. Одновременные запросы
     // одного файла ждут одну загрузку. После сбоя следующая отрисовка запросит его снова.
     async function loadImage(path) {
@@ -342,7 +350,7 @@ const Portrait = (function () {
     }
 
     // Имя берётся после всех подстановок позы, шлема и других деталей.
-    // Контур и тень необязательны, поэтому отсутствующие файлы не имеют заглушки.
+    // У слоя может не быть своей тени.
     function loadAuxiliaryImage(path, folder, relativePath) {
         const filename = path.split(/[?#]/, 1)[0].split('/').pop();
         return /\.png$/i.test(filename) ? loadImage(folder + (relativePath || filename)) : null;
@@ -362,54 +370,67 @@ const Portrait = (function () {
         return { img: maskCanvas, x: 0, y: 0 };
     }
 
-    // Оба вспомогательных изображения следуют итоговому имени и смещению слоя.
-    async function loadLayer(layer, withContour, withShadow) {
+    // Тень следует итоговому имени и смещению слоя.
+    async function loadLayer(layer, withShadow) {
         if (!layer) return null;
 
         const originalLoading = loadImage(layer.path);
         // Незавершённые необязательные детали можно оставить без PNG.
-        if (layer.optional && !(await originalLoading)) return null;
+        if (layer.optional && !(await originalLoading)) {
+            // При устаревшем каталоге или ошибке загрузки возвращаемся к базовому рисунку.
+            return layer.fallback ? loadLayer(layer.fallback, withShadow) : null;
+        }
 
         const masked = layer.kind === 'teeth';
-        const [original, mask, contour, shadow] = await Promise.all([
+        const [original, mask, shadow] = await Promise.all([
             originalLoading,
             masked ? loadImage(layer.maskPath) : null,
-            withContour ? loadAuxiliaryImage(layer.path, Config.contour.folder, layer.auxiliaryPath) : null,
             withShadow ? loadAuxiliaryImage(layer.path, Config.shadow.folder, layer.auxiliaryPath) : null
         ]);
 
         if (masked) {
             if (!original || !mask) return null;
             const teeth = buildMaskedTeeth(layer, original, mask);
-            if (contour) teeth.contour = buildMaskedTeeth(layer, contour, mask).img;
             if (shadow) teeth.shadow = buildMaskedTeeth(layer, shadow, mask).img;
             return teeth;
         }
 
-        if (original) return { img: original, contour: contour, shadow: shadow, x: layer.x, y: layer.y };
+        if (original) return { img: original, shadow: shadow, x: layer.x, y: layer.y };
 
         const fallback = await loadMissingLayerImage(layer.path);
         return fallback ? { img: fallback, x: layer.x, y: layer.y } : null;
     }
 
-    function composeContour(layers, color) {
-        if (!contourCtx) {
-            const contourCanvas = document.createElement('canvas');
-            contourCanvas.width = canvas.width;
-            contourCanvas.height = canvas.height;
-            contourCtx = contourCanvas.getContext('2d');
+    // Ползунок и портрет используют один цвет. Без тега #RRGGBB подсветка пропускается.
+    function contourShineColor() {
+        const field = Config.background.field;
+        const tags = State.find(field, State.selection[field])?.tags;
+        if (!Array.isArray(tags)) return null;
+        return tags.find(tag => typeof tag === 'string' && /^#[0-9a-f]{6}$/i.test(tag)) || null;
+    }
+
+    function drawContourShine(shine) {
+        if (!shineCtx) {
+            const buffer = document.createElement('canvas');
+            buffer.width = canvas.width;
+            buffer.height = canvas.height;
+            shineCtx = buffer.getContext('2d');
         }
 
-        contourCtx.clearRect(0, 0, canvas.width, canvas.height);
-        layers.forEach(function (layer) {
-            contourCtx.drawImage(layer.contour, layer.x, layer.y);
-        });
+        // Сначала объединяем силуэты. В местах пересечения яркость не удваивается.
+        shineCtx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const { x, y } of Config.contourShine.offsets) {
+            shineCtx.drawImage(portraitCanvas, x, y);
+        }
+        shineCtx.globalCompositeOperation = 'source-in';
+        shineCtx.fillStyle = shine.color;
+        shineCtx.fillRect(0, 0, canvas.width, canvas.height);
+        shineCtx.globalCompositeOperation = 'source-over';
 
-        contourCtx.globalCompositeOperation = 'source-in';
-        contourCtx.fillStyle = color;
-        contourCtx.fillRect(0, 0, canvas.width, canvas.height);
-        contourCtx.globalCompositeOperation = 'source-over';
-        return contourCtx.canvas;
+        ctx.save();
+        ctx.globalAlpha = shine.opacity;
+        ctx.drawImage(shineCtx.canvas, 0, 0);
+        ctx.restore();
     }
 
     // Сначала складываем бинарные PNG в обычном порядке слоёв. Белая область
@@ -443,7 +464,7 @@ const Portrait = (function () {
         }
         shadowCtx.putImageData(pixels, 0, 0);
 
-        // Маска берётся с целого портрета, без фона и контура. Тень может выходить
+        // Маска берётся с целого портрета, без фона и подсветки. Тень может выходить
         // за границы породившего её элемента, но остаётся внутри персонажа.
         shadowCtx.globalCompositeOperation = 'destination-in';
         shadowCtx.drawImage(portraitCanvas, 0, 0);
@@ -475,6 +496,34 @@ const Portrait = (function () {
         return !excluded || !Object.entries(excluded).some(matchesLightField);
     }
 
+    // В тегах можно писать mode_soft_light или mode_soft-light.
+    const lightModes = new Set([
+        'source-over', 'screen', 'multiply', 'overlay', 'darken', 'lighten', 'lighter',
+        'color-dodge', 'color-burn', 'hard-light', 'soft-light', 'difference', 'exclusion',
+        'hue', 'saturation', 'color', 'luminosity'
+    ]);
+
+    function lightStyle(item) {
+        let mode;
+        let opacity;
+        const tags = Array.isArray(item.tags) ? item.tags : [];
+        for (const tag of tags) {
+            if (typeof tag !== 'string' || !tag.startsWith('mode_')) continue;
+            const value = tag.slice(5).replace(/_/g, '-');
+            const percent = /^opacity(\d{1,3})$/.exec(value);
+            if (percent && Number(percent[1]) <= 100) opacity = Number(percent[1]) / 100;
+            else if (value === 'normal') mode = 'source-over';
+            else if (lightModes.has(value)) mode = value;
+        }
+
+        // Старые эффекты без режима сохраняют screen. Один mode_opacity25
+        // означает обычное наложение 25 %, вместе с mode_screen — screen 25 %.
+        return {
+            mode: mode ?? (opacity === undefined ? 'screen' : 'source-over'),
+            opacity: opacity ?? 1
+        };
+    }
+
     function loadLight(assemblyContext) {
         const section = State.database.light;
         if (State.selection.light_enabled !== 1 || !section || !Array.isArray(section.items)) {
@@ -490,13 +539,14 @@ const Portrait = (function () {
         return Promise.all(matches.map(function (item) {
             const path = 'shine/' + item.path.trim();
             const offset = hasTag(item, 'handholdsright') ? rightHandOffset : null;
+            const style = lightStyle(item);
             return loadImage(path).then(function (image) {
                 const url = imagePath(path);
                 if (!image && !reportedMissing.has(url)) {
                     reportedMissing.add(url);
                     console.warn('Нет PNG света: ' + url);
                 }
-                return image ? { image: image, x: x + (offset?.x ?? 0), y: y + (offset?.y ?? 0) } : null;
+                return image ? { image, x: x + (offset?.x ?? 0), y: y + (offset?.y ?? 0), ...style } : null;
             });
         })).then(function (layers) { return layers.filter(Boolean); });
     }
@@ -504,7 +554,7 @@ const Portrait = (function () {
     // ---- Сборка -----------------------------------------------------------------------
     // loadedLayers идут в том же порядке, что и Config.renderOrder.
     // withBackground — нужно ли подложить фон (решено в момент вызова draw).
-    function compose(loadedLayers, colorSnapshot, withBackground, contourColor, shadowOpacity, lightLayers, masks, caption) {
+    function compose(loadedLayers, colorSnapshot, withBackground, shine, shadowOpacity, lightLayers, masks, caption) {
         // 1. Портрет — на прозрачном холсте, без фона
         portraitCtx.clearRect(0, 0, portraitCanvas.width, portraitCanvas.height);
         Config.renderOrder.forEach(function (layerKey, i) {
@@ -531,7 +581,7 @@ const Portrait = (function () {
             }
         }
 
-        // 3. Итог: фон, контур, портрет
+        // 3. Итог — фон, подсветка силуэта, портрет
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         if (withBackground) {
             ctx.fillStyle = Config.background.color;
@@ -544,18 +594,16 @@ const Portrait = (function () {
                 }
             });
         }
-        if (contourColor) {
-            const contours = loadedLayers.filter(function (layer) { return layer && layer.contour; });
-            if (contours.length) ctx.drawImage(composeContour(contours, contourColor), 0, 0);
-        }
+        if (shine?.color) drawContourShine(shine);
         ctx.drawImage(portraitCanvas, 0, 0);
 
-        if (lightLayers.length) {
+        lightLayers.forEach(function (layer) {
             ctx.save();
-            ctx.globalCompositeOperation = 'screen';
-            lightLayers.forEach(function (layer) { ctx.drawImage(layer.image, layer.x, layer.y); });
+            ctx.globalCompositeOperation = layer.mode;
+            ctx.globalAlpha = layer.opacity;
+            ctx.drawImage(layer.image, layer.x, layer.y);
             ctx.restore();
-        }
+        });
 
         Censorship.apply(ctx, masks);
 
@@ -592,6 +640,8 @@ const Portrait = (function () {
 
     async function drawLatest() {
         try {
+            // Выбираем имена файлов после загрузки images.json, в том числе при первом запуске.
+            imageCatalog = await catalogReady;
             while (drawPending) {
                 drawPending = false;
                 await drawOne();
@@ -609,9 +659,9 @@ const Portrait = (function () {
         // Если фона нет (выключен или выбран номер 0), его картинки даже не загружаются.
         const withBackground = backgroundVisible();
         const colorSnapshot = Recolor.snapshot();
-        const contour = Config.contour.enabled === false ? null :
-            State.find(Config.contour.field, State.selection[Config.contour.field]);
-        const contourColor = contour && contour.id !== 0 ? contour.colors[0] : null;
+        const level = State.selection[Config.contourShine.field];
+        const shine = Config.contourShine.enabled && level > 0
+            ? { color: contourShineColor(), opacity: Config.contourShine.opacity[level] / 100 } : null;
         const shadowOpacity = Config.shadow.enabled === false ? 0 :
             Math.max(0, Math.min(100, Number(State.selection[Config.shadow.field]) || 0)) / 100;
         const assemblyContext = Assembly.context();
@@ -620,7 +670,7 @@ const Portrait = (function () {
             const portraitLayer = !isBackgroundLayer(layerKey);
             if (!portraitLayer && !withBackground) return null;
             const layer = resolveLayer(layerKey, false, assemblyContext);
-            return loadLayer(layer, contourColor && portraitLayer, shadowOpacity > 0 && portraitLayer);
+            return loadLayer(layer, shadowOpacity > 0 && portraitLayer);
         });
 
         const captionSnapshot = hiddenLayers.titleplate ? null : Titleplate.snapshot();
@@ -631,7 +681,7 @@ const Portrait = (function () {
             Promise.all(loading), lightLoading, maskLoading, captionLoading
         ]);
         if (drawPending) return;   // устаревшую сборку не показываем
-        compose(loadedLayers, colorSnapshot, withBackground, contourColor, shadowOpacity, lightLayers, masks, caption);
+        compose(loadedLayers, colorSnapshot, withBackground, shine, shadowOpacity, lightLayers, masks, caption);
         canvas.setAttribute('data-rendered', '');
         canvas.dispatchEvent(new Event('portrait:rendered'));
     }
@@ -651,6 +701,7 @@ const Portrait = (function () {
         get canvasWithoutCaption() { return hasCaption ? captionFreeCtx.canvas : canvas; },
         get backgroundEnabled() { return backgroundEnabled; },
         get backgroundVisible() { return backgroundVisible(); },
+        get contourShineColor() { return contourShineColor(); },
         init: init,
         draw: draw,
         ready: ready,

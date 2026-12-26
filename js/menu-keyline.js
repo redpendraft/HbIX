@@ -151,7 +151,7 @@ const MenuKeyline = (function () {
         const newButton = el('generatekey');
         if (newButton) {
             newButton.addEventListener('click', function () {
-                Random.everything(Menu.isLocked);
+                Random.everything(Menu.isLocked, MenuGeneration.pools);
                 Menu.syncFromState();
                 actions.commit();
             });

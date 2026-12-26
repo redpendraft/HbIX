@@ -4,7 +4,9 @@
    Random.item('hair')       — выбрать случайную причёску (не ту, что уже выбрана)
    Random.colors('hair_color') — перебросить цвета группы, исключая текущий цвет при наличии выбора
    Random.chin()             — случайный подбородок
-   Random.everything(isLocked) — новый персонаж из незакрытых частей, повторы допустимы
+   Random.section(name, isLocked) — незакреплённые строки и цвета одного раздела
+   Random.everything(isLocked, pools) — новый персонаж из незакрытых частей, повторы допустимы
+   pools — необязательные списки вариантов из generation.json только для кнопки NEW
 
    Всё это только меняет State.selection. Поля меню и картинку обновляют
    другие части программы (см. app.js).
@@ -16,7 +18,7 @@ const Random = (function () {
         return list[Math.floor(Math.random() * list.length)];
     }
 
-    // У кубика текущий вариант исключается, если доступен другой; NEW берёт весь список.
+    // Только кубик строки исключает текущий вариант при наличии другого.
     function roll(list, currentId, forNewPortrait) {
         const candidates = forNewPortrait ? list : list.filter(function (item) { return item.id !== currentId; });
         return anyOf(candidates.length ? candidates : list);
@@ -24,17 +26,19 @@ const Random = (function () {
 
     // ---- Части лица ------------------------------------------------------------
     // Выбирается только из допустимых номеров (key_schema), которые есть в базе.
-    function item(category, forNewPortrait = false) {
+    function item(category, forNewPortrait = false, pools) {
         if (category === Config.shadow.field && Config.shadow.enabled === false) return;
+        if (category === Config.contourShine.field && Config.contourShine.enabled === false) return;
         const fields = Config.itemGroups[category] || [category];
         fields.forEach(function (field) {
-            const list = State.choices(field);
+            const list = pools?.get(field) ?? State.choices(field);
             if (list.length) State.selection[field] = roll(list, State.selection[field], forNewPortrait).id;
         });
     }
 
-    function chin() {
-        State.selection.chin = Math.random() < 0.5 ? 1 : 0;
+    function chin(pools) {
+        const list = pools?.get('chin');
+        State.selection.chin = list ? anyOf(list).id : (Math.random() < 0.5 ? 1 : 0);
     }
 
     // ---- Цвета -----------------------------------------------------------------
@@ -43,14 +47,13 @@ const Random = (function () {
     // получают цвет главного канала. Иначе каждый канал бросается отдельно.
     // Цвета выбираются только из допустимых номеров (key_schema) каждого канала.
     // NEW включает и вариант «без цвета», если он предусмотрен в палитре.
-    function colors(group, forNewPortrait = false) {
-        if (group === Config.contour.field && Config.contour.enabled === false) return;
+    function colors(group, forNewPortrait = false, pools) {
         const sel = State.selection;
         const channels = State.channelsOfGroup(group);
         const main = channels.find(function (c) { return c.main; });
 
         channels.forEach(function (channel) {
-            let list = State.choices(channel.field);
+            let list = pools?.get(channel.field) ?? State.choices(channel.field);
             if (!forNewPortrait && channel.emptyId !== undefined) {
                 list = list.filter(function (palette) { return palette.id !== channel.emptyId; });
             }
@@ -66,17 +69,22 @@ const Random = (function () {
         });
     }
 
-    // ---- Всё сразу (кнопка NEW) -------------------------------------------------
-    // isLocked(имя) — функция, которая говорит, закрыта ли часть замком.
-    function everything(isLocked) {
-        Config.randomItemOrder.forEach(function (category) {
-            if (!isLocked(category)) item(category, true);
+    // Раздел и NEW используют одни и те же замки, группы и связки цветов.
+    function section(name, isLocked, pools) {
+        const parts = Config.randomSections[name];
+        parts.items.forEach(function (category) {
+            if (isLocked(category)) return;
+            item(category, true, pools);
+            if (category === 'jaw') chin(pools);
         });
+        parts.colors.forEach(function (group) {
+            if (!isLocked(group)) colors(group, true, pools);
+        });
+    }
 
-        if (!isLocked('jaw')) chin();
-
-        Config.randomColorOrder.forEach(function (group) {
-            if (!isLocked(group)) colors(group, true);
+    function everything(isLocked, pools) {
+        Object.keys(Config.randomSections).forEach(function (name) {
+            section(name, isLocked, pools);
         });
     }
 
@@ -84,6 +92,7 @@ const Random = (function () {
         item: item,
         chin: chin,
         colors: colors,
+        section: section,
         everything: everything
     };
 })();

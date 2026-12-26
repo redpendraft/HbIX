@@ -26,6 +26,8 @@ const App = (function () {
     }
 
     function showCurrentKey() {
+        // В том числе после ввода старого ключа и отмены/повтора.
+        Assembly.syncItemPoses();
         const key = Key.encode();
         MenuKeyline.showKey(key);
         remember(key);
@@ -38,9 +40,11 @@ const App = (function () {
     }
 
     // ---- Пользователь изменил персонажа ----------------------------------------------
-    function commit() {
-        KeyHistory.push(showCurrentKey());
-        redraw();
+    function commit(options) {
+        // Пока движется ползунок, показываем ключ и портрет. В историю попадает только итог.
+        const key = showCurrentKey();
+        if (!options?.preview) KeyHistory.push(key);
+        if (!options?.alreadyDrawn) redraw();
     }
 
     // ---- Персонаж заменён целиком (отмена / повтор) --------------------------------------
@@ -118,7 +122,7 @@ const App = (function () {
             // Цвета пригодятся, если пользователь включит подпись вручную.
             State.selection.titleplate_color = State.choices('titleplate_color')[0]?.id;
             State.selection.title_color = State.choices('title_color')[0]?.id;
-            Random.everything(Menu.isLocked);
+            Random.everything(Menu.isLocked, MenuGeneration.pools);
         }
         Menu.syncFromState({ fromKey: restored, links: restored });
         bindToken();
@@ -168,8 +172,9 @@ const App = (function () {
         Portrait.init(document.getElementById('portrait'));
         Censorship.init(document.getElementById('censorship_enabled'), redraw);
 
-        State.load().then(function () {
+        State.load().then(async function () {
             try {
+                await MenuGeneration.init();
                 setup();
             } catch (error) {
                 showError('Ошибка при запуске страницы: ' + error.message, error);

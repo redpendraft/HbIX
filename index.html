@@ -24,6 +24,7 @@
       <script src="js/menu-dropdown.js" defer></script>
       <script src="js/menu-palettes.js" defer></script>
       <script src="js/menu-names.js" defer></script>
+      <script src="js/menu-generation.js" defer></script>
       <script src="js/menu-keyline.js" defer></script>
       <script src="js/menu-titleplate.js" defer></script>
       <script src="js/app.js" defer></script>
@@ -68,18 +69,28 @@
               <div class="toolbar-controls">
                 <div class="keyline">
                   <button id="generatekey" class="keybutton" title="Новый портрет" data-en-title="Generate a portrait"> NEW </button>
+
                   <button id="btn-undo" title="Отменить (Ctrl+Z)" disabled class="undorendo" data-en-title="Undo (Ctrl+Z)">↶</button>
                   <button id="btn-redo" title="Повторить (Ctrl+Y)" disabled class="undorendo" data-en-title="Redo (Ctrl+Y)">↷</button>
+
                   <input id="key" type="text" aria-label="Ключ персонажа" data-en-aria-label="Portrait key"><!--уникальный ключ-->
                   <button id="btn-copy" class="undorendo" type="button" title="Копировать ключ" aria-label="Копировать ключ"
                           data-en-title="Copy key" data-en-aria-label="Copy key">⧉</button>
                   <button id="download-btn" class="keybutton" title="Скачать портрет PNG" data-en-title="Download portrait PNG"> SAVE </button>
                 </div>
+
+                <div class="name-select generation-select">
+                  <button id="generation-trigger" type="button" class="custom-select-trigger" disabled
+                          aria-controls="generation-dropdown" aria-expanded="false" data-en="All">Всё</button>
+                  <div id="generation-dropdown" class="custom-select-dropdown" role="group" aria-labelledby="generation-heading">
+                    <span id="generation-heading" data-en="Profiles for NEW and section dice">Профили для NEW и кубиков разделов</span>
+                  </div>
+                </div>
                 <nav id="menu-navigation" class="menu-navigation" aria-label="Разделы настроек" data-en-aria-label="Settings sections">
                   <button type="button" aria-controls="panel-face"      data-en="FACE">ЛИЦО</button>
                   <button type="button" aria-controls="panel-hair"      data-en="HAIR & BEARD">ВОЛОСЫ и БОРОДА</button>
-                  <button type="button" aria-controls="panel-body"      data-en="BODY & POSE">ТЕЛО и ПОЗА</button>
-                  <button type="button" aria-controls="panel-equipment" data-en="CLOTHES & WEAPONS">ОДЕЖДА и ОРУЖИЕ</button>
+                  <button type="button" aria-controls="panel-head"      data-en="HATS & DECOR">ШАПКИ и СЕРЬГИ</button>
+                  <button type="button" aria-controls="panel-equipment" data-en="BODY, OUTFIT & WEAPONS">КОСТЮМ и ОРУЖИЕ</button>
                   <button type="button" aria-controls="panel-other"     data-en="OTHER">ПРОЧЕЕ</button>
                 </nav>
                 <span id="key-copy-status" class="key-copy-status" role="status"></span>
@@ -88,7 +99,10 @@
 
             <div class="menu-scroll" id="menu-scroll">
               <details id="panel-face" class="menu" aria-labelledby="heading-face" open>
-                <summary class="menu-section-title">
+                <summary class="menu-section-title" aria-labelledby="heading-face">
+                  <button id="random_facecategory" class="random_button" type="button"
+                          title="Сгенерировать лицо" aria-label="Сгенерировать лицо"
+                          data-en-title="Randomize face" data-en-aria-label="Randomize face"> 🎲 </button>
                   <h2 id="heading-face" data-en="FACE">ЛИЦО</h2>
                 </summary>
                 <div class="menu-section-content">
@@ -99,12 +113,12 @@
                     <div id="head_name" class="name-select namelongtwo"></div>
 
                     <div class="lock-wrapper-iris">
-                      <input type="checkbox" id="zero-head" class="lock" autocomplete="off" checked aria-label="Стандартная голова" data-en-aria-label="Standard head">
+                      <input type="checkbox" id="zero-head" class="lock" autocomplete="off" aria-label="Стандартная голова" data-en-aria-label="Standard head">
                       <label for="zero-head" class="lock-label-zero" title="Стандартная голова" data-en-title="Standard head"><span class="lock-text-zero"></span></label>
                     </div>
 
                     <div class="lock-wrapper">
-                      <input type="checkbox" id="lock-head" class="lock" autocomplete="off" checked aria-label="Закрепить вариант головы при NEW" data-en-aria-label="Keep head variant when clicking NEW">
+                      <input type="checkbox" id="lock-head" class="lock" autocomplete="off" aria-label="Закрепить вариант головы при NEW" data-en-aria-label="Keep head variant when clicking NEW">
                       <label for="lock-head" class="lock-label" title="Закрепить вариант головы при NEW" data-en-title="Keep head variant when clicking NEW"><span class="lock-text"></span></label>
                     </div>
                   </div>
@@ -138,16 +152,20 @@
 
 
                   <!--////// БРОВИ //////-->
-                  <div class="linelongearring menuline">
+                  <div class="line_hair menuline">
                     <span class="menu-label" data-en="brows">брови</span>
                     <input id="brow" class="numb" type="number">
                     <button id="random_brow" class="random_button"> 🎲 </button>
-                    <!--<div id="brow_name" class="name-select namelongthree"></div>-->
-                    <div></div><div></div><div></div><div></div>
+                    <div></div>
 
                     <div class="custom-select-wrapper-hair">
                       <div id="brow_b_trigger" class="custom-select-trigger_short"></div>
                       <div id="brow_b_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-brow" class="lock" autocomplete="off" aria-label="Без бровей" data-en-aria-label="No eyebrows">
+                      <label for="zero-brow" class="lock-label-zero" title="Без бровей" data-en-title="No eyebrows"><span class="lock-text-zero"></span></label>
                     </div>
 
                     <div class="lock-wrapper">
@@ -296,44 +314,17 @@
                     </div>
                   </div>
 
-                  <!--////// СЕРЬГИ //////-->
-                  <div class="linelongearring menuline">
-                    <span class="menu-label" data-en="earrings">серьги</span>
-                    <input id="earring" class="numb" type="number">
-                    <button id="random_earring" class="random_button"> 🎲 </button>
-                    <div id="earring_name" class="name-select namemiddle200"></div>
-
-                    <div class="custom-select-wrapper-hair">
-                      <div id="earring_a_trigger" class="custom-select-trigger_short"></div>
-                      <div id="earring_a_dropdown" class="custom-select-dropdown"></div>
-                    </div>
-
-                    <div class="custom-select-wrapper-hair">
-                      <div id="earring_b_trigger" class="custom-select-trigger_short"></div>
-                      <div id="earring_b_dropdown" class="custom-select-dropdown"></div>
-                    </div>
-
-                    <button id="random_earring_color" class="random_button"> 🎲 </button>
-
-                    <div class="lock-wrapper-iris">
-                      <input type="checkbox" id="zero-earring" class="lock" autocomplete="off">
-                      <label for="zero-earring" class="lock-label-zero" title="без серьг" data-en-title="No earrings"><span class="lock-text-zero"></span></label>
-                    </div>
-
-                    <div class="lock-wrapper">
-                      <input type="checkbox" id="lock-earring" class="lock" autocomplete="off">
-                      <label for="lock-earring" class="lock-label">
-                        <span class="lock-text"></span>
-                      </label>
-                    </div>
-                  </div>
-
-
                   <!--////// МЕТКИ //////-->
-                  <div class="linelongtwo menuline"> <span class="menu-label" data-en="marks">метки</span>
+                  <div class="line_hair menuline"> <span class="menu-label" data-en="marks">метки</span>
                     <input id="facemark" class="numb" type="number">
                     <button id="random_facemark" class="random_button"> 🎲 </button>
-                    <div id="facemark_name" class="name-select namelongtwo"></div>
+                    <div id="facemark_name" class="name-select namelong"></div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <button id="facemark_color_trigger" class="custom-select-trigger_short" type="button"
+                              title="Цвет меток" aria-label="Цвет меток" data-en-title="Mark color" data-en-aria-label="Mark color"></button>
+                      <div id="facemark_color_dropdown" class="custom-select-dropdown"></div>
+                    </div>
 
                     <div class="lock-wrapper-iris">
                       <input type="checkbox" id="zero-facemark" class="lock" autocomplete="off">
@@ -364,7 +355,10 @@
               </details>
 
               <details id="panel-hair" class="menu" aria-labelledby="heading-hair" open>
-                <summary class="menu-section-title">
+                <summary class="menu-section-title" aria-labelledby="heading-hair">
+                  <button id="random_haircategory" class="random_button" type="button"
+                          title="Сгенерировать волосы и бороду" aria-label="Сгенерировать волосы и бороду"
+                          data-en-title="Randomize hair and beard" data-en-aria-label="Randomize hair and beard"> 🎲 </button>
                   <h2 id="heading-hair" data-en="HAIR & BEARD">ВОЛОСЫ и БОРОДА</h2>
                 </summary>
                 <div class="menu-section-content">
@@ -487,63 +481,12 @@
                 </div>
               </details>
 
-              <details id="panel-body" class="menu" aria-labelledby="heading-body" open>
-                <summary class="menu-section-title">
-                  <h2 id="heading-body" data-en="BODY & POSE">ТЕЛО и ПОЗА</h2>
-                </summary>
-                <div class="menu-section-content">
-                  <!--////// ТЕЛО //////-->
-                  <div class="linelong menuline"> <span class="menu-label" data-en="body">тело</span>
-                    <input id="body" class="numb" type="number">
-                    <button id="random_body" class="random_button"> 🎲 </button>
-                    <div id="body_name" class="name-select namelong"></div>
-
-                    <div class="lock-wrapper">
-                      <input type="checkbox" id="lock-body" class="lock" autocomplete="off">
-                      <label for="lock-body" class="lock-label">
-                        <span class="lock-text"></span>
-                      </label>
-                    </div>
-                  </div>
-                  <!--////// ГРУДЬ //////-->
-                  <div class="linelongtwo menuline"> <span class="menu-label" data-en="chest">грудь</span>
-                    <input id="chest" class="numb" type="number" aria-label="Вариант груди" data-en-aria-label="Chest variant">
-                    <button id="random_chest" class="random_button" type="button" title="Случайный вариант груди" data-en-title="Random chest variant"> 🎲 </button>
-                    <div id="chest_name" class="name-select namelongtwo"></div>
-
-                    <div class="lock-wrapper-iris">
-                      <input type="checkbox" id="zero-chest" class="lock" autocomplete="off" aria-label="Вариант груди 0" data-en-aria-label="Chest variant 0">
-                      <label for="zero-chest" class="lock-label-zero" title="Обнулить вариант груди" data-en-title="Set chest variant to 0"><span class="lock-text-zero"></span></label>
-                    </div>
-                    <div class="lock-wrapper">
-                      <input type="checkbox" id="lock-chest" class="lock" autocomplete="off" aria-label="Закрепить вариант груди при NEW" data-en-aria-label="Keep chest variant when clicking NEW">
-                      <label for="lock-chest" class="lock-label" title="Закрепить вариант груди при NEW" data-en-title="Keep chest variant when clicking NEW"><span class="lock-text"></span></label>
-                    </div>
-                  </div>
-
-                  <!--////// ПОЗА //////-->
-
-                  <div class="linepose menuline">
-                    <span class="menu-label" data-en="right arm pose">поза право</span>
-                    <input id="pose_right" class="numb" type="number">
-                    <button id="random_pose_right" class="random_button"> 🎲 </button>
-                    <span class="menu-label" data-en="left arm pose">поза лево</span>
-                    <input id="pose_left" class="numb" type="number">
-                    <button id="random_pose_left"  class="random_button"> 🎲 </button>
-
-                    <div class="lock-wrapper">
-                      <input type="checkbox" id="lock-pose" class="lock" autocomplete="off">
-                      <label for="lock-pose" class="lock-label">
-                        <span class="lock-text"></span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </details>
-
-              <details id="panel-equipment" class="menu" aria-labelledby="heading-equipment" open>
-                <summary class="menu-section-title">
-                  <h2 id="heading-equipment" data-en="CLOTHES & WEAPONS">ОДЕЖДА и ОРУЖИЕ</h2>
+              <details id="panel-head" class="menu" aria-labelledby="heading-head" open>
+                <summary class="menu-section-title" aria-labelledby="heading-head">
+                  <button id="random_headcategory" class="random_button" type="button"
+                          title="Сгенерировать головной убор и серьги" aria-label="Сгенерировать головной убор и серьги"
+                          data-en-title="Randomize headwear and earrings" data-en-aria-label="Randomize headwear and earrings"> 🎲 </button>
+                  <h2 id="heading-head" data-en="HATS & DECORATIONS">ШАПКИ и СЕРЬГИ</h2>
                 </summary>
                 <div class="menu-section-content">
                   <!--////// ШЛЕМ //////-->
@@ -629,7 +572,78 @@
                   </div>
                   <div class="linedoob"></div>
 
-                  <!--////// КОСТЮМ //////-->
+                  <!--////// СЕРЬГИ //////-->
+                  <div class="linelongearring menuline">
+                    <span class="menu-label" data-en="earrings">серьги</span>
+                    <input id="earring" class="numb" type="number">
+                    <button id="random_earring" class="random_button"> 🎲 </button>
+                    <div id="earring_name" class="name-select namemiddle200"></div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="earring_a_trigger" class="custom-select-trigger_short"></div>
+                      <div id="earring_a_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <div id="earring_b_trigger" class="custom-select-trigger_short"></div>
+                      <div id="earring_b_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <button id="random_earring_color" class="random_button"> 🎲 </button>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-earring" class="lock" autocomplete="off">
+                      <label for="zero-earring" class="lock-label-zero" title="без серьг" data-en-title="No earrings"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-earring" class="lock" autocomplete="off">
+                      <label for="lock-earring" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details id="panel-equipment" class="menu" aria-labelledby="heading-equipment" open>
+                <summary class="menu-section-title" aria-labelledby="heading-equipment">
+                  <button id="random_equipmentcategory" class="random_button" type="button"
+                          title="Сгенерировать тело, костюм и оружие" aria-label="Сгенерировать тело, костюм и оружие"
+                          data-en-title="Randomize body, outfit and weapons" data-en-aria-label="Randomize body, outfit and weapons"> 🎲 </button>
+                  <h2 id="heading-equipment" data-en="BODY, OUTFIT & WEAPONS">ТЕЛО, КОСТЮМ и ОРУЖИЕ</h2>
+                </summary>
+                <div class="menu-section-content">
+                  <!--////// ТЕЛО //////-->
+                  <div class="linelong menuline"> <span class="menu-label" data-en="body">тело</span>
+                    <input id="body" class="numb" type="number">
+                    <button id="random_body" class="random_button"> 🎲 </button>
+                    <div id="body_name" class="name-select namelong"></div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-body" class="lock" autocomplete="off">
+                      <label for="lock-body" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <!--////// ГРУДЬ //////-->
+                  <div class="linelongtwo menuline"> <span class="menu-label" data-en="chest">грудь</span>
+                    <input id="chest" class="numb" type="number" aria-label="Вариант груди" data-en-aria-label="Chest variant">
+                    <button id="random_chest" class="random_button" type="button" title="Случайный вариант груди" data-en-title="Random chest variant"> 🎲 </button>
+                    <div id="chest_name" class="name-select namelongtwo"></div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-chest" class="lock" autocomplete="off" aria-label="Вариант груди 0" data-en-aria-label="Chest variant 0">
+                      <label for="zero-chest" class="lock-label-zero" title="Обнулить вариант груди" data-en-title="Set chest variant to 0"><span class="lock-text-zero"></span></label>
+                    </div>
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-chest" class="lock" autocomplete="off" aria-label="Закрепить вариант груди при NEW" data-en-aria-label="Keep chest variant when clicking NEW">
+                      <label for="lock-chest" class="lock-label" title="Закрепить вариант груди при NEW" data-en-title="Keep chest variant when clicking NEW"><span class="lock-text"></span></label>
+                    </div>
+                  </div>
+
+                  <!--////// КОСТЮМ //////-->                  <!--////// КОСТЮМ //////-->
                   <div class="linelongtwo menuline"> <span class="menu-label" data-en="outfit">костюм</span>
                     <input id="dress" class="numb" type="number">
                     <button id="random_dress" class="random_button"> 🎲 </button>
@@ -815,7 +829,10 @@
               </details>
 
               <details id="panel-other" class="menu" aria-labelledby="heading-other" open>
-                <summary class="menu-section-title">
+                <summary class="menu-section-title" aria-labelledby="heading-other">
+                  <button id="random_othercategory" class="random_button" type="button"
+                          title="Сгенерировать прочие параметры" aria-label="Сгенерировать прочие параметры"
+                          data-en-title="Randomize other settings" data-en-aria-label="Randomize other settings"> 🎲 </button>
                   <h2 id="heading-other" data-en="OTHER">ПРОЧЕЕ</h2>
                 </summary>
                 <div class="menu-section-content">
@@ -862,28 +879,30 @@
                       <label for="lock-shadow_opacity" class="lock-label" title="Закрепить тень при NEW" data-en-title="Keep the shadow when clicking NEW"><span class="lock-text"></span></label>
                     </div>
                   </div>
+                  //////-->
 
-
-                  <div class="linelongtwo menuline"> <span class="menu-label" data-en="outline">контур</span>
-                    <input id="contour_color" class="numb" type="number" aria-label="Номер цвета контура" data-en-aria-label="Outline color number">
-                    <button id="random_contour_color" class="random_button" type="button" title="Случайный цвет контура" aria-label="Случайный цвет контура" data-en-title="Random outline color" data-en-aria-label="Random outline color"> 🎲 </button>
-                    <div class="custom-select-wrapper">
-                      <div id="contour_color_trigger" class="custom-select-trigger" data-en="No outline">Без контура</div>
-                      <div id="contour_color_dropdown" class="custom-select-dropdown"></div>
-                    </div>
+                  <!--////// ПОДСВЕТКА СИЛУЭТА //////-->
+                  <div class="linelongtwo menuline">
+                    <label class="menu-label" id="contour_shine_label" for="contour_shine" data-en="rim light">контур</label>
+                    <input id="contour_shine" class="numb" type="number" min="0" max="9" step="1" value="0">
+                    <button id="random_contour_shine" class="random_button" type="button"
+                            title="Случайная подсветка" aria-label="Случайная подсветка"
+                            data-en-title="Randomize rim light" data-en-aria-label="Randomize rim light"> 🎲 </button>
+                    <input id="contour_shine_range" type="range" min="0" max="9" step="1" value="0"
+                           aria-labelledby="contour_shine_label" autocomplete="off">
 
                     <div class="lock-wrapper-iris">
-                      <input type="checkbox" id="zero-contour_color" class="lock" aria-label="Без контура" data-en-aria-label="No outline">
-                      <label for="zero-contour_color" class="lock-label-zero" title="Без контура" data-en-title="No outline"><span class="lock-text-zero"></span></label>
+                      <input type="checkbox" id="zero-contour_shine" class="lock" autocomplete="off"
+                             aria-label="Без подсветки" data-en-aria-label="No rim light">
+                      <label for="zero-contour_shine" class="lock-label-zero" title="Без подсветки" data-en-title="No rim light"><span class="lock-text-zero"></span></label>
                     </div>
 
                     <div class="lock-wrapper">
-                      <input type="checkbox" id="lock-contour_color" class="lock" aria-label="Закрепить контур при NEW" data-en-aria-label="Keep the outline when clicking NEW">
-                      <label for="lock-contour_color" class="lock-label" title="Закрепить контур при NEW" data-en-title="Keep the outline when clicking NEW"><span class="lock-text"></span></label>
+                      <input type="checkbox" id="lock-contour_shine" class="lock" autocomplete="off"
+                             aria-label="Закрепить подсветку при NEW" data-en-aria-label="Keep rim light when clicking NEW">
+                      <label for="lock-contour_shine" class="lock-label" title="Закрепить подсветку при NEW" data-en-title="Keep rim light when clicking NEW"><span class="lock-text"></span></label>
                     </div>
                   </div>
-                  //////-->
-
 
                   <!--////// ПОДПИСЬ //////-->
                   <div class="linelongearring menuline"> <span class="menu-label" data-en="caption">подпись</span>

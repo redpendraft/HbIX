@@ -332,8 +332,12 @@ html[lang="en"] .menu-label {
   display: none;
 }
 .menu-section-title > h2 {
+  flex: 1;
   margin: 0;
   font: inherit;
+}
+.menu-section-title > .random_button {
+  cursor: pointer;
 }
 .menu-section-title::after {
   content: "+";
@@ -347,7 +351,7 @@ html[lang="en"] .menu-label {
 .menu[open] > .menu-section-title::after {
   content: "−";
 }
-.menu-section-title:hover::after,
+.menu-section-title:hover:not(:has(> .random_button:hover))::after,
 .menu-section-title:focus-visible::after {
   background-color: #c1a78e;
   color: #181818;
@@ -445,6 +449,73 @@ input[type="number"]::-webkit-inner-spin-button {
   border-top-color: transparent;
   border-bottom-color: #181818;
 }
+/* Профили для NEW и кубиков разделов */
+.generation-select .custom-select-trigger {
+  padding: 0 24px 0 9px;
+  font: 600 13px "Montserrat", sans-serif;
+  text-transform: none;
+}
+.generation-select .custom-select-trigger:disabled {
+  cursor: default;
+}
+.generation-select .custom-select-trigger.has-profile {
+  background-color: #c1a78e;
+}
+.generation-select .custom-select-trigger:focus-visible {
+  outline: 2px solid #181818;
+  outline-offset: -3px;
+}
+#generation-dropdown {
+  width: 208px;
+  text-align: left;
+  font: 500 14px "Montserrat", sans-serif;
+}
+#generation-heading {
+  padding: 6px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid #705050;
+}
+.generation-select label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 8px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.generation-select label:hover,
+.generation-select label:focus-within {
+  background-color: #352b2b;
+}
+.generation-select input {
+  appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  background-color: #262626;
+  border: 1px solid #705050;
+  cursor: pointer;
+}
+.generation-select input:checked {
+  background-color: #c1a78e;
+  border-color: #c1a78e;
+}
+.generation-select input:checked::after {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 10px;
+  margin: 2px auto;
+  border: solid #181818;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.generation-select input:focus-visible {
+  outline: 2px solid #c1a78e;
+  outline-offset: 2px;
+}
 /* В строках «брови», «волосы», «усы», «борода» кнопка цвета лежит поверх правого края поля
    (так было и раньше). --free — ширина поля до этой кнопки: текст и стрелка остаются в ней. */
 .linelongthree .name-select {
@@ -529,6 +600,45 @@ input[type="number"]::-webkit-inner-spin-button {
 .linelongtwo {
   grid-template-columns: 64px 64px 30px 370px 30px 30px;
 }
+/* Подсветка силуэта. Цвет бегунка и заполненной части дорожки задаёт фон. */
+
+#contour_shine_range {
+  --shine-color: #ffffff;
+  --shine-position: 0%;
+  --shine-thumb: 10px;
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  padding: 0 0px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(to right, var(--shine-color) var(--shine-position), #705050 var(--shine-position))
+              center / calc(100% - var(--shine-thumb)) 6px no-repeat content-box #262626;
+  cursor: pointer;
+}
+#contour_shine_range::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--shine-thumb);
+  height: 30px;
+  border-radius: 0;
+  background: var(--shine-color);
+}
+#contour_shine_range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--shine-thumb);
+  height: 30px;
+  border-radius: 0;
+  background: var(--shine-color);
+}
+#contour_shine_range::-moz-range-track {
+  background: transparent;
+}
+#contour_shine_range:focus-visible {
+  outline: 2px solid #c1a78e;
+  outline-offset: -2px;
+}
 .linelongthree {
   grid-template-columns: 64px 64px 30px 30px 64px 64px 30px 166px 30px 30px;
 }
@@ -556,9 +666,6 @@ input[type="number"]::-webkit-inner-spin-button {
   justify-content: end;
   gap: 4px;
 }
-.linepose {
-  grid-template-columns: 166px 64px 30px 200px 64px 30px 30px;
-}
 .lineboob{
   display: flex;
     justify-content: center;
@@ -570,7 +677,7 @@ input[type="number"]::-webkit-inner-spin-button {
     list-style: none;
 }
 .linedoob{
-  height: 30px;
+  height: 15px;
 }
 .linekoob{
   display: flex;
@@ -922,6 +1029,12 @@ h4 {
     overflow: hidden;
     text-overflow: ellipsis;
     align-content: center;
+}
+
+#facemark_color_trigger {
+    padding: 0;
+    /* border: 1px solid #705050;*/
+    background-color: #262626;
 }
 
 /* Выпадающее окно */

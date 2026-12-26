@@ -15,8 +15,8 @@
    • locks / dice  — какой замок и какой кубик к чему относится
 
    Текущие допустимые номера частей и число цифр в ключе записаны в
-   key_schema в database.json — см. state.js. Ключ читается по текущей схеме;
-   переноса старой общей позы в новые независимые позы нет.
+   key_schema в database.json — см. state.js. Две бывшие цифры поз оставлены в резерве.
+   Позу каждой руки определяет её предмет (см. portrait-rules.js).
    ============================================================================= */
 
 const Config = (function () {
@@ -75,8 +75,17 @@ const Config = (function () {
         background: { enabled: true, color: '#2c2c2c', layers: ['background'], field: 'background' },
 
         // Каждый эффект можно вернуть отдельно через enabled: true. Поля ключа сохраняются.
-        // Одноимённые маски контура лежат в contour/ внутри imagesFolder. Номер 0 выключает контур.
-        contour: { enabled: false, field: 'contour_color', folder: 'contour/' },
+        // Подсветка силуэта. Цвет задаёт тег #RRGGBB выбранного фона.
+        // Смещения в пикселях. Значение 0–9 в ключе даёт 0–90% непрозрачности.
+        contourShine: {
+            enabled: true,
+            field: 'contour_shine',
+            opacity: [0, 11, 22, 33, 44, 55, 66, 77, 88, 100],
+            offsets: [
+                { x: -1, y:  0 },
+                { x: -2, y: -1 }
+            ]
+        },
 
         // Тень: белое убирается после сборки; тёмное накладывается в пределах
         // портрета с непрозрачностью 0–100%, записанной в ключе.
@@ -96,7 +105,7 @@ const Config = (function () {
         },
 
         caption: {
-            maxLength: 40, maxFilenameBytes: 243,
+            maxLength: 40, maxFilenameBytes: 245,
             fontFile: 'fonts/DejaVuSans-Bold.ttf'
         },
 
@@ -107,8 +116,8 @@ const Config = (function () {
         rememberLastKey: false,
         storageKey: 'portrait_key',
 
-        // Значения при открытии страницы, в том числе при восстановлении ключа.
-        startup: { head: 0, chest: 0, light_enabled: 1, contour_color: 0, titleplate: 0 },
+        // Значения при открытии страницы, в том числе при восстановлении ключа.(head: 0, )
+        startup: { light_enabled: 1, contour_shine: 0, titleplate: 0 },
 
         // Значения по умолчанию для связок, подбородка, тени, текста и токена.
         defaults: {
@@ -118,6 +127,10 @@ const Config = (function () {
             link_teeth: true,
             chin: 1,
             shadow_opacity: 0,
+            facemark_color: 0,
+            // Резерв ключа. NEW не меняет цифры, прочитанные из старого ключа.
+            empty_one: 0,
+            empty_two: 0,
             title: ''
         },
 
@@ -144,11 +157,16 @@ const Config = (function () {
             'neck',
             'skull',
             'hair_back', 'earring', 'ear_back', 'ear', 'jaw_back',
+
+            'beard_back', 'jaw_cheek', 'jaw_chin', 'stubble',
+
             'dress_torso', 'chest_open', 'chest_close', 'dress_chest',
             'hand_back_left', 'hand_dress_back_left', 'item_left_back',
-            'beard_back', 'jaw_cheek', 'jaw_chin', 'stubble', 'earring_front', 'brow_back', 'iris',
+
+            'earring_front', 'brow_back', 'iris',
             'eyes', 'brow_front', 'nose_back', 'tache_back', 'mouth_back', 'facemark_back',
-            'beard_medium', 'beard_front', 'hair_side',
+            'beard_medium',
+            'beard_front', 'hair_side',
             'teeth', 'mouth_front',
             'dress_armright_back', 'pose_right', 'dress_armright', 'dress_front',
             'helmet_medium', 'tache', 'nose_front',
@@ -264,34 +282,48 @@ const Config = (function () {
         // (его наполняет menu-names.js).
         // ---------------------------------------------------------------------
         categories: [
-            'head', 'background', 'body', 'chest', 'pose_right', 'pose_left', 'item_right', 'item_left', 'dress', 'neck', 'skull', 'ear', 'earring', 'jaw', 'brow',
+            'head', 'background', 'body', 'chest', 'item_right', 'item_left', 'dress', 'neck', 'skull', 'ear', 'earring', 'jaw', 'brow',
             'iris', 'eyes', 'nose', 'mouth', 'teeth', 'tache', 'beard', 'stubble', 'helmet', 'hair', 'facemark',
-            'skin_color', 'contour_color', 'shadow_opacity', 'titleplate'
+            'skin_color', 'contour_shine', 'shadow_opacity', 'titleplate'
         ],
 
         // Числовая настройка без отдельного списка изображений/палитр.
-        numberOnly: ['shadow_opacity'],
+        numberOnly: ['shadow_opacity', 'contour_shine'],
 
         // Если раздел в database.json называется не так, как поле меню:
-        databaseSection: { skin_color: 'skin_palettes', contour_color: 'contour_palettes' },
+        databaseSection: { skin_color: 'skin_palettes' },
 
         // Поля токена и поля, которым не нужен перечень вариантов.
         tokenFields: TOKEN_FIELDS,
-        plainFields: ['chin', 'light_enabled', ...TOKEN_FIELDS],
+        plainFields: ['chin', 'light_enabled', 'empty_one', 'empty_two', ...TOKEN_FIELDS],
 
         // Общий кубик и обнуление для связанных полей. В NEW группа идёт под своим ключом.
         itemGroups: { beard: ['beard', 'stubble'] },
 
-        // Порядок, в котором кнопка NEW перебирает части
-        randomItemOrder: [
-            'head', 'background', 'neck', 'skull', 'ear', 'earring', 'jaw', 'brow',
-            'iris', 'eyes', 'nose', 'mouth', 'teeth', 'tache', 'beard', 'helmet', 'hair', 'facemark',
-            'body', 'chest', 'pose_right', 'pose_left', 'item_right', 'item_left', 'dress', 'shadow_opacity', 'titleplate'
-        ],
-        randomColorOrder: [
-            'skin_color', 'iris_color', 'hair_color', 'helmet_color', 'earring_color', 'mouth_color', 'teeth_color',
-            'contour_color', 'item_right_color', 'item_left_color', 'titleplate_color', 'dress_color'
-        ],
+        // Кубик заголовка меняет один раздел, NEW проходит все разделы.
+        // items — строки (борода включает щетину), colors — группы из channels.
+        randomSections: {
+            face: {
+                items: ['head', 'nose', 'brow', 'eyes', 'iris', 'skull', 'jaw', 'mouth', 'teeth', 'ear', 'facemark', 'neck'],
+                colors: ['skin_color', 'iris_color', 'mouth_color', 'teeth_color', 'facemark_color']
+            },
+            hair: {
+                items: ['hair', 'tache', 'beard'],
+                colors: ['hair_color']
+            },
+            head: {
+                items: ['helmet', 'earring'],
+                colors: ['helmet_color', 'earring_color']
+            },
+            equipment: {
+                items: ['body', 'chest', 'dress', 'item_right', 'item_left'],
+                colors: ['dress_color', 'item_right_color', 'item_left_color']
+            },
+            other: {
+                items: ['background', 'shadow_opacity', 'contour_shine', 'titleplate'],
+                colors: ['titleplate_color']
+            }
+        },
 
         // ---------------------------------------------------------------------
         // ЗАМКИ: какой чекбокс-замок защищает какую часть от кнопки NEW.
@@ -301,8 +333,8 @@ const Config = (function () {
             earring: 'lock-earring', jaw: 'lock-jaw', brow: 'lock-brow', iris: 'lock-iris-color',
             eyes: 'lock-eyes', nose: 'lock-nose', mouth: 'lock-mouth', teeth: 'lock-teeth',
             tache: 'lock-tache', beard: 'lock-beard', helmet: 'lock-helmet', hair: 'lock-hair',
-            facemark: 'lock-facemark',
-            body: 'lock-body', chest: 'lock-chest', pose_right: 'lock-pose', pose_left: 'lock-pose', item_right: 'lock-item_right', item_left: 'lock-item_left',
+            facemark: 'lock-facemark', facemark_color: 'lock-facemark',
+            body: 'lock-body', chest: 'lock-chest', item_right: 'lock-item_right', item_left: 'lock-item_left',
             dress: 'lock-dress',
             titleplate: 'lock-titleplate', titleplate_color: 'lock-titleplate', title_color: 'lock-titleplate',
             // цвета
@@ -310,7 +342,7 @@ const Config = (function () {
             teeth_color: 'lock-teeth', earring_color: 'lock-earring',
             hair_color: 'lock-hair_color', helmet_color: 'lock-helmet_color', dress_color: 'lock-dress_color',
             item_right_color: 'lock-item_right', item_left_color: 'lock-item_left',
-            contour_color: 'lock-contour_color', shadow_opacity: 'lock-shadow_opacity'
+            contour_shine: 'lock-contour_shine', shadow_opacity: 'lock-shadow_opacity'
         },
 
         // ---------------------------------------------------------------------
@@ -322,9 +354,9 @@ const Config = (function () {
             random_iris: 'iris', random_eyes: 'eyes', random_nose: 'nose', random_mouth: 'mouth',
             random_teeth: 'teeth', random_tache: 'tache', random_beard: 'beard',
             random_helmet: 'helmet', random_hair: 'hair', random_facemark: 'facemark',
-            random_body: 'body', random_chest: 'chest', random_pose_right: 'pose_right', random_pose_left: 'pose_left', random_item_right: 'item_right',
+            random_body: 'body', random_chest: 'chest', random_item_right: 'item_right',
             random_item_left: 'item_left', random_dress: 'dress',
-            random_shadow_opacity: 'shadow_opacity', random_titleplate: 'titleplate'
+            random_shadow_opacity: 'shadow_opacity', random_contour_shine: 'contour_shine', random_titleplate: 'titleplate'
         },
         colorDice: {
             random_skin: 'skin_color', random_iris_color: 'iris_color', random_mouth_color: 'mouth_color',
@@ -332,7 +364,7 @@ const Config = (function () {
             random_haircolor: 'hair_color', random_helmetcolor: 'helmet_color',
             random_dresscolor: 'dress_color',
             random_item_right_color: 'item_right_color', random_item_left_color: 'item_left_color',
-            random_contour_color: 'contour_color', random_titleplate_color: 'titleplate_color'
+            random_titleplate_color: 'titleplate_color'
         },
 
         // ---------------------------------------------------------------------
@@ -341,7 +373,7 @@ const Config = (function () {
         // field      — имя в ключе (key_schema в database.json)
         // group      — к какой группе относится (для кубиков и замков)
         // palette    — раздел database.json со списком палитр (items)
-        // reference  — поле с «опорными» цветами PNG. Контур красится отдельно.
+        // reference  — поле с «опорными» цветами PNG.
         // triggers   — id кнопок-выпадашек в index.html
         // link       — имя галочки-связки; main:true — главный канал связки
         // optionText — писать названия палитр в выпадающем списке
@@ -374,10 +406,7 @@ const Config = (function () {
                 { field: 'earring_color_a', group: 'earring_color', palette: 'earring_a_palettes', reference: 'reference',
                   triggers: ['earring_a_trigger'] },
                 { field: 'earring_color_b', group: 'earring_color', palette: 'earring_b_palettes', reference: 'reference',
-                  triggers: ['earring_b_trigger'] },
-
-                { field: 'contour_color', group: 'contour_color', palette: 'contour_palettes', emptyId: 0,
-                  triggers: ['contour_color_trigger'], optionText: true, triggerText: true }
+                  triggers: ['earring_b_trigger'] }
             ],
             // Волосы, брови, усы, борода: каналы a–f
             LETTERS.map(function (l) {
@@ -430,6 +459,9 @@ const Config = (function () {
                 }));
             }, []),
             [
+                { field: 'facemark_color', group: 'facemark_color', palette: 'facemark_palettes', reference: 'reference',
+                  triggers: ['facemark_color_trigger'], optionText: true },
+
                 // isolated: меняет только плашку, а не пиксели персонажа.
                 { field: 'titleplate_color', group: 'titleplate_color', palette: 'titleplate_palettes',
                   reference: 'reference', triggers: ['titleplate_trigger'], isolated: true, optionText: true },

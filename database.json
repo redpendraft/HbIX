@@ -25,12 +25,12 @@
     {"name": "beard",              "length": 2, "min":     0, "max":  25},
     {"name": "stubble",            "length": 1, "min":     0, "max":   4},
 
-    {"name": "hair_color_a",       "length": 2, "min":     1, "max":  17},
-    {"name": "hair_color_b",       "length": 2, "min":     1, "max":  17},
-    {"name": "hair_color_c",       "length": 2, "min":     1, "max":  17},
-    {"name": "hair_color_d",       "length": 2, "min":     1, "max":  17},
-    {"name": "hair_color_e",       "length": 2, "min":     1, "max":  17},
-    {"name": "hair_color_f",       "length": 2, "min":     1, "max":  17},
+    {"name": "hair_color_a",       "length": 2, "min":     1, "max":  18},
+    {"name": "hair_color_b",       "length": 2, "min":     1, "max":  18},
+    {"name": "hair_color_c",       "length": 2, "min":     1, "max":  18},
+    {"name": "hair_color_d",       "length": 2, "min":     1, "max":  18},
+    {"name": "hair_color_e",       "length": 2, "min":     1, "max":  18},
+    {"name": "hair_color_f",       "length": 2, "min":     1, "max":  18},
 
     {"name": "helmet",             "length": 3, "min":     0, "max":  61},
 
@@ -46,23 +46,23 @@
 
     {"name": "helmet_color_h",     "length": 2, "min":     1, "max":   1},
 
-    {"name": "background",         "length": 2, "min":     0, "max":  17},
-    {"name": "facemark",           "length": 2, "min":     0, "max":  26},
+    {"name": "background",         "length": 2, "min":     0, "max":  18},
+    {"name": "facemark",           "length": 2, "min":     0, "max":  27},
 
     {"name": "body",               "length": 2, "min":     0, "max":  9},
     {"name": "chest",              "length": 1, "min":     0, "max":   5},
-    {"name": "pose_right",         "length": 1, "min":     0, "max":   1},
-    {"name": "pose_left",          "length": 1, "min":     0, "max":   0},
-    {"name": "item_right",         "length": 2, "min":     0, "max":  29},
+    {"name": "empty_one",          "length": 1, "min":     0, "max":   9},
+    {"name": "empty_two",          "length": 1, "min":     0, "max":   9},
+    {"name": "item_right",         "length": 2, "min":     0, "max":  36},
     {"name": "item_left",          "length": 2, "min":     0, "max":   0},
-    {"name": "dress",              "length": 3, "min":     0, "max":   7},
-    {"name": "contour_color",      "length": 1, "min":     0, "max":   9},
+    {"name": "dress",              "length": 3, "min":     0, "max":   8},
+    {"name": "contour_shine",      "length": 1, "min":     0, "max":   9},
 
     {"name": "item_right_color_a", "length": 2, "min":     1, "max":   7},
     {"name": "item_right_color_b", "length": 2, "min":     1, "max":   6},
     {"name": "item_right_color_c", "length": 2, "min":     1, "max":   4},
-    {"name": "item_right_color_d", "length": 2, "min":     1, "max":   1},
-    {"name": "item_right_color_e", "length": 2, "min":     1, "max":   2},
+    {"name": "item_right_color_d", "length": 2, "min":     1, "max":   2},
+    {"name": "item_right_color_e", "length": 2, "min":     1, "max":   5},
 
     {"name": "item_left_color_a",  "length": 2, "min":     1, "max":   7},
     {"name": "item_left_color_b",  "length": 2, "min":     1, "max":   6},
@@ -94,23 +94,30 @@
     {"name": "token_ver",          "length": 4, "min": -2744, "max": 256},
     {"name": "token_color",        "length": 1, "min":     0, "max":   7},
     {"name": "token_text_color",   "length": 1, "min":     0, "max":   9},
-    {"name": "dress_color_d",      "length": 2, "min":     1, "max":  13}
+    {"name": "dress_color_d",      "length": 2, "min":     1, "max":  13},
+    {"name": "facemark_color",     "length": 2, "min":     0, "max":   1}
   ],
 
   "light": {
     "x": -30,
     "y": 0,
     "items": [
-      {"path": "light_eye_right_15.png",  "when": { "right_eye_color": 15},                                       "unless": [{"eyes": [9, 13]}, {"helmet": [52, 59]}]},
-      {"path": "light_eye_left_15.png",   "when": { "left_eye_color": 15},                                        "unless": [{"eyes": 9}]},
-      {"path": "light_eye_right_16.png",  "when": { "right_eye_color": 16},                                       "unless": [{"eyes": [9, 13]}, {"helmet": [52, 59]}]},
-      {"path": "light_eye_left_16.png",   "when": { "left_eye_color": 16},                                        "unless": [{"eyes": 9}]},
-      {"path": "light_eye_right_17.png",  "when": { "right_eye_color": 17},                                       "unless": [{"eyes": [9, 13]}, {"helmet": [52, 59]}]},
-      {"path": "light_eye_left_17.png",   "when": { "left_eye_color": 17},                                        "unless": [{"eyes": 9}]},
-      {"path": "light_eye_right_18.png",  "when": { "right_eye_color": 18},                                       "unless": [{"eyes": [9, 13]}, {"helmet": [52, 59]}]},
-      {"path": "light_eye_left_18.png",   "when": { "left_eye_color": 18},                                        "unless": [{"eyes": 9}]},
-      {"path": "item_right_29_green.png", "when": { "item_right": 29, "item_right_color_a": 7, "pose_right": 1},  "unless": [],                                   "tags": ["handholdsright"]},
-      {"path": "light_helmet_055.png",    "when": { "helmet": 56},                                                "unless": []}
+      {"path": "light_eye_right_15.png",  "when": { "right_eye_color": 15},                                       "unless": [{"eyes": [9, 13]}, {"helmet": [52, 59]}],   "tags": ["mode_screen"]},
+      {"path": "light_eye_left_15.png",   "when": { "left_eye_color": 15},                                        "unless": [{"eyes": 9}],                               "tags": ["mode_screen"]},
+      {"path": "light_eye_right_16.png",  "when": { "right_eye_color": 16},                                       "unless": [{"eyes": [9, 13]}, {"helmet": [52, 59]}],   "tags": ["mode_screen"]},
+      {"path": "light_eye_left_16.png",   "when": { "left_eye_color": 16},                                        "unless": [{"eyes": 9}],                               "tags": ["mode_screen"]},
+      {"path": "light_eye_right_17.png",  "when": { "right_eye_color": 17},                                       "unless": [{"eyes": [9, 13]}, {"helmet": [52, 59]}],   "tags": ["mode_screen"]},
+      {"path": "light_eye_left_17.png",   "when": { "left_eye_color": 17},                                        "unless": [{"eyes": 9}],                               "tags": ["mode_screen"]},
+      {"path": "light_eye_right_18.png",  "when": { "right_eye_color": 18},                                       "unless": [{"eyes": [9, 13]}, {"helmet": [52, 59]}],   "tags": ["mode_screen"]},
+      {"path": "light_eye_left_18.png",   "when": { "left_eye_color": 18},                                        "unless": [{"eyes": 9}],                               "tags": ["mode_screen"]},
+      {"path": "item_right_29_green.png", "when": { "item_right": 29},                           "unless": [],                                          "tags": ["mode_screen", "handholdsright"]},
+      {"path": "light_helmet_055.png",    "when": { "helmet": 56},                                                "unless": [],                                          "tags": ["mode_screen"]},
+      {"path": "glass_27_shine.png",      "when": { "facemark": 27},                                              "unless": [{"helmet": [58, 59, 60]}],                  "tags": ["mode_opacity30"]},
+      {"path": "item_right_30.png",       "when": { "item_right": 30},                           "unless": [],                                          "tags": ["mode_screen", "handholdsright"]},
+      {"path": "item_right_32.png",       "when": { "item_right": 32},                           "unless": [],                                          "tags": ["mode_screen", "handholdsright"]},
+      {"path": "item_right_32.png",       "when": { "item_right": 33},                           "unless": [],                                          "tags": ["mode_screen", "handholdsright"]},
+      {"path": "item_right_33.png",       "when": { "item_right": 33},                           "unless": [],                                          "tags": ["mode_screen", "handholdsright"]},
+      {"path": "item_right_35.png",       "when": { "item_right": 35},                           "unless": [],                                          "tags": ["mode_opacity100", "handholdsright"]}
     ]
   },
 
@@ -118,21 +125,6 @@
     "items": [
       {"id": 0, "name": "Стандартная", "name_en": "Standard", "hide_layers": [],                                                                                                                                                                                                                 "replace_layers": [],                                                                                                    "folder": ""},
       {"id": 1, "name": "Скелет",      "name_en": "Skeleton", "hide_layers": ["skull", "ear_back", "ear", "jaw_back", "jaw_cheek", "jaw_chin", "earring", "earring_front", "brow_back", "eyes", "brow_front", "nose_back", "mouth_back", "facemark_back", "teeth", "mouth_front", "nose_front"], "replace_layers": ["skull", "jaw_back", "jaw_cheek", "jaw_chin", "brow_front", "nose_front", "facemark_front", "teeth"], "folder": "head/2_skeleton/"}
-    ]
-  },
-
-  "contour_palettes": {
-    "items": [
-      {"id": 0, "name": "Без контура",  "name_en": "No outline", "colors": []},
-      {"id": 1, "name": "самый тёмный", "name_en": "Darkest",    "colors": ["#18191a"]},
-      {"id": 2, "name": "тёмный",       "name_en": "Dark",       "colors": ["#262626"]},
-      {"id": 3, "name": "светлый",      "name_en": "Light",      "colors": ["#dcd8d2"]},
-      {"id": 4, "name": "гранатовый",   "name_en": "Garnet",     "colors": ["#960016"]},
-      {"id": 5, "name": "Красный",      "name_en": "Red",        "colors": ["#cc2828"]},
-      {"id": 6, "name": "Золотой",      "name_en": "Gold",       "colors": ["#c99a43"]},
-      {"id": 7, "name": "Зелёный",      "name_en": "Green",      "colors": ["#466e48"]},
-      {"id": 8, "name": "Синий",        "name_en": "Blue",       "colors": ["#3d5989"]},
-      {"id": 9, "name": "Фиолетовый",   "name_en": "Purple",     "colors": ["#74518a"]}
     ]
   },
 
@@ -165,15 +157,20 @@
   "item_right_d_palettes": {
     "reference": ["#62442a", "#785230", "#8f5f35", "#aa6e3a", "#3d2c1d", "#513823"],
     "items": [
-      {"id": 1, "name": "Образец", "name_en": "Sample", "colors": ["#62442a", "#785230", "#8f5f35", "#aa6e3a", "#3d2c1d", "#513823"]}
+      {"id": 1, "name": "Образец", "name_en": "Sample", "colors": ["#62442a", "#785230", "#8f5f35", "#aa6e3a", "#3d2c1d", "#513823"]},
+      {"id": 2, "name": "Кость",             "name_en": "Bone",           "colors": ["#ac9b87", "#bcad99", "#c7bbab", "#dcd8d2", "#786053", "#927966"]}
     ]
   },
 
   "item_right_e_palettes": {
     "reference": ["#179d2b", "#1ac233", "#27e343", "#4ee865", "#0e5e1a", "#127420"],
     "items": [
-      {"id": 1, "name": "Образец", "name_en": "Sample", "colors": ["#179d2b", "#1ac233", "#27e343", "#4ee865", "#0e5e1a", "#127420"]},
-      {"id": 2, "name": "Образец", "name_en": "Sample", "colors": ["#c78903", "#d6b300", "#e5c616", "#e8d94e", "#a1311b", "#c75e03"]}
+      {"id": 1, "name": "Зелёный", "name_en": "Green",    "colors": ["#179d2b", "#1ac233", "#27e343", "#4ee865", "#0e5e1a", "#127420"]},
+      {"id": 2, "name": "Жёлтый",  "name_en": "Yellow",   "colors": ["#c78903", "#d6b300", "#e5c616", "#e8d94e", "#a1311b", "#c75e03"]},
+      {"id": 3, "name": "Жёлтый?", "name_en": "Yellow?",  "colors": ["#ff9900", "#ffb222", "#ffd95d", "#fff280", "#e54c00", "#fa5c00"]},
+      {"id": 4, "name": "Красный", "name_en": "Red",      "colors": ["#be233d", "#d52b2b", "#ed362f", "#f8473e", "#7b1f3c", "#9b2444"]},
+      {"id": 5, "name": "Синий",   "name_en": "Blue",     "colors": ["#2450b6", "#3173d0", "#3b8eed", "#4fadff", "#1e247b", "#283a97"]}
+
     ]
   },
 
@@ -222,25 +219,25 @@
     "reference_left":  ["#0053ea", "#093c96", "#001f56", "#091d3e", "#e2e2e2", "#919292"],
     "reference_right": ["#b300ea", "#740a96", "#1a0341", "#190c31", "#d3d3d3", "#888989"],
     "items": [
-      {"id":  1, "name": "голубой",       "name_en": "Light blue",              "colors": ["#1b93b4", "#186d9b", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
-      {"id":  2, "name": "зелёный",       "name_en": "Green",                   "colors": ["#13b519", "#15710b", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
-      {"id":  3, "name": "янтарный",      "name_en": "Amber",                   "colors": ["#c37b23", "#80490b", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
-      {"id":  4, "name": "темно-карий",   "name_en": "Dark brown",              "colors": ["#663a1e", "#3d1f0e", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
-      {"id":  5, "name": "серый",         "name_en": "Gray",                    "colors": ["#8fa3ad", "#566872", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
-      {"id":  6, "name": "фиолетовый",    "name_en": "Purple",                  "colors": ["#9740b4", "#611c78", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
-      {"id":  7, "name": "красный",       "name_en": "Red",                     "colors": ["#c21c1c", "#7a0909", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
-      {"id":  8, "name": "желтый",        "name_en": "Yellow",                  "colors": ["#e0b316", "#997504", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
-      {"id":  9, "name": "кровавый",      "name_en": "Blood red",               "colors": ["#ca2121", "#b61818", "#262626", "#18191a", "#cd7171", "#cc4f4f"]},
-      {"id": 10, "name": "голубо-жёлтый", "name_en": "Blue-yellow",             "colors": ["#3c969a", "#2c6678", "#262626", "#18191a", "#e0d4ce", "#ba948a"]},
-      {"id": 11, "name": "зелёно-жёлтый", "name_en": "Green-yellow",            "colors": ["#659732", "#43611c", "#262626", "#18191a", "#e0d4ce", "#ba948a"]},
-      {"id": 12, "name": "корий-жёлтый",  "name_en": "Brown-yellow",            "colors": ["#5f4536", "#493022", "#262626", "#18191a", "#e0d4ce", "#ba948a"]},
-      {"id": 13, "name": "болотный",      "name_en": "Swamp green",             "colors": ["#a1ba39", "#5d6e1a", "#262626", "#18191a", "#659732", "#43611c"]},
-      {"id": 14, "name": "желтуха",       "name_en": "Jaundice",                "colors": ["#a67531", "#906230", "#61422a", "#543a26", "#d4b72d", "#c29325"]},
-      {"id": 15, "name": "под зельем *",    "name_en": "Potion (glow)",        "colors": ["#aa64c3", "#994ea6", "#7d3d88", "#722b73", "#d87bb6", "#c961a3"]},
-      {"id": 16, "name": "синева *",        "name_en": "Azure (glow)",         "colors": ["#3cdeff", "#00cef8", "#34bbff", "#0ba1ff", "#b0e8ff", "#96e1ff"]},
-      {"id": 17, "name": "солнечный *",     "name_en": "Sunlit (glow)",        "colors": ["#ffeb3b", "#f8df00", "#fff6ab", "#fff177", "#ffce72", "#ffbd42"]},
-      {"id": 18, "name": "гранат *",        "name_en": "Garnet (glow)",        "colors": ["#ffbc89", "#ff8855", "#ff0000", "#e60026", "#ff5a40", "#ff372d"]},
-      {"id": 19, "name": "слепой",          "name_en": "Blind",                "colors": ["#d3c3c3", "#aa8e8b", "#c7afad", "#987878", "#e0d4ce", "#ba948a"]}
+      {"id":  1, "name": "голубой",         "name_en": "Light blue",          "colors": ["#1b93b4", "#186d9b", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
+      {"id":  2, "name": "зелёный",         "name_en": "Green",               "colors": ["#13b519", "#15710b", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
+      {"id":  3, "name": "янтарный",        "name_en": "Amber",               "colors": ["#c37b23", "#80490b", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
+      {"id":  4, "name": "темно-карий",     "name_en": "Dark brown",          "colors": ["#663a1e", "#3d1f0e", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
+      {"id":  5, "name": "серый",           "name_en": "Gray",                "colors": ["#8fa3ad", "#566872", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
+      {"id":  6, "name": "фиолетовый",      "name_en": "Purple",              "colors": ["#9740b4", "#611c78", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
+      {"id":  7, "name": "красный",         "name_en": "Red",                 "colors": ["#c21c1c", "#7a0909", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
+      {"id":  8, "name": "желтый",          "name_en": "Yellow",              "colors": ["#e0b316", "#997504", "#262626", "#18191a", "#e2e2e2", "#8894aa"]},
+      {"id":  9, "name": "кровавый",        "name_en": "Blood red",           "colors": ["#ca2121", "#b61818", "#262626", "#18191a", "#cd7171", "#cc4f4f"]},
+      {"id": 10, "name": "голубо-жёлтый",   "name_en": "Blue-yellow",         "colors": ["#3c969a", "#2c6678", "#262626", "#18191a", "#e0d4ce", "#ba948a"]},
+      {"id": 11, "name": "зелёно-жёлтый",   "name_en": "Green-yellow",        "colors": ["#659732", "#43611c", "#262626", "#18191a", "#e0d4ce", "#ba948a"]},
+      {"id": 12, "name": "корий-жёлтый",    "name_en": "Brown-yellow",        "colors": ["#5f4536", "#493022", "#262626", "#18191a", "#e0d4ce", "#ba948a"]},
+      {"id": 13, "name": "болотный",        "name_en": "Swamp green",         "colors": ["#a1ba39", "#5d6e1a", "#262626", "#18191a", "#659732", "#43611c"]},
+      {"id": 14, "name": "желтуха",         "name_en": "Jaundice",            "colors": ["#a67531", "#906230", "#61422a", "#543a26", "#d4b72d", "#c29325"]},
+      {"id": 15, "name": "под зельем *",    "name_en": "Potion (glow)",       "colors": ["#aa64c3", "#994ea6", "#7d3d88", "#722b73", "#d87bb6", "#c961a3"]},
+      {"id": 16, "name": "синева *",        "name_en": "Azure (glow)",        "colors": ["#3cdeff", "#00cef8", "#34bbff", "#0ba1ff", "#b0e8ff", "#96e1ff"]},
+      {"id": 17, "name": "солнечный *",     "name_en": "Sunlit (glow)",       "colors": ["#ffeb3b", "#f8df00", "#fff6ab", "#fff177", "#ffce72", "#ffbd42"]},
+      {"id": 18, "name": "гранат *",        "name_en": "Garnet (glow)",       "colors": ["#ffbc89", "#ff8855", "#ff0000", "#e60026", "#ff5a40", "#ff372d"]},
+      {"id": 19, "name": "слепой",          "name_en": "Blind",               "colors": ["#d3c3c3", "#aa8e8b", "#c7afad", "#987878", "#e0d4ce", "#ba948a"]}
     ]
   },
 
@@ -258,6 +255,14 @@
       {"id":  9, "name": "золото",        "name_en": "Gold",        "colors": ["#c88b2e", "#e0ba46", "#f2ce62", "#95562b"]},
       {"id": 10, "name": "брусничный",    "name_en": "Lingonberry", "colors": ["#9e2b47", "#ba3c5b", "#d45574", "#70162e"]},
       {"id": 11, "name": "ягодный блеск", "name_en": "Berry gloss", "colors": ["#b83266", "#d64b7f", "#eb6799", "#871d46"]}
+    ]
+  },
+
+  "facemark_palettes": {
+    "reference": ["#406264", "#547C7E", "#5D9093", "#70A4A6", "#273839", "#324647"],
+    "items": [
+      {"id": 0, "name": "Исходный", "name_en": "Original", "colors": ["#62442a", "#785230", "#8f5f35", "#aa6e3a", "#3d2c1d", "#513823"]},
+      {"id": 1, "name": "Цвет 1",   "name_en": "Color 1",  "colors": ["#b9752b", "#c88b2e", "#e0ba46", "#f2ce62", "#61271f", "#95562b"]}
     ]
   },
 
@@ -321,7 +326,8 @@
       {"id": 14, "name": "голубой",         "name_en": "Light blue",   "colors": ["#3c7797", "#4a91ab", "#5ea9be", "#74c0d1", "#2a4765", "#2d5d7d"]},
       {"id": 15, "name": "фиолетовый",      "name_en": "Purple",       "colors": ["#724a7c", "#90587c", "#aa729b", "#c386ad", "#4e3859", "#5f4366"]},
       {"id": 16, "name": "розовый",         "name_en": "Pink",         "colors": ["#af5669", "#c86c7b", "#dd7b77", "#ec9693", "#743851", "#984860"]},
-      {"id": 17, "name": "золотой",         "name_en": "Gold",         "colors": ["#c2813a", "#e4a240", "#ebba58", "#f7cf68", "#7f5646", "#a56241"]}
+      {"id": 17, "name": "золотой",         "name_en": "Gold",         "colors": ["#c2813a", "#e4a240", "#ebba58", "#f7cf68", "#7f5646", "#a56241"]},
+      {"id": 18, "name": "почти чёрный",    "name_en": "Black",        "colors": ["#262626", "#2a2b2c", "#323436", "#3d3e40", "#18191a", "#202121"]}
     ]
   },
 
@@ -386,7 +392,7 @@
 
   "helmet_leather_palettes": {
     "reference_dress_j": ["#743f28", "#894e35", "#a55c3d", "#bb6641", "#4d2d1f", "#5d3321"],
-    "reference_dress_k": ["#000000"],
+    "reference_dress_k": ["#6E4736", "#825542", "#946450", "#A26C54", "#472D21", "#593A2D"],
     "reference_h":       ["#4e363e", "#604636", "#795741", "#000000", "#000000", "#402926"],
     "items": [
       {"id": 1, "name": "Образец", "name_en": "Sample", "colors": ["#743f28", "#894e35", "#a55c3d", "#bb6641", "#4d2d1f", "#5d3321"]}
@@ -397,24 +403,25 @@
     "x": 0,
     "y": 0,
     "items": [
-      {"id":  0, "name": "без фона",                                "name_en": "No background",                                    "path": "",                  "tags": []},
-      {"id":  1, "name": "Драппировка-серь",                        "name_en": "Gray drapery",                                     "path": "background_01.png", "tags": []},
-      {"id":  2, "name": "Драппировка-гранат",                      "name_en": "Garnet drapery",                                   "path": "background_02.png", "tags": []},
-      {"id":  3, "name": "Драппировка-синева",                      "name_en": "Blue drapery",                                     "path": "background_03.png", "tags": []},
-      {"id":  4, "name": "Драппировка-охра",                        "name_en": "Ochre drapery",                                    "path": "background_04.png", "tags": []},
-      {"id":  5, "name": "Драппировка-зелень",                      "name_en": "Green drapery",                                    "path": "background_05.png", "tags": []},
-      {"id":  6, "name": "Старый балкон",                           "name_en": "The old balcony",                                  "path": "background_06.png", "tags": []},
-      {"id":  7, "name": "Теремной дворец (1877) Поленов В.Д.",     "name_en": "Terem Palace (1877), V. D. Polenov",               "path": "background_07.png", "tags": []},
-      {"id":  8, "name": "Спокойный зимний лес",                    "name_en": "Quiet winter forest",                              "path": "background_08.png", "tags": []},
-      {"id":  9, "name": "Берёзовая роща осенью",                   "name_en": "Birch grove in autumn",                            "path": "background_09.png", "tags": []},
-      {"id": 10, "name": "Рабоче-технический",                      "name_en": "Working backdrop",                                 "path": "background_10.png", "tags": []},
-      {"id": 11, "name": "Это точно PNG?",                          "name_en": "It's PNG, I swear!",                               "path": "background_11.png", "tags": []},
-      {"id": 12, "name": "гринскрин",                               "name_en": "Green screen",                                     "path": "background_12.png", "tags": []},
-      {"id": 13, "name": "Арест гугенотки... (1875) Поленов В.Д.",  "name_en": "Arrest of a Huguenot Woman (1875), V. D. Polenov", "path": "background_13.png", "tags": []},
-      {"id": 14, "name": "Руины",                                   "name_en": "Ruins",                                            "path": "background_14.png", "tags": []},
-      {"id": 15, "name": "Набережная Невы... (1835) Воробьёв М.Н.", "name_en": "Sphinxes lining a quay... (1835), M. N. Vorobyov", "path": "background_15.png", "tags": []},
-      {"id": 16, "name": "Поле перед грозой",                       "name_en": "The field before a thunderstorm",                  "path": "background_16.png", "tags": []},
-      {"id": 17, "name": "Красная штора",                           "name_en": "Red drapes",                                       "path": "background_17.png", "tags": []}
+      {"id":  0, "name": "без фона",                                     "name_en": "No background",                                    "path": "",                  "tags": ["#f56bff"]},
+      {"id":  1, "name": "Драппировка-серь",                             "name_en": "Gray drapery",                                     "path": "background_01.png", "tags": ["#ffc575"]},
+      {"id":  2, "name": "Драппировка-гранат",                           "name_en": "Garnet drapery",                                   "path": "background_02.png", "tags": ["#ff5f5a"]},
+      {"id":  3, "name": "Драппировка-синева",                           "name_en": "Blue drapery",                                     "path": "background_03.png", "tags": ["#5ac0ff"]},
+      {"id":  4, "name": "Драппировка-охра",                             "name_en": "Ochre drapery",                                    "path": "background_04.png", "tags": ["#ffd35a"]},
+      {"id":  5, "name": "Драппировка-зелень",                           "name_en": "Green drapery",                                    "path": "background_05.png", "tags": ["#c2ff5a"]},
+      {"id":  6, "name": "Старый балкон",                                "name_en": "The old balcony",                                  "path": "background_06.png", "tags": ["#ffcf9b"]},
+      {"id":  7, "name": "Теремной дворец (1877) Поленов В.Д.",          "name_en": "Terem Palace (1877) V.D. Polenov",                 "path": "background_07.png", "tags": ["#6bd0ff"]},
+      {"id":  8, "name": "Спокойный зимний лес",                         "name_en": "Quiet winter forest",                              "path": "background_08.png", "tags": ["#97c1ff"]},
+      {"id":  9, "name": "Берёзовая роща осенью",                        "name_en": "Birch grove in autumn",                            "path": "background_09.png", "tags": ["#fff197"]},
+      {"id": 10, "name": "Рабоче-технический",                           "name_en": "Working backdrop",                                 "path": "background_10.png", "tags": ["#fff197"]},
+      {"id": 11, "name": "Это точно PNG?",                               "name_en": "It's PNG, I swear!",                               "path": "background_11.png", "tags": ["#f56bff"]},
+      {"id": 12, "name": "гринскрин",                                    "name_en": "Green screen",                                     "path": "background_12.png", "tags": ["#88ff00"]},
+      {"id": 13, "name": "Арест гугенотки... (1875) Поленов В.Д.",       "name_en": "Arrest of a Huguenot Woman (1875) V.D. Polenov",   "path": "background_13.png", "tags": ["#ff8316"]},
+      {"id": 14, "name": "Руины",                                        "name_en": "Ruins",                                            "path": "background_14.png", "tags": ["#ffd2bc"]},
+      {"id": 15, "name": "Набережная Невы... (1835) Воробьёв М.Н.",      "name_en": "Sphinxes lining a quay... (1835) M.N. Vorobyov",   "path": "background_15.png", "tags": ["#ffe6af"]},
+      {"id": 16, "name": "Поле перед грозой",                            "name_en": "The field before a thunderstorm",                  "path": "background_16.png", "tags": ["#ffb54c"]},
+      {"id": 17, "name": "Красная штора",                                "name_en": "Red drapes",                                       "path": "background_17.png", "tags": ["#d0edff"]},
+      {"id": 18, "name": "Деревня в лунную ночь... (1926) Гужавин М.М.", "name_en": "Moonlit Village in Winter (1926) M.M. Guzhavin ",  "path": "background_18.png", "tags": ["#71c3ff"]}
     ]
   },
 
@@ -893,8 +900,9 @@
       {"id": 22, "name": "Родинка по центру лба",    "name_en": "Mole at the center of the forehead",   "facemark_back": "facemark_back_22.png", "facemark_front": "facemark_front_22.png", "tags": [""]},
       {"id": 23, "name": "Веснушки",                 "name_en": "Freckles",                             "facemark_back": "facemark_back_23.png", "facemark_front": "facemark_front_23.png", "tags": [""]},
       {"id": 24, "name": "Две родинки",              "name_en": "Two moles",                            "facemark_back": "facemark_back_24.png", "facemark_front": "facemark_front_24.png", "tags": [""]},
-      {"id": 25, "name": "Кольцо в носу",            "name_en": "Nose ring",                            "facemark_back": "facemark_back_25.png", "facemark_front": "facemark_front_25.png", "tags": ["nose_factor"]},
-      {"id": 26, "name": "Штанга в носу",            "name_en": "Nose barbell",                         "facemark_back": "facemark_back_26.png", "facemark_front": "facemark_front_26.png", "tags": ["nose_factor"]}
+      {"id": 25, "name": "Кольцо в носу",            "name_en": "Nose ring",                            "facemark_back": "facemark_back_25.png", "facemark_front": "facemark_front_25.png", "tags": ["nose_factor", "facemark_color"]},
+      {"id": 26, "name": "Штанга в носу",            "name_en": "Nose barbell",                         "facemark_back": "facemark_back_26.png", "facemark_front": "facemark_front_26.png", "tags": ["nose_factor", "facemark_color"]},
+      {"id": 27, "name": "Очки",                     "name_en": "Glasses",                              "facemark_back": "facemark_back_27.png", "facemark_front": "facemark_front_27.png", "tags": ["facemark_color"]}
     ]
   },
 
@@ -927,12 +935,12 @@
   },
 
   "body_offsets": {
-    "1": {"arm_right": {"x":   0, "y": 0}, "arm_left": {"x":   0, "y": 0}, "chest_right": {"x":   0, "y":   0}, "chest_left": {"x":   0, "y":  0}, "chest": {"x": 0, "y": 0}},
-    "2": {"arm_right": {"x": -15, "y": 0}, "arm_left": {"x":  10, "y": 0}, "chest_right": {"x":   0, "y":   0}, "chest_left": {"x":  20, "y":  0}, "chest": {"x": 0, "y": 0}},
-    "3": {"arm_right": {"x": -10, "y": 0}, "arm_left": {"x":   5, "y": 0}, "chest_right": {"x":   0, "y":   0}, "chest_left": {"x":  15, "y":  0}, "chest": {"x": 0, "y": 0}},
-    "4": {"arm_right": {"x": -35, "y": 0}, "arm_left": {"x": -20, "y": 0}, "chest_right": {"x":   0, "y":   0}, "chest_left": {"x":   0, "y":  0}, "chest": {"x": 0, "y": 0}},
-    "5": {"arm_right": {"x":   0, "y": 0}, "arm_left": {"x":   0, "y": 0}, "chest_right": {"x":   0, "y":   0}, "chest_left": {"x":  20, "y":  0}, "chest": {"x": 0, "y": 0}},
-    "6": {"arm_right": {"x":   0, "y": 0}, "arm_left": {"x":   0, "y": 0}, "chest_right": {"x": -75, "y":   0}, "chest_left": {"x": -10, "y": 15}, "chest": {"x": 0, "y": 0}}
+    "1": {"arm_right": {"x":   0, "y": 0}, "arm_left": {"x":   0, "y": 0}, "chest": {"x":   0, "y": 0}},
+    "2": {"arm_right": {"x": -15, "y": 0}, "arm_left": {"x":  10, "y": 0}, "chest": {"x":   0, "y": 0}},
+    "3": {"arm_right": {"x": -10, "y": 0}, "arm_left": {"x":   5, "y": 0}, "chest": {"x": -60, "y": 0}},
+    "4": {"arm_right": {"x": -35, "y": 0}, "arm_left": {"x": -20, "y": 0}, "chest": {"x":   0, "y": 0}},
+    "5": {"arm_right": {"x":   0, "y": 0}, "arm_left": {"x":   0, "y": 0}, "chest": {"x":   0, "y": 0}},
+    "6": {"arm_right": {"x":   0, "y": 0}, "arm_left": {"x":   0, "y": 0}, "chest": {"x":   0, "y": 0}}
   },
 
   "body": {
@@ -944,27 +952,27 @@
       "chest_close": "chest_close_{body:2}{chest}.png"
     },
     "items": [
-      {"id":  0, "name": "Скелет",     "name_en": "Skeleton",     "tags": ["type_1", "view_bone", "form_1", "chestpose_1"]},
+      {"id":  0, "name": "Скелет",     "name_en": "Skeleton",     "tags": ["type_1", "view_bone", "form_1", "chestpose_0"]},
       {"id":  1, "name": "Тощий",      "name_en": "Skinny",       "tags": ["type_1", "view_thin", "form_1", "chestpose_1"]},
-      {"id":  2, "name": "Мускульный", "name_en": "Muscular",     "tags": ["type_3", "view_male", "form_2", "chestpose_2"]},
-      {"id":  3, "name": "Сильный",    "name_en": "Strong man",   "tags": ["type_2", "view_male", "form_2", "chestpose_2"]},
-      {"id":  4, "name": "Пузан",      "name_en": "Potbelly",     "tags": ["type_2", "view_male", "form_3", "chestpose_3"]},
-      {"id":  5, "name": "Сильная",    "name_en": "Strong woman", "tags": ["type_3", "view_male", "form_4", "chestpose_4"]},
-      {"id":  6, "name": "Женщина",    "name_en": "Woman",        "tags": ["type_1", "view_thin", "form_4", "chestpose_4"]},
-      {"id":  7, "name": "Скуф",       "name_en": "Skuf",         "tags": ["type_2", "view_thin", "form_5", "chestpose_5"]},
-      {"id":  8, "name": "Сутулый",    "name_en": "Stooped",      "tags": ["type_4", "view_male", "form_6", "chestpose_6"]},
-      {"id":  9, "name": "Волосатый",  "name_en": "Hairy",        "tags": ["type_2", "view_bear", "form_2", "chestpose_2"]}
+      {"id":  2, "name": "Мускульный", "name_en": "Muscular",     "tags": ["type_3", "view_male", "form_2", "chestpose_1"]},
+      {"id":  3, "name": "Сильный",    "name_en": "Strong man",   "tags": ["type_2", "view_male", "form_2", "chestpose_1"]},
+      {"id":  4, "name": "Пузан",      "name_en": "Potbelly",     "tags": ["type_2", "view_male", "form_3", "chestpose_2"]},
+      {"id":  5, "name": "Сильная",    "name_en": "Strong woman", "tags": ["type_3", "view_male", "form_4", "chestpose_1"]},
+      {"id":  6, "name": "Женщина",    "name_en": "Woman",        "tags": ["type_1", "view_thin", "form_4", "chestpose_1"]},
+      {"id":  7, "name": "Скуф",       "name_en": "Skuf",         "tags": ["type_2", "view_thin", "form_5", "chestpose_2"]},
+      {"id":  8, "name": "Сутулый",    "name_en": "Stooped",      "tags": ["type_4", "view_male", "form_6", "chestpose_3"]},
+      {"id":  9, "name": "Волосатый",  "name_en": "Hairy",        "tags": ["type_2", "view_bear", "form_2", "chestpose_1"]}
     ]
   },
 
   "chest": {
     "items": [
-      {"id": 0, "name": "Доска",     "name_en": "Flat"},
-      {"id": 1, "name": "Яблочки",   "name_en": "Apples"},
-      {"id": 2, "name": "Дыньки",    "name_en": "Melons"},
-      {"id": 3, "name": "Арбузы",    "name_en": "Watermelons"},
-      {"id": 4, "name": "Обвисшие",  "name_en": "Saggy"},
-      {"id": 5, "name": "100 кг",    "name_en": "100 kg"}
+      {"id": 0, "name": "Доска",     "name_en": "Flat",              "tags": ["size_0"]},
+      {"id": 1, "name": "Яблочки",   "name_en": "Apples",            "tags": ["size_1"]},
+      {"id": 2, "name": "Дыньки",    "name_en": "Melons",            "tags": ["size_2"]},
+      {"id": 3, "name": "Арбузы",    "name_en": "Watermelons",       "tags": ["size_3"]},
+      {"id": 4, "name": "Обвисшие",  "name_en": "Saggy",             "tags": ["size_2"]},
+      {"id": 5, "name": "100 кг",    "name_en": "100 kg",            "tags": ["size_0"]}
     ]
   },
 
@@ -1003,24 +1011,25 @@
       "dress_back":             "dress_back_{dress:3}_{form}.png",
       "dress_torso":            "dress_torso_{dress:3}_{form}.png",
       "dress_front":            "dress_front_{dress:3}_{form}.png",
-      "dress_armright_back":    "dress_armright_back_{dress:3}_{pose_right}.png",
-      "dress_armright":         "dress_armright_{dress:3}_{pose_right}.png",
-      "dress_armleft":          "dress_armleft_{dress:3}_{pose_left}.png",
-      "hand_dress_front_right": "hand_dress_front_right_{dress:3}_{pose_right}_{grip_right}.png",
-      "hand_dress_back_right":  "hand_dress_back_right_{dress:3}_{pose_right}_{grip_right}.png",
-      "hand_dress_front_left":  "hand_dress_front_left_{dress:3}_{pose_left}_{grip_left}.png",
-      "hand_dress_back_left":   "hand_dress_back_left_{dress:3}_{pose_left}_{grip_left}.png",
-      "dress_chest":            "dress_chest_{dress:3}_{chest}.png"
+      "dress_armright_back":    "dress_armright_back_{sleeves:3}_{pose_right}.png",
+      "dress_armright":         "dress_armright_{sleeves:3}_{pose_right}.png",
+      "dress_armleft":          "dress_armleft_{sleeves:3}_{pose_left}.png",
+      "hand_dress_front_right": "hand_dress_front_right_{gloves:3}_{pose_right}_{grip_right}.png",
+      "hand_dress_back_right":  "hand_dress_back_right_{gloves:3}_{pose_right}_{grip_right}.png",
+      "hand_dress_front_left":  "hand_dress_front_left_{gloves:3}_{pose_left}_{grip_left}.png",
+      "hand_dress_back_left":   "hand_dress_back_left_{gloves:3}_{pose_left}_{grip_left}.png",
+      "dress_chest":            "dress_chest_{dress:3}_{size}.png"
     },
     "items": [
-      {"id": 0, "name": "Голый",                    "name_en": "No outfit",       "tags": ["chest_open", "colors_none"]},
-      {"id": 1, "name": "Базовый",                  "name_en": "Basic",           "tags": ["chest_close", "colors_ahj"]},
-      {"id": 2, "name": "Кольчуга",                 "name_en": "Chainmail",       "tags": ["chest_close", "colors_aghj"]},
-      {"id": 3, "name": "Подпоясанный кушаком",     "name_en": "Sashed outfit",   "tags": ["chest_close", "colors_abgj"]},
-      {"id": 4, "name": "Халат поверх",             "name_en": "Outer robe",      "tags": ["chest_close", "colors_abcghj"]},
-      {"id": 5, "name": "Запашной халат",           "name_en": "Wrap robe",       "tags": ["chest_close", "colors_abcgj"]},
-      {"id": 6, "name": "Кафтан с разговорами",     "name_en": "Frogged kaftan",  "tags": ["chest_close", "colors_abcghj"]},
-      {"id": 7, "name": "Юбка с меховым подкладом", "name_en": "Fur-lined skirt", "tags": ["chest_open", "colors_abegj"]}
+      {"id": 0, "name": "Голый",                    "name_en": "No outfit",                    "tags": ["chest_open", "colors_none"]},
+      {"id": 1, "name": "Базовый",                  "name_en": "Basic",                        "tags": ["chest_close", "colors_ahj"]},
+      {"id": 2, "name": "Кольчуга",                 "name_en": "Chainmail",                    "tags": ["chest_close", "colors_aghj"]},
+      {"id": 3, "name": "Подпоясанный кушаком",     "name_en": "Sashed outfit", "sleeves": 1,  "tags": ["chest_close", "colors_abgj"]},
+      {"id": 4, "name": "Халат поверх",             "name_en": "Outer robe",                   "tags": ["chest_close", "colors_abcghj"]},
+      {"id": 5, "name": "Запашной халат",           "name_en": "Wrap robe",     "sleeves": 1,  "tags": ["chest_close", "colors_abcgj"]},
+      {"id": 6, "name": "Кафтан с разговорами",     "name_en": "Frogged kaftan",               "tags": ["chest_close", "colors_abcghj"]},
+      {"id": 7, "name": "Юбка с меховым подкладом", "name_en": "Fur-lined skirt",              "tags": ["chest_open", "colors_abegj"]},
+      {"id": 8, "name": "Кольчуга с акетоном",      "name_en": "",                             "tags": ["chest_close", "colors_abcghjk"]}
     ]
   },
 
@@ -1032,36 +1041,43 @@
       "item_right_front": "item_right_front_{pose_right}_{item_right:3}.png"
     },
     "items": [
-      {"id":  0, "name": "Нет",                  "name_en": "None",              "tags": ["colors_none"]},
-      {"id":  1, "name": "Меч",                  "name_en": "Sword",             "tags": ["grip_0", "colors_abc"]},
-      {"id":  2, "name": "Меч",                  "name_en": "Sword",             "tags": ["colors_abc"]},
-      {"id":  3, "name": "Меч",                  "name_en": "Sword",             "tags": ["colors_abc"]},
-      {"id":  4, "name": "Гламдринг",            "name_en": "Glamdring",         "tags": ["colors_abc"]},
-      {"id":  5, "name": "Меч D20",              "name_en": "D20 sword",         "tags": ["colors_abc"]},
-      {"id":  6, "name": "Конан",                "name_en": "Conan",             "tags": ["colors_abc"]},
-      {"id":  7, "name": "Булава D20",           "name_en": "D20 mace",          "tags": ["colors_bc"]},
-      {"id":  8, "name": "Посох",                "name_en": "Staff",             "tags": ["colors_bd"]},
-      {"id":  9, "name": "Посох",                "name_en": "Staff",             "tags": ["colors_cd"]},
-      {"id": 10, "name": "Меч",                  "name_en": "Sword",             "tags": ["colors_abc"]},
-      {"id": 11, "name": "Меч викинга",          "name_en": "Viking sword",      "tags": ["colors_abc"]},
-      {"id": 12, "name": "Посох с черепом",      "name_en": "Skull staff",       "tags": ["colors_bd"]},
-      {"id": 13, "name": "Копьё",                "name_en": "Spear",             "tags": ["colors_ad"]},
-      {"id": 14, "name": "Навершие льва",        "name_en": "Lion pommel",       "tags": ["colors_abc"]},
-      {"id": 15, "name": "Топор",                "name_en": "Axe",               "tags": ["colors_ad"]},
-      {"id": 16, "name": "Посох-ветка",          "name_en": "Branch staff",      "tags": ["colors_d"]},
-      {"id": 17, "name": "Разросшаяся ветка",    "name_en": "Overgrown branch",  "tags": ["colors_d"]},
-      {"id": 18, "name": "Живой посох",          "name_en": "Living staff",      "tags": ["colors_de"]},
-      {"id": 19, "name": "Примотанный череп",    "name_en": "Lashed skull",      "tags": ["colors_bcd"]},
-      {"id": 20, "name": "Кубок",                "name_en": "Goblet",            "tags": ["colors_b"]},
-      {"id": 21, "name": "Кинжал",               "name_en": "Dagger",            "tags": ["colors_abc"]},
-      {"id": 22, "name": "Медальон",             "name_en": "Medallion",         "tags": ["colors_ab"]},
-      {"id": 23, "name": "Медальон с камнем",    "name_en": "Gem medallion",     "tags": ["colors_abe"]},
-      {"id": 24, "name": "Фальшион",             "name_en": "Falchion",          "tags": ["colors_abc"]},
-      {"id": 25, "name": "Мьёльнир",             "name_en": "Mjolnir",           "tags": ["colors_bc"]},
-      {"id": 26, "name": "Посох D20",            "name_en": "D20 staff",         "tags": ["colors_bc"]},
-      {"id": 27, "name": "Меч Черви",            "name_en": "Hearts sword",      "tags": ["colors_abc"]},
-      {"id": 28, "name": "Букетик",              "name_en": "Bouquet",           "tags": ["colors_bcde"]},
-      {"id": 29, "name": "Посох D20 магический", "name_en": "Magical D20 staff", "tags": ["colors_abc"]}
+      {"id":  0, "name": "Нет",                  "name_en": "None",              "tags": ["pose_0", "colors_none"]},
+      {"id":  1, "name": "Меч",                  "name_en": "Sword",             "tags": ["pose_1", "grip_0", "colors_abc"]},
+      {"id":  2, "name": "Меч",                  "name_en": "Sword",             "tags": ["pose_1", "colors_abc"]},
+      {"id":  3, "name": "Меч",                  "name_en": "Sword",             "tags": ["pose_1", "colors_abc"]},
+      {"id":  4, "name": "Гламдринг",            "name_en": "Glamdring",         "tags": ["pose_1", "colors_abc"]},
+      {"id":  5, "name": "Меч D20",              "name_en": "D20 sword",         "tags": ["pose_1", "colors_abc"]},
+      {"id":  6, "name": "Конан",                "name_en": "Conan",             "tags": ["pose_1", "colors_abc"]},
+      {"id":  7, "name": "Булава D20",           "name_en": "D20 mace",          "tags": ["pose_1", "colors_bc"]},
+      {"id":  8, "name": "Посох",                "name_en": "Staff",             "tags": ["pose_1", "colors_bd"]},
+      {"id":  9, "name": "Посох",                "name_en": "Staff",             "tags": ["pose_1", "colors_cd"]},
+      {"id": 10, "name": "Меч",                  "name_en": "Sword",             "tags": ["pose_1", "colors_abc"]},
+      {"id": 11, "name": "Меч викинга",          "name_en": "Viking sword",      "tags": ["pose_1", "colors_abc"]},
+      {"id": 12, "name": "Посох с черепом",      "name_en": "Skull staff",       "tags": ["pose_1", "colors_bd"]},
+      {"id": 13, "name": "Копьё",                "name_en": "Spear",             "tags": ["pose_1", "colors_ad"]},
+      {"id": 14, "name": "Навершие льва",        "name_en": "Lion pommel",       "tags": ["pose_1", "colors_abc"]},
+      {"id": 15, "name": "Топор",                "name_en": "Axe",               "tags": ["pose_1", "colors_ad"]},
+      {"id": 16, "name": "Посох-ветка",          "name_en": "Branch staff",      "tags": ["pose_1", "colors_d"]},
+      {"id": 17, "name": "Разросшаяся ветка",    "name_en": "Overgrown branch",  "tags": ["pose_1", "colors_d"]},
+      {"id": 18, "name": "Живой посох",          "name_en": "Living staff",      "tags": ["pose_1", "colors_de"]},
+      {"id": 19, "name": "Примотанный череп",    "name_en": "Lashed skull",      "tags": ["pose_1", "colors_bcd"]},
+      {"id": 20, "name": "Кубок",                "name_en": "Goblet",            "tags": ["pose_1", "colors_b"]},
+      {"id": 21, "name": "Кинжал",               "name_en": "Dagger",            "tags": ["pose_1", "colors_abc"]},
+      {"id": 22, "name": "Медальон",             "name_en": "Medallion",         "tags": ["pose_1", "colors_ab"]},
+      {"id": 23, "name": "Медальон с камнем",    "name_en": "Gem medallion",     "tags": ["pose_1", "colors_abe"]},
+      {"id": 24, "name": "Фальшион",             "name_en": "Falchion",          "tags": ["pose_1", "colors_abc"]},
+      {"id": 25, "name": "Мьёльнир",             "name_en": "Mjolnir",           "tags": ["pose_1", "colors_bc"]},
+      {"id": 26, "name": "Посох D20",            "name_en": "D20 staff",         "tags": ["pose_1", "colors_bc"]},
+      {"id": 27, "name": "Меч Черви",            "name_en": "Hearts sword",      "tags": ["pose_1", "colors_abc"]},
+      {"id": 28, "name": "Букетик",              "name_en": "Bouquet",           "tags": ["pose_1", "colors_bcde"]},
+      {"id": 29, "name": "Посох D20 магический", "name_en": "Magical D20 staff", "tags": ["pose_1", "colors_bce"]},
+      {"id": 30, "name": "Свечной посох",        "name_en": "Candlestick Staff", "tags": ["pose_1", "colors_bcde"]},
+      {"id": 31, "name": "Бастард",              "name_en": "Bastard",           "tags": ["pose_1", "colors_abc"]},
+      {"id": 32, "name": "Колдовской посох",     "name_en": "Magical staff",     "tags": ["pose_1", "colors_de"]},
+      {"id": 33, "name": "Рука Игоря",           "name_en": "Igor's hand",       "tags": ["pose_1", "colors_abde"]},
+      {"id": 34, "name": "Рыба",                 "name_en": "Fish",              "tags": ["pose_1", "colors_abe"]},
+      {"id": 35, "name": "Бокал с вином",        "name_en": "A glass of wine",   "tags": ["pose_1", "colors_be"]},
+      {"id": 36, "name": "Простой лук",          "name_en": "Simple bow",        "tags": ["pose_1", "colors_acd"]}
     ]
   },
 
@@ -1073,8 +1089,8 @@
       "item_left_front": "item_left_front_{pose_left}_{item_left:3}.png"
     },
     "items": [
-      {"id": 0, "name": "Нет", "name_en": "None",  "tags": ["colors_none"]},
-      {"id": 1, "name": "Меч", "name_en": "Sword", "tags": [""]}
+      {"id": 0, "name": "Нет", "name_en": "None",  "tags": ["pose_0", "colors_none"]},
+      {"id": 1, "name": "Меч", "name_en": "Sword", "tags": ["pose_1"]}
     ]
   },
 

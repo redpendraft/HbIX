@@ -29,6 +29,17 @@ const Menu = (function () {
         return Boolean(box && box.checked);
     }
 
+    // Уровень хранится в ключе. Цвет всегда берётся с выбранного фона.
+    function syncShineSlider() {
+        const slider = el('contour_shine_range');
+        if (!slider) return;
+        const value = State.selection[Config.contourShine.field] ?? 0;
+        slider.value = value;
+        slider.setAttribute('aria-valuetext', Config.contourShine.opacity[value] + '%');
+        slider.style.setProperty('--shine-color', Portrait.contourShineColor || '#705050');
+        slider.style.setProperty('--shine-position', (value / slider.max * 100) + '%');
+    }
+
     // ---- Показать выбор в полях ------------------------------------------------
     // options.fromKey — значения пришли из ключа (ввод ключа, отмена/повтор):
     //                   кнопки «ноль» тоже выставляются по ключу.
@@ -68,6 +79,7 @@ const Menu = (function () {
             });
         }
 
+        syncShineSlider();
         MenuNames.sync();
         MenuPalettes.syncAll();
         MenuTitleplate.syncFromState();
@@ -126,8 +138,38 @@ const Menu = (function () {
         }
     }
 
+    function bindShineSlider() {
+        const field = Config.contourShine.field;
+        const slider = el('contour_shine_range');
+        const range = State.range(field);
+        if (!slider || !range) return;
+        slider.min = range.min;
+        slider.max = range.max;
+        slider.addEventListener('input', function () {
+            State.selection[field] = slider.valueAsNumber;
+            el(field).value = slider.value;
+            if (slider.valueAsNumber > 0) el('zero-' + field).checked = false;
+            syncShineSlider();
+            onChange({ preview: true });
+        });
+        slider.addEventListener('change', function () {
+            onChange({ alreadyDrawn: true });
+        });
+    }
+
     // ---- Кубики 🎲 ------------------------------------------------------------------
     function bindDice() {
+        Object.keys(Config.randomSections).forEach(function (name) {
+            const button = el('random_' + name + 'category');
+            if (!button) return;
+            button.addEventListener('click', function (event) {
+                event.preventDefault(); // клик по кубику внутри summary не сворачивает раздел
+                Random.section(name, isLocked, MenuGeneration.pools);
+                syncFromState();
+                onChange(); // один ключ и один шаг отмены на весь раздел
+            });
+        });
+
         Object.keys(Config.itemDice).forEach(function (buttonId) {
             const button = el(buttonId);
             if (!button) return;
@@ -177,6 +219,7 @@ const Menu = (function () {
         });
 
         Config.categories.forEach(bindCategory);
+        bindShineSlider();
         bindDice();
         bindChin();
 

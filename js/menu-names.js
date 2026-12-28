@@ -198,6 +198,11 @@ const MenuNames = (function () {
             nameSpan.className = 'name-text';
             nameSpan.textContent = name;
 
+            if (category === 'title_font') {
+                nameSpan.style.fontFamily = Titleplate.previewFont(item.family);
+                nameSpan.style.fontSize = '18px';
+            }
+
             option.appendChild(numberSpan);
             option.appendChild(nameSpan);
             option.addEventListener('click', function () { choose(category, item.id); });
@@ -229,6 +234,12 @@ const MenuNames = (function () {
             const label = labelOf(category, value);
             if (list.trigger.textContent !== label) list.trigger.textContent = label;
             list.trigger.title = label;   // подсказка при наведении, если название не поместилось
+            if (category === 'title_font') {
+                const font = State.find('title_font', value);
+
+                list.trigger.style.fontFamily =
+                    Titleplate.previewFont(font?.family);
+            }
 
             list.options.forEach(function (option) {
                 option.element.classList.toggle('is-selected', option.id === value);

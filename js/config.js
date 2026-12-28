@@ -105,8 +105,7 @@ const Config = (function () {
         },
 
         caption: {
-            maxLength: 40, maxFilenameBytes: 245,
-            fontFile: 'fonts/DejaVuSans-Bold.ttf'
+            maxLength: 40, maxFilenameBytes: 245
         },
 
         historyLimit: 40,                 // сколько шагов помнит «отмена»
@@ -128,6 +127,7 @@ const Config = (function () {
             chin: 1,
             shadow_opacity: 0,
             decor_color: 0,
+            title_font: 0,
             title: ''
         },
 
@@ -283,7 +283,7 @@ const Config = (function () {
         categories: [
             'head', 'background', 'body', 'chest', 'item_right', 'item_left', 'dress', 'neck', 'skull', 'ear', 'earring', 'jaw', 'brow',
             'iris', 'eyes', 'nose', 'mouth', 'teeth', 'tache', 'beard', 'stubble', 'helmet', 'hair', 'facemark', 'decor',
-            'skin_color', 'contour_shine', 'shadow_opacity', 'titleplate'
+            'skin_color', 'contour_shine', 'shadow_opacity', 'titleplate', 'title_font'
         ],
 
         // Числовая настройка без отдельного списка изображений/палитр.
@@ -356,7 +356,7 @@ const Config = (function () {
             random_helmet: 'helmet', random_hair: 'hair', random_facemark: 'facemark', random_decor: 'decor',
             random_body: 'body', random_chest: 'chest', random_item_right: 'item_right',
             random_item_left: 'item_left', random_dress: 'dress',
-            random_shadow_opacity: 'shadow_opacity', random_contour_shine: 'contour_shine', random_titleplate: 'titleplate'
+            random_shadow_opacity: 'shadow_opacity', random_contour_shine: 'contour_shine', random_titleplate: 'titleplate', random_title_font: 'title_font'
         },
         colorDice: {
             random_skin: 'skin_color', random_iris_color: 'iris_color', random_mouth_color: 'mouth_color',

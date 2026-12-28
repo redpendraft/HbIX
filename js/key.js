@@ -72,10 +72,12 @@ const Key = (function () {
         const values = {};
         if (numeric.length !== length) {
             // Цвет украшений находится в конце ключа. Сохраняем старые длины.
-            const beforeDecorColor = fields.filter(function (field) { return field.name !== 'decor_color'; });
+            const beforeTitleFont = fields.filter(function (field) { return field.name !== 'title_font'; });
+            const beforeDecorColor = beforeTitleFont.filter(function (field) { return field.name !== 'decor_color'; });
             const beforeFabricColor = beforeDecorColor.filter(function (field) { return field.name !== 'dress_color_d'; });
             const beforeTextColor = beforeFabricColor.filter(function (field) { return field.name !== 'token_text_color'; });
             const previousFields = [
+                beforeTitleFont,
                 beforeDecorColor,
                 beforeFabricColor,
                 beforeTextColor,
@@ -87,7 +89,7 @@ const Key = (function () {
                     ' цифр. Текущий ключ должен содержать ' + length + '.' };
             }
             fields = previousFields;
-            Config.tokenFields.concat('dress_color_d', 'decor_color').forEach(function (name) {
+            Config.tokenFields.concat('dress_color_d', 'decor_color', 'title_font').forEach(function (name) {
                 const range = State.range(name);
                 if (range) values[name] = Math.min(range.max, Math.max(range.min, Config.defaults[name] ?? range.min));
             });

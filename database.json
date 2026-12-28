@@ -94,7 +94,8 @@
     {"name": "token_color",        "length": 1, "min":     0, "max":   7},
     {"name": "token_text_color",   "length": 1, "min":     0, "max":   9},
     {"name": "dress_color_d",      "length": 2, "min":     1, "max":  13},
-    {"name": "decor_color",        "length": 2, "min":     0, "max":   1}
+    {"name": "decor_color",        "length": 2, "min":     0, "max":   1},
+    {"name": "title_font",         "length": 2, "min":     0, "max":   9}
   ],
 
   "light": {
@@ -1110,8 +1111,8 @@
     "y": 0,
     "items": [
       {"id": 0, "name": "Без подписи", "name_en": "No nameplate", "path": null,                                                                                                                                                                                                                                               "tags": []},
-      {"id": 1, "name": "Прямая",      "name_en": "Straight",     "path": "titleplate_01.png", "text": {"curve": {"p0": [80, 927], "p1": [240, 977], "p2": [500, 897], "p3": [560, 927]}, "font_file": "fonts/PotsdamC.ttf", "font_size": 40, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}, "tags": []},
-      {"id": 2, "name": "Изогнутая",   "name_en": "Curved",       "path": "titleplate_02.png", "text": {"curve": {"p0": [30, 935], "p1": [ 80, 950], "p2": [320, 910], "p3": [410, 910]}, "font_file": "fonts/PotsdamC.ttf", "font_size": 40, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}, "tags": []}
+      {"id": 1, "name": "Прямая",      "name_en": "Straight",     "path": "titleplate_01.png", "text": {"curve": {"p0": [80, 927], "p1": [240, 977], "p2": [500, 897], "p3": [560, 927]}, "font_size": 40, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}, "tags": []},
+      {"id": 2, "name": "Изогнутая",   "name_en": "Curved",       "path": "titleplate_02.png", "text": {"curve": {"p0": [30, 935], "p1": [ 80, 950], "p2": [320, 910], "p3": [410, 910]}, "font_size": 40, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}, "tags": []}
     ]
   },
 
@@ -1127,6 +1128,20 @@
       {"id": 7, "name": "", "colors": ["#91849e", "#a89bb2", "#baafc3", "#ccc2d2", "#5c506d", "#796b89"]},
       {"id": 8, "name": "", "colors": ["#7394a5", "#8daaba", "#a3becb", "#bad0d8", "#415f73", "#597d91"]},
       {"id": 9, "name": "", "colors": ["#83a69b", "#9bb9ae", "#b0c9be", "#c5d8ce", "#4b7063", "#668d7f"]}
+    ]
+  },
+  "title_font": {
+    "items": [
+      {"id": 0, "name": "Ruslan Display",     "weight": 600, "family": "Ruslan Display"},
+      {"id": 1, "name": "Monomakh",           "weight": 600, "family": "Monomakh"},
+      {"id": 2, "name": "Shafarik",           "weight": 600, "family": "Shafarik"},
+      {"id": 3, "name": "Marck Script",       "weight": 600, "family": "Marck Script"},
+      {"id": 4, "name": "Lobster",            "weight": 600, "family": "Lobster"},
+      {"id": 5, "name": "Oswald",             "weight": 600, "family": "Oswald"},
+      {"id": 6, "name": "Literata",           "weight": 600, "family": "Literata"},
+      {"id": 7, "name": "Caveat",             "weight": 600, "family": "Caveat"},
+      {"id": 8, "name": "Pacifico",           "weight": 600, "family": "Pacifico"},
+      {"id": 9, "name": "Comfortaa",          "weight": 600, "family": "Comfortaa"}
     ]
   },
 

@@ -50,7 +50,7 @@ const Titleplate = (function () {
         return {
             label: label, x: x, y: y, title: title, ink: ink,
             curve: title ? points.map(function (name) { return curve[name].slice(); }) : null,
-            fontFile: settings.font_file || Config.caption.fontFile,
+            fontFamily: State.find('title_font', State.selection.title_font)?.family,
             fontSize: Math.floor(fontSize), minFontSize: Math.ceil(minimum),
             padding: padding, spacing: spacing, threshold: threshold
         };
@@ -99,34 +99,88 @@ const Titleplate = (function () {
         return result;
     }
 
-    function fontName(file) {
-        let hash = 2166136261;
-        for (let i = 0; i < file.length; i++) {
-            hash ^= file.charCodeAt(i);
-            hash = Math.imul(hash, 16777619);
-        }
-        return 'GrobCaption_' + (hash >>> 0).toString(16);
+    // ---- Google Fonts ----------------------------------------------------
+
+    function fontCSS(family) {
+        return family ? JSON.stringify(family) + ', serif' : 'serif';
     }
 
-    function loadFont(file) {
-        if (fontCache.has(file)) return fontCache.get(file);
-        const loading = Promise.resolve().then(function () {
-            if (typeof FontFace !== 'function' || !document.fonts) {
-                throw new Error('браузер не поддерживает загрузку локального шрифта');
-            }
-            const family = fontName(file);
-            const source = 'url("' + String(file).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '")';
-            const face = new FontFace(family, source);
-            return face.load().then(function (loaded) {
-                document.fonts.add(loaded);
-                return family;
-            });
-        }).catch(function (error) {
-            report('Не удалось загрузить шрифт ' + file + ': ' + error.message);
-            return null;
+    function loadStylesheet(family) {
+        if (fontCache.has(family)) return fontCache.get(family);
+
+        const loading = new Promise(function (resolve, reject) {
+            const link = document.createElement('link');
+
+            link.rel = 'stylesheet';
+            link.href = 'https://fonts.googleapis.com/css2?family=' +
+                encodeURIComponent(family).replace(/%20/g, '+') +
+                '&display=swap';
+
+            const timer = setTimeout(function () {
+                link.remove();
+                reject(new Error('Превышено время загрузки CSS'));
+            }, 5000);
+
+            link.onload = function () {
+                clearTimeout(timer);
+                resolve();
+            };
+
+            link.onerror = function () {
+                clearTimeout(timer);
+                link.remove();
+                reject(new Error('Не удалось загрузить CSS'));
+            };
+
+            document.head.appendChild(link);
         });
-        fontCache.set(file, loading);
+
+        fontCache.set(family, loading);
         return loading;
+    }
+
+    function previewFont(family) {
+        if (family) {
+            loadStylesheet(family).catch(function () {});
+        }
+
+        return fontCSS(family);
+    }
+
+    async function loadFont(family, text) {
+        if (!family) return 'serif';
+
+        let timer;
+
+        try {
+            await loadStylesheet(family);
+
+            const faces = await Promise.race([
+                document.fonts.load(
+                    '40px ' + JSON.stringify(family), text
+                ),
+                new Promise(function (resolve, reject) {
+                    timer = setTimeout(function () {
+                        reject(new Error('Превышено время загрузки шрифта'));
+                    }, 5000);
+                })
+            ]);
+
+            if (!faces.length) {
+                throw new Error('Шрифт не найден');
+            }
+
+            return fontCSS(family);
+
+        } catch (error) {
+            report('Не удалось загрузить шрифт ' +
+                family + ': ' + error.message);
+
+            return 'serif';
+
+        } finally {
+            clearTimeout(timer);
+        }
     }
 
     function bezier(points, t) {
@@ -205,7 +259,7 @@ const Titleplate = (function () {
         const letters = graphemes(settings.title);
         let positioned = null;
         for (let size = settings.fontSize; size >= settings.minFontSize; size--) {
-            ctx.font = size + 'px "' + family + '"';
+            ctx.font = size + 'px ' + family;
             const candidate = layout(ctx, letters, settings.spacing);
             if (candidate.width <= available) {
                 positioned = candidate;
@@ -241,8 +295,13 @@ const Titleplate = (function () {
 
     async function prepareText(settings, width, height) {
         if (!settings?.title) return null;
-        const family = await loadFont(settings.fontFile);
-        return family ? textCanvas(settings, family, width, height) : null;
+
+        const family = await loadFont(
+            settings.fontFamily,
+            settings.title
+        );
+
+        return textCanvas(settings, family, width, height);
     }
 
     function prepareTokenText(base, width, height, color) {
@@ -251,10 +310,8 @@ const Titleplate = (function () {
         if (!title.ok || !title.text || !ink) return Promise.resolve(null);
 
         const y = Math.round(height * 0.9);
-        const plate = State.find('titleplate', State.selection.titleplate);
         const options = {
             curve: { p0: [width * 0.1, y], p1: [width * 0.35, y], p2: [width * 0.65, y], p3: [width * 0.9, y] },
-            font_file: plate?.text?.font_file,
             ...base.text
         };
         const settings = letteringSettings(options, title.text, ink, 0, 0, 'основы токена №' + base.id);
@@ -288,6 +345,7 @@ const Titleplate = (function () {
 
     return {
         snapshot: snapshot, prepare: prepare, prepareTokenText: prepareTokenText, textCanvas: textCanvas,
+        previewFont: previewFont,
         problems: function () { return Array.from(reported.values()); }
     };
 })();

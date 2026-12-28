@@ -33,11 +33,11 @@
 
       {"id": 1, "name": "Лента", "name_en": "Ribbon", "path": "frame_001.png", "mask": "mask_frame_001.png",
        "tags": ["text"], "text": {"curve": {"p0": [51, 385], "p1": [179, 481], "p2": [333, 491], "p3": [461, 395]},
-       "font_file": "fonts/PotsdamC.ttf", "font_size": 48, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}},
+        "font_size": 48, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}},
 
       {"id": 2, "name": "Крышечка", "name_en": "Bottle Cap", "path": "frame_002.png", "mask": "mask_frame_002.png",
        "tags": ["text"], "text": {"curve": {"p0": [100, 340], "p1": [200, 420], "p2": [340, 420], "p3": [430, 340]},
-       "font_file": "fonts/PotsdamC.ttf", "font_size": 42, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}},
+        "font_size": 42, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}},
 
       {"id": 3, "name": "Фигурная рамка", "name_en": "Shaped Frame", "path": "frame_003.png", "mask": "mask_frame_003.png"},
 
@@ -47,10 +47,10 @@
 
       {"id": 6, "name": "Широкая рамка", "name_en": "Wide Frame", "path": "frame_006.png", "mask": "mask_frame_006.png",
        "tags": ["text"], "text": {"curve": {"p0": [80, 390], "p1": [190, 515], "p2": [350, 500], "p3": [440, 390]},
-       "font_file": "fonts/PotsdamC.ttf", "font_size": 40, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}},
+        "font_size": 40, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}},
 
       {"id": 7, "name": "Широкое основание", "name_en": "Wide Base", "path": "frame_007.png", "mask": "mask_frame_007.png",
        "tags": ["text"], "text": {"curve": {"p0": [80, 390], "p1": [190, 515], "p2": [350, 500], "p3": [440, 390]},
-       "font_file": "fonts/PotsdamC.ttf", "font_size": 40, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}}
+        "font_size": 40, "min_font_size": 8, "padding": 8, "letter_spacing": 0, "alpha_threshold": 128}}
   ]
 }

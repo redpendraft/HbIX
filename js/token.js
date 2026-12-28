@@ -169,14 +169,14 @@ window.TokenEditor = (function () {
   async function loadLettering() {
     const entry = bases.get(selectedBase);
     const frame = assets?.frame;
-    const { title, title_color, titleplate, token_text_color } = bindings.values;
+    const { title, title_color, titleplate, title_font, token_text_color } = bindings.values;
     if (!entry?.hasText || !frame || !title) {
       lettering = null;
       return;
     }
 
     const ink = textColor.choices.get(token_text_color)?.colors?.[0];
-    const signature = JSON.stringify([title, title_color, titleplate, ink]);
+    const signature = JSON.stringify([title, title_color, titleplate, title_font, ink]);
     if (lettering?.signature === signature) return;
     const request = { signature: signature, pending: true, layer: null };
     lettering = request;

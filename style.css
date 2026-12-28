@@ -594,6 +594,9 @@ input[type="number"]::-webkit-inner-spin-button {
 .linelongearring {
   grid-template-columns: 64px 64px 30px 268px 30px 30px 30px 30px 30px;
 }
+.linelongearring2 {
+  grid-template-columns: 64px 64px 30px auto 30px 30px 30px 30px 30px 30px;
+}
 .linelongone {
   grid-template-columns: 64px 64px 30px 166px 30px 166px 30px 30px 30px;
 }

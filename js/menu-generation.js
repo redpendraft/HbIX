@@ -86,7 +86,7 @@ const MenuGeneration = (function () {
         }
 
         // Только при загрузке страницы: «Человек» и один из доступных профилей пола.
-        const human = options.find(option => option.box.value === 'man');
+        const human = options.find(option => option.box.value === 'human');
         if (human) {
             human.box.checked = true;
             const variants = options.filter(option => ['male', 'female'].includes(option.box.value));

@@ -1,0 +1,189 @@
+/* HbIX — адаптивная компоновка. Загружается после style.css и dropdowns.css.
+   Десктоп >= 1240px сохраняет исходные стили.
+   Настройки размера интерфейса — в начале блока, остальные правила по разделам. */
+.mobile-navigation,
+.mobile-material-label { display: none; }
+
+/* 1. Основная компоновка. Порог должен совпадать с js/mobile.js. */
+@media (max-width: 1239px) {
+  html:not(.token-editor) body {
+    --mobile-touch: 25px;
+    --mobile-gap: 2px;
+    --mobile-pad: 8px;
+    --mobile-nav-height: 34px;
+    --mobile-preview-height: clamp(100px, 60dvh, 310px);
+    --mobile-line: #473939;
+  }
+  .all {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--mobile-preview-height) minmax(0, 1fr) auto;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .all > .portrait-workspace { grid-area: 1 / 1; min-width: 0; min-height: 0; }
+  .all > .right { grid-area: 2 / 1; min-width: 0; min-height: 0; }
+  #portrait { object-position: center; image-rendering: pixelated; }
+  .all > .token-workspace { display: none; grid-area: 1 / 1 / 3 / -1; border: 0; }
+  .all.mobile-token-active > :is(.portrait-workspace, .right) { display: none; }
+  .all.mobile-token-active > .token-workspace { display: block; }
+  .all.mobile-preview-hidden > .portrait-workspace { display: none; }
+  .all.mobile-preview-hidden > .right { grid-area: 1 / 1 / 3 / -1; }
+
+  /* 2. Нижняя панель переключения: iframe не перезагружается. */
+  .mobile-navigation {
+    grid-area: 3 / 1 / 4 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    padding: 3px var(--mobile-pad) max(3px, env(safe-area-inset-bottom));
+    background: #181818;
+    border-top: 1px solid #705050;
+    z-index: 25;
+  }
+  .mobile-navigation button {
+    /* min-height: var(--mobile-nav-height);*/
+    border: 1px solid #705050;
+    border-radius: 0;
+    padding: 2px 4px;
+    background: #262626;
+    color: #c1a78e;
+    font: 600 13px/1.2 "Montserrat", sans-serif;
+    cursor: pointer;
+  }
+  .mobile-navigation button[aria-pressed="true"] { background: #c1a78e; color: #181818; }
+  .mobile-navigation button:disabled { opacity: .4; }
+  .mobile-navigation button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+
+  /* 3. Шапка: две строки ключа, компактный заголовок, прокрутка разделов. */
+  .toolbar-controls { padding: 0 var(--mobile-pad) 4px; gap: 2px; }
+  .heading { width: 100%; }
+  .heading img { width: min(250px, 68%); height: auto; margin: auto; }
+  .language-switch { right: var(--mobile-pad); top: 0; min-height: 32px; }
+  .keyline { grid-template-columns: minmax(0, 1fr) repeat(3, var(--mobile-touch)) minmax(0, 1fr); gap: 2px; }
+  .keyline #generatekey { grid-area: 1 / 1; }
+  .keyline #btn-undo { grid-area: 1 / 2; }
+  .keyline #btn-redo { grid-area: 1 / 3; }
+  .keyline #btn-copy { grid-area: 1 / 4; font-size: 14px;}
+  .keyline #download-btn { grid-area: 1 / 5; }
+  .keyline #key { grid-area: 2 / 1 / 3 / -1; height: 24px; font-size: 10px; }
+  .keyline :is(.keybutton, .undorendo) { width: 100%; height: var(--mobile-touch); font-size: 16px; }
+  .keyline button:disabled { opacity: .4; }
+  .menu-navigation { overflow-x: auto; scrollbar-width: thin; justify-content: center;}
+  .menu-navigation button { flex: 0 0 auto; min-height: 24px; white-space: nowrap; font-size: 7.5; }
+  .menu-scroll { padding: 0 var(--mobile-pad); }
+  .menu { width: 100%; margin: 0 0 12px; text-align: left; }
+  .menu-section-title { font-size: 16px; min-height: var(--mobile-touch); }
+  .menu-section-title > h2 { min-width: 0; overflow-wrap: anywhere; }
+  .menu-section-content { gap: 2px; }
+
+  /* 4. Строки меню. Убираем только пустые декоративные ячейки.
+     Реальные элементы идут в исходном порядке и переносятся на новую строку. */
+  .menuline {
+    display: flex;
+    /* flex-wrap: wrap;*/
+    align-items: center;
+    gap: var(--mobile-gap);
+    /* padding: 2px 0;*/
+    /* border-bottom: 1px solid var(--mobile-line);*/
+    min-width: 0;
+  }
+  .menuline > div:empty:not([id]):not([class]) { display: none; }
+  .menuline > :is(.menu-label, label) { flex: 0 0 80px; overflow-wrap: anywhere; font-size: 10px; }
+  .menuline > :is(.menu-label, label):not(:first-child) { flex: 1 1 80px; text-align: end;}
+  .menuline > input[type="number"] { flex: 0 0 56px; width: 56px; height: var(--mobile-touch); box-sizing: border-box; padding: 0; font-size: 16px; }
+  .menuline > .name-select, .menuline > .custom-select-wrapper,
+  .menuline > input#title { flex: 1 1 126px; width: auto !important; min-width: 0; }
+  .menuline > input#title { box-sizing: border-box; font-size: 16px; }
+  .menuline > .custom-select-wrapper-iris { flex: 1 1 86px; width: auto; min-width: 0; }
+  .menuline > .custom-select-wrapper-hair:has(> .custom-select-trigger:not(.custom-select-trigger_short)) { flex: 1 1 65px; min-width: 0; }
+  .menuline > .custom-select-wrapper-hair:has(> .custom-select-trigger_short) { flex: 0 0 var(--mobile-touch); }
+  .menuline .colorselection[style*="hidden"] { display: none; }
+  .menuline > #contour_shine_range { flex: 1 1 100px; min-width: 80px; width: auto; height: var(--mobile-touch); }
+  .menuline > :is(.lock-wrapper, .lock-wrapper-iris) { flex: 0 0 var(--mobile-touch); }
+  .right :is(.lock-wrapper, .lock-wrapper-iris) { width: var(--mobile-touch); }
+  .right :is(.lock-label, .lock-label-zero, .lock-label-iris, .show_chin-label) {
+    width: var(--mobile-touch); height: var(--mobile-touch); margin: 0; box-sizing: border-box;
+  }
+  .right button.random_button { flex: 0 0 var(--mobile-touch); width: var(--mobile-touch); height: var(--mobile-touch); font-size: 18px; }
+  .right :is(.name-select, .custom-select-wrapper, .custom-select-wrapper-hair, .custom-select-wrapper-iris,
+    .custom-select-trigger, .custom-select-trigger_short) { height: var(--mobile-touch); }
+  .right .custom-select-trigger_short { width: var(--mobile-touch); }
+  .right .name-select .custom-select-trigger { line-height: var(--mobile-touch); padding-right: 22px; }
+  .right .name-select .custom-select-trigger::after { top: 19px; right: 8px; }
+  .right .name-select.is-open .custom-select-trigger::after { top: 13px; }
+
+  /* 5. Материалы: собственный заголовок у каждой группы, 2 колонки. */
+  .linenamecolors.linehat { display: none; }
+  .linenamecolors { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; gap: 2px; }
+  .lineboob { display: flex; flex-wrap: wrap; align-content: start; padding: 4px; min-width: 0; }
+  .mobile-material-label { display: block; width: 100%; text-align: center; font-size: 12px; }
+  .linekoob { grid-column: 1 / -1; justify-content: flex-end; }
+  .linedoob { height: 6px; }
+
+  /* 6. Справка открывается поверх рабочей области; та же кнопка закрывает её. */
+  .portrait-workspace:has(.generator-help-toggle[aria-expanded="true"]) { z-index: 110; }
+  .portrait-workspace:has(.generator-help-toggle[aria-expanded="true"]) .generator-help { position: fixed; inset: 0; padding-top: 62px; }
+  .portrait-workspace:has(.generator-help-toggle[aria-expanded="true"]) .generator-help-toggle { position: fixed; }
+  .generator-help-toggle { min-height: 36px; top: 6px; left: 6px; }
+  .generator-help-navigation button { min-width: 30px; min-height: 30px; }
+  .generator-help-slide img { max-height: 55dvh; }
+
+  /* 7. Информационный блок и переключатель цензуры. */
+  .information { min-height: 304px; align-items: stretch; background-position: center; }
+  .information > .information-censorship { position: static; align-self: flex-end; }
+  .information-controls, .information-links { width: 100%; }
+  .information-links .button { flex: 1 1 120px; min-height: var(--mobile-touch); width: auto; font-size: 12px;}
+}
+
+/* Планшет и широкий смартфон в альбомной ориентации. */
+@media (min-width: 768px) and (max-width: 1239px),
+       (min-width: 480px) and (max-width: 1239px) and (orientation: landscape) {
+  .all { grid-template-columns: minmax(0, 36%) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .all > .portrait-workspace { grid-area: 1 / 1; }
+  .all > .right { grid-area: 1 / 2; }
+  .all > .token-workspace, .all.mobile-preview-hidden > .right { grid-area: 1 / 1 / 2 / -1; }
+  .mobile-navigation { grid-area: 2 / 1 / 3 / -1; }
+  .linenamecolors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* На очень коротких экранах освобождаем место под настройки. */
+@media (max-width: 599px) and (max-height: 550px) {
+  html:not(.token-editor) body { --mobile-preview-height: clamp(60px, 20dvh, 105px); }
+  .heading img { width: min(200px, 60%); }
+}
+
+/* 8. Токен. Класс добавляет родительская страница только в адаптивном режиме.
+   Canvas сохраняет внутренние 512 × 512. */
+.token-editor.hbix-mobile-token body { padding: 10px; }
+.token-editor.hbix-mobile-token main { width: 100%; max-width: 514px; margin-inline: auto; }
+.token-editor.hbix-mobile-token canvas { width: 100%; height: auto; aspect-ratio: 1; }
+.token-editor.hbix-mobile-token :is(.base-choice, .slider) { grid-template-columns: 56px minmax(0, 1fr) 30px; }
+.token-editor.hbix-mobile-token .color-choice { grid-template-columns: minmax(0, 1fr) 30px; }
+.token-editor.hbix-mobile-token :is(.base-choice, .slider, .color-choice) > label { grid-column: 1 / -1; }
+.token-editor.hbix-mobile-token :is(input[type="number"], select) { box-sizing: border-box; width: 100%; min-width: 0; height: 30px; font-size: 16px; }
+.token-editor.hbix-mobile-token input[type="range"] { min-height: 30px; }
+.token-editor.hbix-mobile-token :is(.custom-select-wrapper, .custom-select-trigger, .token-save) { min-height: 30px; }
+.token-editor.hbix-mobile-token :is(.random_button, .token-reset) { width: 30px; height: 30px; }
+
+/* 9. Сенсорные списки: нижняя панель вместо тесного окна возле кнопки.
+   JS Dropdown остаётся прежним: открытие, выбор, закрытие и связь с полем. */
+@media (max-width: 1239px) {
+  html:not(.token-editor) .custom-select-dropdown.open {
+    top: auto !important;
+    bottom: calc(var(--mobile-nav-height) + 10px + env(safe-area-inset-bottom));
+    left: 50% !important;
+    transform: translateX(-50%);
+    width: min(420px, calc(100vw - 16px));
+    max-width: calc(100vw - 16px);
+    min-width: 0;
+    max-height: min(55dvh, 360px);
+    z-index: 120;
+  }
+  html:not(.token-editor) #generation-dropdown.open { width: min(420px, calc(100vw - 16px)); }
+  html:not(.token-editor) .custom-select-dropdown.open .custom-select-option { min-height: 30px; height: auto; }
+  html:not(.token-editor) .generation-select label { min-height: 30px; box-sizing: border-box; }
+  html:not(.token-editor) .menu-toolbar:has(.custom-select-dropdown.open) { z-index: 30; }
+  html:not(.token-editor) .name-select .name-text { white-space: normal; overflow-wrap: anywhere; }
+}
+.token-editor.hbix-mobile-token .custom-select-dropdown.open .custom-select-option { min-height: 30px; height: auto; }

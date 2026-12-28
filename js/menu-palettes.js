@@ -134,7 +134,7 @@ const MenuPalettes = (function () {
 
     // Цвет (и иногда название) на кнопках — по текущему выбору
     function syncAll() {
-        const markTags = State.find('facemark', State.selection.facemark)?.tags;
+        const decorTags = State.find('decor', State.selection.decor)?.tags;
         const usedColorsByGroup = new Map();
         partsWithColorTags.forEach(function (part) {
             usedColorsByGroup.set(part + '_color', usedColorLetters(part));
@@ -143,8 +143,8 @@ const MenuPalettes = (function () {
         Config.channels.forEach(function (channel) {
             const palette = State.find(channel.palette, State.selection[channel.field]);
             const letters = usedColorsByGroup.get(channel.group);
-            const unused = channel.field === 'facemark_color'
-                ? !(Array.isArray(markTags) && markTags.includes('facemark_color'))
+            const unused = channel.field === 'decor_color'
+                ? !(Array.isArray(decorTags) && decorTags.includes('decor_color'))
                 : typeof letters === 'string' && !letters.includes(channel.field.slice(-1));
 
             channel.triggers.forEach(function (triggerId) {

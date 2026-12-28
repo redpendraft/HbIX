@@ -177,7 +177,14 @@ const Menu = (function () {
 
             button.addEventListener('click', function () {
                 if (button.disabled) return;
+
                 Random.item(category);
+
+                // При выборе нового украшения одновременно меняем его цвет.
+                if (category === 'decor') {
+                    Random.colors('decor_color');
+                }
+
                 syncFromState();
                 onChange();
             });

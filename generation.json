@@ -14,7 +14,7 @@
   "female": {
     "name":    "Женщина",
     "name_en": "Female",
-    "chest":   [1, 2, 3, 4],
+    "chest":   [0, 1, 2, 3, 4],
     "beard":   [0],
     "stubble": [0],
     "tache":   [0]

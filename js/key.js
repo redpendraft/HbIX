@@ -71,12 +71,12 @@ const Key = (function () {
         const length = schemaLength(fields);
         const values = {};
         if (numeric.length !== length) {
-            // Цвет меток добавлен после четвёртого цвета ткани. Сохраняем старые длины.
-            const beforeMarkColor = fields.filter(function (field) { return field.name !== 'facemark_color'; });
-            const beforeFabricColor = beforeMarkColor.filter(function (field) { return field.name !== 'dress_color_d'; });
+            // Цвет украшений находится в конце ключа. Сохраняем старые длины.
+            const beforeDecorColor = fields.filter(function (field) { return field.name !== 'decor_color'; });
+            const beforeFabricColor = beforeDecorColor.filter(function (field) { return field.name !== 'dress_color_d'; });
             const beforeTextColor = beforeFabricColor.filter(function (field) { return field.name !== 'token_text_color'; });
             const previousFields = [
-                beforeMarkColor,
+                beforeDecorColor,
                 beforeFabricColor,
                 beforeTextColor,
                 beforeTextColor.filter(function (field) { return field.name !== 'token_color'; }),
@@ -87,7 +87,7 @@ const Key = (function () {
                     ' цифр. Текущий ключ должен содержать ' + length + '.' };
             }
             fields = previousFields;
-            Config.tokenFields.concat('dress_color_d', 'facemark_color').forEach(function (name) {
+            Config.tokenFields.concat('dress_color_d', 'decor_color').forEach(function (name) {
                 const range = State.range(name);
                 if (range) values[name] = Math.min(range.max, Math.max(range.min, Config.defaults[name] ?? range.min));
             });

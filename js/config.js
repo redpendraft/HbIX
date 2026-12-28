@@ -99,8 +99,8 @@ const Config = (function () {
             layers: [
                 'hair_tail', 'hair_helmet', 'skull', 'hair_back', 'ear_back', 'ear', 'jaw_back',
                 'beard_back', 'jaw_cheek', 'jaw_chin', 'stubble', 'beard_medium', 'earring', 'brow_back', 'iris',
-                'eyes', 'brow_front', 'nose_back', 'tache_back', 'mouth_back', 'facemark_back', 'beard_front', 'hair_side',
-                'teeth', 'mouth_front', 'tache', 'nose_front', 'facemark_front', 'hair_front', 'earring_front'
+                'eyes', 'brow_front', 'nose_back', 'tache_back', 'mouth_back', 'facemark_back', 'decor_back', 'beard_front', 'hair_side',
+                'teeth', 'mouth_front', 'tache', 'nose_front', 'facemark_front', 'decor_front', 'hair_front', 'earring_front'
             ]
         },
 
@@ -127,10 +127,7 @@ const Config = (function () {
             link_teeth: true,
             chin: 1,
             shadow_opacity: 0,
-            facemark_color: 0,
-            // Резерв ключа. NEW не меняет цифры, прочитанные из старого ключа.
-            empty_one: 0,
-            empty_two: 0,
+            decor_color: 0,
             title: ''
         },
 
@@ -164,13 +161,13 @@ const Config = (function () {
             'hand_back_left', 'hand_dress_back_left', 'item_left_back',
 
             'earring_front', 'brow_back', 'iris',
-            'eyes', 'brow_front', 'nose_back', 'tache_back', 'mouth_back', 'facemark_back',
+            'eyes', 'brow_front', 'nose_back', 'tache_back', 'mouth_back', 'facemark_back', 'decor_back',
             'beard_medium',
             'beard_front', 'hair_side',
             'teeth', 'mouth_front',
             'dress_armright_back', 'pose_right', 'dress_armright', 'dress_front',
             'helmet_medium', 'tache', 'nose_front',
-            'facemark_front', 'helmet_base', 'hair_front',
+            'facemark_front', 'decor_front', 'helmet_base', 'hair_front',
             'hand_back_right', 'hand_dress_back_right', 'item_right_back',
             'hand_front_left', 'hand_dress_front_left', 'hand_front_right', 'hand_dress_front_right',
             'item_left_front', 'item_right_front',
@@ -207,7 +204,9 @@ const Config = (function () {
             { category: 'facemark', tag: 'eyes_factor',  suffix: '_e', field: 'eyes'  },
             { category: 'facemark', tag: 'nose_factor',  suffix: '_n', field: 'nose'  },
             { category: 'facemark', tag: 'mouth_factor', suffix: '_m', field: 'mouth' },
-            { category: 'facemark', tag: 'jaw_factor',   suffix: '_j', field: 'jaw'   }
+            { category: 'facemark', tag: 'jaw_factor',   suffix: '_j', field: 'jaw'   },
+            { category: 'decor',    tag: 'nose_factor',  suffix: '_n', field: 'nose'  },
+            { category: 'decor',    tag: 'mouth_factor', suffix: '_m', field: 'mouth' }
         ],
 
         // ---------------------------------------------------------------------
@@ -263,7 +262,7 @@ const Config = (function () {
             { layers: ['ear', 'hair_tail', 'hair_back', 'hair_side'], whenCategory: 'helmet', hasTag: 'fullhead' },
             { layers: ['beard_back'], whenCategory: 'helmet', hasTag: 'hidebeardwidth' },
             { layers: ['beard_medium'], whenCategory: 'helmet', hasTag: 'hidebeardheight' },
-            { layers: ['beard_front', 'tache', 'earring', 'ear_back', 'earring_front'], whenCategory: 'helmet', hasTag: 'noface' }
+            { layers: ['beard_front', 'tache', 'earring', 'ear_back', 'earring_front', 'decor_back', 'decor_front'], whenCategory: 'helmet', hasTag: 'noface' }
         ],
 
         // Зубы рисуются особым образом: только если у рта есть тег openMouthTag,
@@ -283,7 +282,7 @@ const Config = (function () {
         // ---------------------------------------------------------------------
         categories: [
             'head', 'background', 'body', 'chest', 'item_right', 'item_left', 'dress', 'neck', 'skull', 'ear', 'earring', 'jaw', 'brow',
-            'iris', 'eyes', 'nose', 'mouth', 'teeth', 'tache', 'beard', 'stubble', 'helmet', 'hair', 'facemark',
+            'iris', 'eyes', 'nose', 'mouth', 'teeth', 'tache', 'beard', 'stubble', 'helmet', 'hair', 'facemark', 'decor',
             'skin_color', 'contour_shine', 'shadow_opacity', 'titleplate'
         ],
 
@@ -295,7 +294,7 @@ const Config = (function () {
 
         // Поля токена и поля, которым не нужен перечень вариантов.
         tokenFields: TOKEN_FIELDS,
-        plainFields: ['chin', 'light_enabled', 'empty_one', 'empty_two', ...TOKEN_FIELDS],
+        plainFields: ['chin', 'light_enabled', ...TOKEN_FIELDS],
 
         // Общий кубик и обнуление для связанных полей. В NEW группа идёт под своим ключом.
         itemGroups: { beard: ['beard', 'stubble'] },
@@ -305,15 +304,15 @@ const Config = (function () {
         randomSections: {
             face: {
                 items: ['head', 'nose', 'brow', 'eyes', 'iris', 'skull', 'jaw', 'mouth', 'teeth', 'ear', 'facemark', 'neck'],
-                colors: ['skin_color', 'iris_color', 'mouth_color', 'teeth_color', 'facemark_color']
+                colors: ['skin_color', 'iris_color', 'mouth_color', 'teeth_color']
             },
             hair: {
                 items: ['hair', 'tache', 'beard'],
                 colors: ['hair_color']
             },
             head: {
-                items: ['helmet', 'earring'],
-                colors: ['helmet_color', 'earring_color']
+                items: ['helmet', 'earring', 'decor'],
+                colors: ['helmet_color', 'earring_color', 'decor_color']
             },
             equipment: {
                 items: ['body', 'chest', 'dress', 'item_right', 'item_left'],
@@ -333,7 +332,8 @@ const Config = (function () {
             earring: 'lock-earring', jaw: 'lock-jaw', brow: 'lock-brow', iris: 'lock-iris-color',
             eyes: 'lock-eyes', nose: 'lock-nose', mouth: 'lock-mouth', teeth: 'lock-teeth',
             tache: 'lock-tache', beard: 'lock-beard', helmet: 'lock-helmet', hair: 'lock-hair',
-            facemark: 'lock-facemark', facemark_color: 'lock-facemark',
+            facemark: 'lock-facemark',
+            decor: 'lock-decor', decor_color: 'lock-decor',
             body: 'lock-body', chest: 'lock-chest', item_right: 'lock-item_right', item_left: 'lock-item_left',
             dress: 'lock-dress',
             titleplate: 'lock-titleplate', titleplate_color: 'lock-titleplate', title_color: 'lock-titleplate',
@@ -353,7 +353,7 @@ const Config = (function () {
             random_ear: 'ear', random_earring: 'earring', random_jaw: 'jaw', random_brow: 'brow',
             random_iris: 'iris', random_eyes: 'eyes', random_nose: 'nose', random_mouth: 'mouth',
             random_teeth: 'teeth', random_tache: 'tache', random_beard: 'beard',
-            random_helmet: 'helmet', random_hair: 'hair', random_facemark: 'facemark',
+            random_helmet: 'helmet', random_hair: 'hair', random_facemark: 'facemark', random_decor: 'decor',
             random_body: 'body', random_chest: 'chest', random_item_right: 'item_right',
             random_item_left: 'item_left', random_dress: 'dress',
             random_shadow_opacity: 'shadow_opacity', random_contour_shine: 'contour_shine', random_titleplate: 'titleplate'
@@ -459,8 +459,8 @@ const Config = (function () {
                 }));
             }, []),
             [
-                { field: 'facemark_color', group: 'facemark_color', palette: 'facemark_palettes', reference: 'reference',
-                  triggers: ['facemark_color_trigger'], optionText: true },
+                { field: 'decor_color', group: 'decor_color', palette: 'decor_palettes', reference: 'reference',
+                  triggers: ['decor_color_trigger'], optionText: true },
 
                 // isolated: меняет только плашку, а не пиксели персонажа.
                 { field: 'titleplate_color', group: 'titleplate_color', palette: 'titleplate_palettes',

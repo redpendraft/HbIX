@@ -7,6 +7,7 @@
       <link rel="icon" href="./favicon.png" type="image/png" sizes="64x64">
       <link rel="stylesheet" href="style.css">
       <link rel="stylesheet" href="dropdowns.css">
+      <link rel="stylesheet" href="mobile.css">
       <!-- Скрипты -->
       <script src="js/menu-language.js" defer></script>
       <script src="js/menu-info.js" defer></script>
@@ -29,12 +30,13 @@
       <script src="js/menu-titleplate.js" defer></script>
       <script src="js/app.js" defer></script>
       <script src="js/generator-help.js" defer></script>
+      <script src="js/mobile.js" defer></script>
       <title data-en="TTRPG PORTRAIT GENERATOR">ГЕНЕРАТОР ОСРных БОМЖЕЙ</title>
   </head>
   <!--///////////////////////////////////////////////////////////////////////-->
   <body>
       <div class="all">
-          <div class="left portrait-workspace">
+          <div class="left portrait-workspace" id="portrait-workspace">
             <canvas id="portrait"></canvas>
             <button type="button" id="generator-help-toggle" class="generator-help-toggle"
                     aria-controls="generator-help" aria-expanded="false" data-en="Generator help">Помощь по генератору</button>
@@ -56,7 +58,7 @@
             </section>
           </div>
           <!--///////////////////////////////////////////////////////////////-->
-          <div class="right">
+          <div class="right" id="settings-workspace">
             <div id="menu-toolbar" class="menu-toolbar">
               <header class="heading">
                 <button id="language-switch" class="language-switch" type="button" aria-pressed="false"
@@ -89,8 +91,8 @@
                 <nav id="menu-navigation" class="menu-navigation" aria-label="Разделы настроек" data-en-aria-label="Settings sections">
                   <button type="button" aria-controls="panel-face"      data-en="FACE">ЛИЦО</button>
                   <button type="button" aria-controls="panel-hair"      data-en="HAIR & BEARD">ВОЛОСЫ и БОРОДА</button>
-                  <button type="button" aria-controls="panel-head"      data-en="HATS & DECOR">ШАПКИ и СЕРЬГИ</button>
-                  <button type="button" aria-controls="panel-equipment" data-en="BODY, OUTFIT & WEAPONS">КОСТЮМ и ОРУЖИЕ</button>
+                  <button type="button" aria-controls="panel-head"      data-en="HEAD">ГОЛОВА</button>
+                  <button type="button" aria-controls="panel-equipment" data-en="BODY, OUTFIT & WEAPONS">ТЕЛО, КОСТЮМ и ОРУЖИЕ</button>
                   <button type="button" aria-controls="panel-other"     data-en="OTHER">ПРОЧЕЕ</button>
                 </nav>
                 <span id="key-copy-status" class="key-copy-status" role="status"></span>
@@ -249,7 +251,8 @@
                   <div class="linelongone menuline"> <span class="menu-label" data-en="mouth">рот</span>
                     <input id="mouth" class="numb" type="number">
                     <button id="random_mouth" class="random_button"> 🎲 </button>
-                    <div id="mouth_name" class="name-select namemiddle166"></div>
+                    <!--<div id="mouth_name" class="name-select namemiddle166"></div>-->
+                    <div></div>
                     <div class="lock-wrapper">
                       <input type="checkbox" id="lock-mouth" class="lock" autocomplete="off">
                       <label for="lock-mouth" class="lock-label">
@@ -315,16 +318,10 @@
                   </div>
 
                   <!--////// МЕТКИ //////-->
-                  <div class="line_hair menuline"> <span class="menu-label" data-en="marks">метки</span>
+                  <div class="linelongtwo menuline"> <span class="menu-label" data-en="marks">метки</span>
                     <input id="facemark" class="numb" type="number">
                     <button id="random_facemark" class="random_button"> 🎲 </button>
-                    <div id="facemark_name" class="name-select namelong"></div>
-
-                    <div class="custom-select-wrapper-hair">
-                      <button id="facemark_color_trigger" class="custom-select-trigger_short" type="button"
-                              title="Цвет меток" aria-label="Цвет меток" data-en-title="Mark color" data-en-aria-label="Mark color"></button>
-                      <div id="facemark_color_dropdown" class="custom-select-dropdown"></div>
-                    </div>
+                    <div id="facemark_name" class="name-select namelongtwo"></div>
 
                     <div class="lock-wrapper-iris">
                       <input type="checkbox" id="zero-facemark" class="lock" autocomplete="off">
@@ -484,9 +481,9 @@
               <details id="panel-head" class="menu" aria-labelledby="heading-head" open>
                 <summary class="menu-section-title" aria-labelledby="heading-head">
                   <button id="random_headcategory" class="random_button" type="button"
-                          title="Сгенерировать головной убор и серьги" aria-label="Сгенерировать головной убор и серьги"
-                          data-en-title="Randomize headwear and earrings" data-en-aria-label="Randomize headwear and earrings"> 🎲 </button>
-                  <h2 id="heading-head" data-en="HATS & DECORATIONS">ШАПКИ и СЕРЬГИ</h2>
+                          title="Сгенерировать головной убор и украшения" aria-label="Сгенерировать головной убор и украшения"
+                          data-en-title="Randomize headwear and accessories" data-en-aria-label="Randomize headwear and accessories"> 🎲 </button>
+                  <h2 id="heading-head" data-en="HEAD">ГОЛОВА</h2>
                 </summary>
                 <div class="menu-section-content">
                   <!--////// ШЛЕМ //////-->
@@ -519,6 +516,7 @@
                   <!--////// ЦВЕТ ШАПКИ //////-->
                   <div class="linenamecolors">
                     <div class="lineboob">
+                      <span class="mobile-material-label" data-en="fabric & paint">ткани</span>
                       <!-- Ткань -->
                       <div class="custom-select-wrapper-hair">
                         <div id="helmet_a_trigger" class="custom-select-trigger_short" title="Ткань: цвет 1" aria-label="Ткань: цвет 1" data-en-title="Fabric color 1" data-en-aria-label="Fabric color 1">a</div>
@@ -534,6 +532,7 @@
                       </div>
                     </div>
                     <div class="lineboob">
+                      <span class="mobile-material-label" data-en="fur & straw">мех и солома</span>
                       <!-- Шерсть и войлок -->
                       <div class="custom-select-wrapper-hair">
                         <div id="helmet_d_trigger" class="custom-select-trigger_short" title="Шерсть и войлок: цвет 1" aria-label="Шерсть и войлок: цвет 1" data-en-title="Wool and felt color 1" data-en-aria-label="Wool and felt color 1" >d</div>
@@ -545,6 +544,7 @@
                       </div>
                     </div>
                     <div class="lineboob">
+                      <span class="mobile-material-label" data-en="metal & bone">металл и кость</span>
                       <!-- Металл -->
                       <div class="custom-select-wrapper-hair">
                         <div id="helmet_f_trigger" class="custom-select-trigger_short" title="Металл: цвет 1" aria-label="Металл: цвет 1" data-en-title="Metal color 1" data-en-aria-label="Metal color 1">f</div>
@@ -556,6 +556,7 @@
                       </div>
                     </div>
                     <div class="lineboob">
+                      <span class="mobile-material-label" data-en="leather">кожа</span>
                       <!-- Кожа -->
                       <div class="custom-select-wrapper-hair">
                         <div id="helmet_h_trigger" class="custom-select-trigger_short" title="Кожа: цвет 1" aria-label="Кожа: цвет 1" data-en-title="Leather color 1" data-en-aria-label="Leather color 1">h</div>
@@ -599,6 +600,30 @@
                     <div class="lock-wrapper">
                       <input type="checkbox" id="lock-earring" class="lock" autocomplete="off">
                       <label for="lock-earring" class="lock-label">
+                        <span class="lock-text"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <!--////// Украшения //////-->
+                  <div class="line_hair menuline"> <span class="menu-label" data-en="decor">украшения</span>
+                    <input id="decor" class="numb" type="number">
+                    <button id="random_decor" class="random_button"> 🎲 </button>
+                    <div id="decor_name" class="name-select namelong"></div>
+
+                    <div class="custom-select-wrapper-hair">
+                      <button id="decor_color_trigger" class="custom-select-trigger_short" type="button"
+                              title="Цвет украшения" aria-label="Цвет украшения" data-en-title="Decor color" data-en-aria-label="Decor color"></button>
+                      <div id="decor_color_dropdown" class="custom-select-dropdown"></div>
+                    </div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="zero-decor" class="lock" autocomplete="off">
+                      <label for="zero-decor" class="lock-label-zero" title="без украшений" data-en-title="No face decor"><span class="lock-text-zero"></span></label>
+                    </div>
+
+                    <div class="lock-wrapper">
+                      <input type="checkbox" id="lock-decor" class="lock" autocomplete="off">
+                      <label for="lock-decor" class="lock-label">
                         <span class="lock-text"></span>
                       </label>
                     </div>
@@ -673,6 +698,7 @@
                   <!--////// ЦВЕТ КОСТЮМА //////-->
                   <div class="linenamecolors">
                     <div class="lineboob">
+                      <span class="mobile-material-label" data-en="fabric & paint">ткани</span>
                       <div class="custom-select-wrapper-hair">
                         <div id="dress_a_trigger" class="custom-select-trigger_short" title="Ткань A" aria-label="Ткань A" data-en-title="Fabric color A" data-en-aria-label="Fabric color A" >a</div>
                         <div id="dress_a_dropdown" class="custom-select-dropdown"></div>
@@ -691,6 +717,7 @@
                       </div>
                     </div>
                     <div class="lineboob">
+                      <span class="mobile-material-label" data-en="fur & straw">мех и солома</span>
                       <div class="custom-select-wrapper-hair">
                         <div id="dress_e_trigger" class="custom-select-trigger_short" title="Мех E" aria-label="Мех E" data-en-title="Fur color E" data-en-aria-label="Fur color E" >e</div>
                         <div id="dress_e_dropdown" class="custom-select-dropdown"></div>
@@ -701,6 +728,7 @@
                       </div>
                     </div>
                     <div class="lineboob">
+                      <span class="mobile-material-label" data-en="metal & bone">металл и кость</span>
                       <div class="custom-select-wrapper-hair">
                         <div id="dress_g_trigger" class="custom-select-trigger_short" title="Металл G" aria-label="Металл G" data-en-title="Metal color G" data-en-aria-label="Metal color G" >g</div>
                         <div id="dress_g_dropdown" class="custom-select-dropdown"></div>
@@ -715,6 +743,7 @@
                       </div>
                     </div>
                     <div class="lineboob">
+                      <span class="mobile-material-label" data-en="leather">кожа</span>
                       <div class="custom-select-wrapper-hair">
                         <div id="dress_j_trigger" class="custom-select-trigger_short" title="Кожа J" aria-label="Кожа J" data-en-title="Leather color J" data-en-aria-label="Leather color J">j</div>
                         <div id="dress_j_dropdown" class="custom-select-dropdown"></div>
@@ -954,7 +983,13 @@
               </details>
             </div>
           </div>
-          <iframe class="token-workspace" src="token.html" title="Сборка токена" data-en-title="Token editor"></iframe>
+          <iframe id="token-workspace" class="token-workspace" src="token.html" title="Сборка токена" data-en-title="Token editor"></iframe>
+          <!-- Мобильная навигация. Десктопные элементы не дублируются. -->
+          <nav class="mobile-navigation" aria-label="Рабочая область" data-en-aria-label="Workspace">
+            <button type="button" id="mobile-portrait" aria-pressed="true" aria-controls="portrait-workspace settings-workspace" data-en="Portrait">Портрет</button>
+            <button type="button" id="mobile-preview" aria-pressed="false" aria-controls="portrait-workspace" data-en="Hide preview">Скрыть вид</button>
+            <button type="button" id="mobile-token" aria-pressed="false" aria-controls="token-workspace" data-en="Token">Токен</button>
+          </nav>
       </div>
 
   </body>

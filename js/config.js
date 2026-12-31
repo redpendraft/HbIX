@@ -127,6 +127,7 @@ const Config = (function () {
             chin: 1,
             shadow_opacity: 0,
             decor_color: 0,
+            gloves_enabled: 1,
             title_font: 0,
             title: ''
         },
@@ -287,14 +288,14 @@ const Config = (function () {
         ],
 
         // Числовая настройка без отдельного списка изображений/палитр.
-        numberOnly: ['shadow_opacity', 'contour_shine'],
+        numberOnly: ['shadow_opacity', 'contour_shine', 'gloves_enabled'],
 
         // Если раздел в database.json называется не так, как поле меню:
         databaseSection: { skin_color: 'skin_palettes' },
 
         // Поля токена и поля, которым не нужен перечень вариантов.
         tokenFields: TOKEN_FIELDS,
-        plainFields: ['chin', 'light_enabled', ...TOKEN_FIELDS],
+        plainFields: ['chin', 'light_enabled', 'gloves_enabled', ...TOKEN_FIELDS],
 
         // Общий кубик и обнуление для связанных полей. В NEW группа идёт под своим ключом.
         itemGroups: { beard: ['beard', 'stubble'] },
@@ -315,7 +316,7 @@ const Config = (function () {
                 colors: ['helmet_color', 'earring_color', 'decor_color']
             },
             equipment: {
-                items: ['body', 'chest', 'dress', 'item_right', 'item_left'],
+                items: ['body', 'chest', 'dress', 'gloves_enabled', 'item_right', 'item_left'],
                 colors: ['dress_color', 'item_right_color', 'item_left_color']
             },
             other: {
@@ -335,7 +336,7 @@ const Config = (function () {
             facemark: 'lock-facemark',
             decor: 'lock-decor', decor_color: 'lock-decor',
             body: 'lock-body', chest: 'lock-chest', item_right: 'lock-item_right', item_left: 'lock-item_left',
-            dress: 'lock-dress',
+            dress: 'lock-dress', gloves_enabled: 'lock-dress',
             titleplate: 'lock-titleplate', titleplate_color: 'lock-titleplate', title_color: 'lock-titleplate',
             // цвета
             skin_color: 'lock-skin', iris_color: 'lock-iris-color', mouth_color: 'lock-mouth_color',

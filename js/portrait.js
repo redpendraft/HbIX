@@ -193,6 +193,10 @@ const Portrait = (function () {
     // ignoreInspector — не учитывать выключение слоёв в dev-инспекторе.
     function resolveLayer(layerKey, ignoreInspector, assemblyContext = Assembly.context()) {
         const sel = State.selection;
+        // Отключение перчаток костюма
+        if (sel.gloves_enabled === 0 && layerKey.startsWith('hand_dress_')) {
+            return null;
+        }
 
         if (!ignoreInspector && hiddenLayers[layerKey]) return null;
 

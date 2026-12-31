@@ -605,7 +605,7 @@
                     </div>
                   </div>
                   <!--////// Украшения //////-->
-                  <div class="line_hair menuline"> <span class="menu-label" data-en="decor">украшения</span>
+                  <div class="line_decor menuline"> <span class="menu-label" data-en="decor">украшения</span>
                     <input id="decor" class="numb" type="number">
                     <button id="random_decor" class="random_button"> 🎲 </button>
                     <div id="decor_name" class="name-select namelong"></div>
@@ -669,10 +669,19 @@
                   </div>
 
                   <!--////// КОСТЮМ //////-->                  <!--////// КОСТЮМ //////-->
-                  <div class="linelongtwo menuline"> <span class="menu-label" data-en="outfit">костюм</span>
+                  <div class="line_dress menuline"> <span class="menu-label" data-en="outfit">костюм</span>
                     <input id="dress" class="numb" type="number">
                     <button id="random_dress" class="random_button"> 🎲 </button>
                     <div id="dress_name" class="name-select namelong"></div>
+
+                    <div class="lock-wrapper-iris">
+                      <input type="checkbox" id="gloves-dress" class="lock" autocomplete="off" checked
+                             aria-label="Перчатки" data-en-aria-label="Gloves">
+                      <label for="gloves-dress" class="lock-label-zero"
+                             title="Перчатки" data-en-title="Gloves">
+                        <span class="lock-text-zero"></span>
+                      </label>
+                    </div>
 
                     <div class="lock-wrapper-iris">
                       <input type="checkbox" id="zero-dress" class="lock" autocomplete="off" aria-label="Без костюма" data-en-aria-label="No outfit">

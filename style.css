@@ -603,6 +603,9 @@ input[type="number"]::-webkit-inner-spin-button {
 .linelongtwo {
   grid-template-columns: 64px 64px 30px 370px 30px 30px;
 }
+.line_dress {
+  grid-template-columns: 64px 64px 30px 336px 30px 30px 30px;
+}
 /* Подсветка силуэта. Цвет бегунка и заполненной части дорожки задаёт фон. */
 
 #contour_shine_range {
@@ -650,6 +653,9 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 .line_hair {
   grid-template-columns: 64px 64px 30px 336px 30px 30px 30px;
+}
+.line_decor {
+  grid-template-columns: 98px 64px 30px auto 30px 30px 30px;
 }
 .lineitem {
   grid-template-columns: 64px 64px 30px 166px 30px 30px 30px 30px 30px 30px 30px 30px;
@@ -1338,4 +1344,14 @@ h4 {
 }
 b.gogodance {
   color: red;
+}
+
+/* Перчатки выключены */
+#gloves-dress + .lock-label-zero .lock-text-zero::before {
+  content: "🤚";
+}
+
+/* Перчатки включены */
+#gloves-dress:checked + .lock-label-zero .lock-text-zero::before {
+  content: "🧤";
 }

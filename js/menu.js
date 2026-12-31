@@ -72,6 +72,9 @@ const Menu = (function () {
         const lightBox = el('light_enabled');
         if (lightBox) lightBox.checked = (sel.light_enabled === 1);
 
+        const glovesBox = el('gloves-dress');
+        if (glovesBox) glovesBox.checked = (sel.gloves_enabled === 1);
+
         if (opts.links) {
             Config.links.forEach(function (linkName) {
                 const box = el(linkName);
@@ -233,6 +236,11 @@ const Menu = (function () {
         const lightBox = el('light_enabled');
         if (lightBox) lightBox.addEventListener('change', function () {
             State.selection.light_enabled = lightBox.checked ? 1 : 0;
+            onChange();
+        });
+        const glovesBox = el('gloves-dress');
+        if (glovesBox) glovesBox.addEventListener('change', function () {
+            State.selection.gloves_enabled = glovesBox.checked ? 1 : 0;
             onChange();
         });
     }

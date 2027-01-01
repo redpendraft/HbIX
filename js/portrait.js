@@ -269,7 +269,34 @@ const Portrait = (function () {
             if (!rule.combine) break;
         }
 
-        return withHeadFolder({ path: path, x: x, y: y }, head);
+
+
+                const layer = { path: path, x: x, y: y };
+
+                // Маска шлема обрезает переднюю бороду и усы с тегом maskcut.
+                const helmet = State.database.helmet;
+
+                const needsHelmetMask =
+                    (layerKey === 'beard_front' && sel.beard !== 0) ||
+                    (category === 'tache' && sel.tache !== 0 && hasTag(item, 'maskcut'));
+
+                    if (needsHelmetMask && sel.helmet !== 0 && helmet?.helmet_mask) {
+
+                    const maskPath = Assembly.filename(
+                        helmet.helmet_mask, assemblyContext, 'helmet.helmet_mask'
+                    );
+
+                    if (maskPath) {
+                        Object.assign(layer, {
+                            kind: 'helmet-mask',
+                            maskPath: maskPath,
+                            maskX: helmet.x || 0,
+                            maskY: helmet.y || 0
+                        });
+                    }
+                }
+
+                return withHeadFolder(layer, head);
     }
 
     // Имя файла, выбранного по правилам слоя (для dev-инспектора).
@@ -360,50 +387,68 @@ const Portrait = (function () {
         return /\.png$/i.test(filename) ? loadImage(folder + (relativePath || filename)) : null;
     }
 
-    // Зубы + маска рта → одна картинка размером с холст
-    function buildMaskedTeeth(layer, teethImg, maskImg) {
+    // Изображение + маска → одна картинка размером с холст.
+    // destination-in: оставить непрозрачную область маски.
+    // destination-out: удалить непрозрачную область маски.
+    function buildMaskedLayer(layer, image, maskImg, operation) {
         const maskCanvas = document.createElement('canvas');
         maskCanvas.width = canvas.width;
         maskCanvas.height = canvas.height;
         const maskCtx = maskCanvas.getContext('2d');
 
-        maskCtx.drawImage(teethImg, layer.x, layer.y, teethImg.width, teethImg.height);
-        maskCtx.globalCompositeOperation = 'destination-in';
+        maskCtx.drawImage(image, layer.x, layer.y, image.width, image.height);
+        maskCtx.globalCompositeOperation = operation;
         maskCtx.drawImage(maskImg, layer.maskX, layer.maskY, maskImg.width, maskImg.height);
 
         return { img: maskCanvas, x: 0, y: 0 };
     }
 
-    // Тень следует итоговому имени и смещению слоя.
-    async function loadLayer(layer, withShadow) {
-        if (!layer) return null;
 
-        const originalLoading = loadImage(layer.path);
-        // Незавершённые необязательные детали можно оставить без PNG.
-        if (layer.optional && !(await originalLoading)) {
-            // При устаревшем каталоге или ошибке загрузки возвращаемся к базовому рисунку.
-            return layer.fallback ? loadLayer(layer.fallback, withShadow) : null;
+        // Тень следует итоговому имени и смещению слоя.
+        async function loadLayer(layer, withShadow) {
+            if (!layer) return null;
+
+            const originalLoading = loadImage(layer.path);
+            // Незавершённые необязательные детали можно оставить без PNG.
+            if (layer.optional && !(await originalLoading)) {
+                // При устаревшем каталоге или ошибке загрузки возвращаемся к базовому рисунку.
+                return layer.fallback ? loadLayer(layer.fallback, withShadow) : null;
+            }
+
+            const masked = layer.kind === 'teeth' || layer.kind === 'helmet-mask';
+
+            const [original, mask, shadow] = await Promise.all([
+                originalLoading,
+                masked ? loadImage(layer.maskPath) : null,
+                withShadow ? loadAuxiliaryImage(layer.path, Config.shadow.folder, layer.auxiliaryPath) : null
+            ]);
+
+            // Для зубов маска обязательна.
+            if (layer.kind === 'teeth' && (!original || !mask)) {
+                return null;
+            }
+
+            // Маска шлема для бороды и усов необязательна.
+            if (masked && original && mask) {
+                const operation = layer.kind === 'teeth'
+                    ? 'destination-in'
+                    : 'destination-out';
+
+                const result = buildMaskedLayer(layer, original, mask, operation);
+
+                if (shadow) {
+                    result.shadow = buildMaskedLayer(layer, shadow, mask, operation).img;
+                }
+
+                return result;
+            }
+
+            if (original) return { img: original, shadow: shadow, x: layer.x, y: layer.y };
+
+            const fallback = await loadMissingLayerImage(layer.path);
+            return fallback ? { img: fallback, x: layer.x, y: layer.y } : null;
         }
 
-        const masked = layer.kind === 'teeth';
-        const [original, mask, shadow] = await Promise.all([
-            originalLoading,
-            masked ? loadImage(layer.maskPath) : null,
-            withShadow ? loadAuxiliaryImage(layer.path, Config.shadow.folder, layer.auxiliaryPath) : null
-        ]);
-
-        if (masked) {
-            if (!original || !mask) return null;
-            const teeth = buildMaskedTeeth(layer, original, mask);
-            if (shadow) teeth.shadow = buildMaskedTeeth(layer, shadow, mask).img;
-            return teeth;
-        }
-
-        if (original) return { img: original, shadow: shadow, x: layer.x, y: layer.y };
-
-        const fallback = await loadMissingLayerImage(layer.path);
-        return fallback ? { img: fallback, x: layer.x, y: layer.y } : null;
-    }
 
     // Ползунок и портрет используют один цвет. Без тега #RRGGBB подсветка пропускается.
     function contourShineColor() {

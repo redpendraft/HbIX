@@ -41,10 +41,10 @@
     {"name": "helmet_color_d",     "length": 2, "min":     1, "max":  11},
     {"name": "helmet_color_e",     "length": 2, "min":     1, "max":  11},
 
-    {"name": "helmet_color_f",     "length": 2, "min":     1, "max":   4},
-    {"name": "helmet_color_g",     "length": 2, "min":     1, "max":   4},
+    {"name": "helmet_color_f",     "length": 2, "min":     1, "max":   5},
+    {"name": "helmet_color_g",     "length": 2, "min":     1, "max":   5},
 
-    {"name": "helmet_color_h",     "length": 2, "min":     1, "max":   2},
+    {"name": "helmet_color_h",     "length": 2, "min":     1, "max":   3},
 
     {"name": "background",         "length": 2, "min":     0, "max":  18},
     {"name": "facemark",           "length": 2, "min":     0, "max":  24},
@@ -81,11 +81,11 @@
     {"name": "dress_color_c",      "length": 2, "min":     1, "max":  13},
     {"name": "dress_color_e",      "length": 2, "min":     1, "max":  11},
     {"name": "dress_color_f",      "length": 2, "min":     1, "max":  11},
-    {"name": "dress_color_g",      "length": 2, "min":     1, "max":   4},
-    {"name": "dress_color_h",      "length": 2, "min":     1, "max":   4},
-    {"name": "dress_color_i",      "length": 2, "min":     1, "max":   4},
-    {"name": "dress_color_j",      "length": 2, "min":     1, "max":   2},
-    {"name": "dress_color_k",      "length": 2, "min":     1, "max":   2},
+    {"name": "dress_color_g",      "length": 2, "min":     1, "max":   5},
+    {"name": "dress_color_h",      "length": 2, "min":     1, "max":   5},
+    {"name": "dress_color_i",      "length": 2, "min":     1, "max":   5},
+    {"name": "dress_color_j",      "length": 2, "min":     1, "max":   3},
+    {"name": "dress_color_k",      "length": 2, "min":     1, "max":   3},
 
     {"name": "token_base",         "length": 3, "min":     0, "max":   7},
     {"name": "token_zoom",         "length": 3, "min":    50, "max": 300},
@@ -160,7 +160,7 @@
     "reference": ["#62442a", "#785230", "#8f5f35", "#aa6e3a", "#3d2c1d", "#513823"],
     "items": [
       {"id": 1, "name": "Образец", "name_en": "Sample", "colors": ["#62442a", "#785230", "#8f5f35", "#aa6e3a", "#3d2c1d", "#513823"]},
-      {"id": 2, "name": "Кость",             "name_en": "Bone",           "colors": ["#ac9b87", "#bcad99", "#c7bbab", "#dcd8d2", "#786053", "#927966"]}
+      {"id": 2, "name": "Кость",   "name_en": "Bone",   "colors": ["#ac9b87", "#bcad99", "#c7bbab", "#dcd8d2", "#786053", "#927966"]}
     ]
   },
 
@@ -388,7 +388,8 @@
       {"id": 1, "name": "Железо", "name_en": "Iron",   "colors": ["#4d5c6b", "#677583", "#8593a1", "#b7bdc3", "#2e363e", "#3d4955"]},
       {"id": 2, "name": "Бронза", "name_en": "Bronze", "colors": ["#a5694f", "#d18d5d", "#dfb265", "#f5d07f", "#503634", "#6f4643"]},
       {"id": 3, "name": "Медь",   "name_en": "Copper", "colors": ["#91751e", "#ae7925", "#b99346", "#e5bd70", "#414a25", "#5b601c"]},
-      {"id": 4, "name": "кость",  "name_en": "Bone",   "colors": ["#ac9b87", "#bcad99", "#c7bbab", "#dcd8d2", "#786053", "#927966"]}
+      {"id": 4, "name": "кость",  "name_en": "Bone",   "colors": ["#ac9b87", "#bcad99", "#c7bbab", "#dcd8d2", "#786053", "#927966"]},
+      {"id": 5, "name": "Старый", "name_en": "Old",    "colors": ["#6f4a50", "#7e5656", "#906967", "#aa8481", "#3e2e32", "#553b41"]}
     ]
   },
 
@@ -398,7 +399,8 @@
     "reference_h":       ["#482E2A", "#4E362E", "#604636", "#795741", "#2E201E", "#402926"],
     "items": [
       {"id": 1, "name": "Образец", "name_en": "Sample", "colors": ["#743f28", "#894e35", "#a55c3d", "#bb6641", "#4d2d1f", "#5d3321"]},
-      {"id": 2, "name": "Образец", "name_en": "Sample", "colors": ["#474b5e", "#5e6277", "#6e738c", "#83889c", "#2a2b36", "#383a4b"]}
+      {"id": 2, "name": "Образец", "name_en": "Sample", "colors": ["#474b5e", "#5e6277", "#6e738c", "#83889c", "#2a2b36", "#383a4b"]},
+      {"id": 3, "name": "Образец", "name_en": "Sample", "colors": ["#4e3c31", "#5f4633", "#7f5e3d", "#956c41", "#2e2724", "#3d312c"]}
     ]
   },
 
@@ -433,7 +435,6 @@
     "y": 0,
     "layers": {
       "beard_back":   "beard_back_{beard:2}.png",
-      "beard_medium": "beard_medium_{beard:2}.png",
       "beard_front":  "beard_front_{beard:2}.png"
     },
     "items": [
@@ -670,6 +671,7 @@
   "helmet": {
     "x": -30,
     "y": 0,
+    "helmet_mask":   "helmet_mask_{helmet:3}.png",
     "layers": {
       "helmet_back":   "helmet_back_{helmet:3}.png",
       "helmet_medium": "helmet_medium_{helmet:3}.png",
@@ -708,37 +710,37 @@
       {"id": 29, "name": "29",                               "name_en": "29",                            "tags": ["closetop", "colors_ab"]},
       {"id": 30, "name": "30",                               "name_en": "30",                            "tags": ["closetop", "colors_ag"]},
       {"id": 31, "name": "31",                               "name_en": "31",                            "tags": ["closetop", "colors_a"]},
-      {"id": 32, "name": "Капюшон",                          "name_en": "Hood",                          "tags": ["closetop", "fullhead", "hidebeardheight", "colors_ag"]},
-      {"id": 33, "name": "Ближневосточный платок",           "name_en": "Middle Eastern headscarf",      "tags": ["closetop", "fullhead", "hidebeardheight", "colors_a"]},
+      {"id": 32, "name": "Капюшон",                          "name_en": "Hood",                          "tags": ["closetop", "fullhead", "colors_ag"]},
+      {"id": 33, "name": "Ближневосточный платок",           "name_en": "Middle Eastern headscarf",      "tags": ["closetop", "fullhead", "colors_a"]},
       {"id": 34, "name": "Шляпа-Цветочек",                   "name_en": "Flower hat",                    "tags": ["closetop", "colors_ab"]},
       {"id": 35, "name": "Широкополая шляпа",                "name_en": "Wide-brimmed hat",              "tags": ["closetop", "colors_a"]},
       {"id": 36, "name": "Чайник",                           "name_en": "Kettle",                        "tags": ["closetop", "colors_f"]},
-      {"id": 37, "name": "Набитый подшлемник",               "name_en": "Padded arming cap",             "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_ah"]},
-      {"id": 38, "name": "Подшлемник стёганый",              "name_en": "Quilted arming cap",            "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_ah"]},
-      {"id": 39, "name": "Трёхцветный подшлемник",           "name_en": "Tricolour arming cap",          "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_abc"]},
-      {"id": 40, "name": "Кольчужный койф",                  "name_en": "Mail coif",                     "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_af"]},
-      {"id": 41, "name": "Кольчуга с кольчужным забралом",   "name_en": "Mail coif with ventail",        "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_fh"]},
-      {"id": 42, "name": "Кольчуга с ушами",                 "name_en": "Eared mail coif",               "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_fgh"]},
-      {"id": 43, "name": "Норманский с кольчугой",           "name_en": "Norman helmet with mail",       "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_bfgh"]},
-      {"id": 44, "name": "Норманский шлем с подшлемником",   "name_en": "Norman helmet with arming cap", "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_abgh"]},
-      {"id": 45, "name": "Тюркский шлем",                    "name_en": "Turkic helmet",                 "tags": ["closetop", "fullhead", "hidebeardwidth", "colors_afg"]},
-      {"id": 46, "name": "Славянский шлем",                  "name_en": "Slavic helmet",                 "tags": ["closetop", "fullhead", "hidebeardwidth", "colors_afg"]},
-      {"id": 47, "name": "Шапель с кольчугой и тканью",      "name_en": "Kettle hat with mail and cloth","tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_abfgh"]},
-      {"id": 48, "name": "Шапель с кольчужным капюшоном",    "name_en": "Kettle hat with mail coif",     "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_abcfgh"]},
+      {"id": 37, "name": "Набитый подшлемник",               "name_en": "Padded arming cap",             "tags": ["closetop", "fullhead", "colors_ah"]},
+      {"id": 38, "name": "Подшлемник стёганый",              "name_en": "Quilted arming cap",            "tags": ["closetop", "fullhead", "colors_ah"]},
+      {"id": 39, "name": "Трёхцветный подшлемник",           "name_en": "Tricolour arming cap",          "tags": ["closetop", "fullhead", "colors_abc"]},
+      {"id": 40, "name": "Кольчужный койф",                  "name_en": "Mail coif",                     "tags": ["closetop", "fullhead", "colors_af"]},
+      {"id": 41, "name": "Кольчуга с кольчужным забралом",   "name_en": "Mail coif with ventail",        "tags": ["closetop", "fullhead", "colors_fh"]},
+      {"id": 42, "name": "Кольчуга с ушами",                 "name_en": "Eared mail coif",               "tags": ["closetop", "fullhead", "colors_fgh"]},
+      {"id": 43, "name": "Норманский с кольчугой",           "name_en": "Norman helmet with mail",       "tags": ["closetop", "fullhead", "colors_bfgh"]},
+      {"id": 44, "name": "Норманский шлем с подшлемником",   "name_en": "Norman helmet with arming cap", "tags": ["closetop", "fullhead", "colors_abgh"]},
+      {"id": 45, "name": "Тюркский шлем",                    "name_en": "Turkic helmet",                 "tags": ["closetop", "fullhead", "colors_afg"]},
+      {"id": 46, "name": "Славянский шлем",                  "name_en": "Slavic helmet",                 "tags": ["closetop", "fullhead", "colors_afg"]},
+      {"id": 47, "name": "Шапель с кольчугой и тканью",      "name_en": "Kettle hat with mail and cloth","tags": ["closetop", "fullhead", "colors_abfgh"]},
+      {"id": 48, "name": "Шапель с кольчужным капюшоном",    "name_en": "Kettle hat with mail coif",     "tags": ["closetop", "fullhead", "colors_abcfgh"]},
       {"id": 49, "name": "Волчья накидка",                   "name_en": "Wolf pelt cloak",               "tags": ["closetop", "fullhead", "colors_defh"]},
-      {"id": 50, "name": "Бацинет с кольчугой",              "name_en": "Bascinet with mail",            "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_afgh"]},
-      {"id": 51, "name": "Раскрашенный норманский шлем",     "name_en": "Painted Norman helmet",         "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_abcfh"]},
-      {"id": 52, "name": "Шапель с вырезами",                "name_en": "Kettle hat with cutouts",       "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_afgh"]},
-      {"id": 53, "name": "Корона с серьгами",                "name_en": "Crown with earrings",           "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_afg"]},
-      {"id": 54, "name": "Корона с камнем под платком",      "name_en": "Jeweled crown under a veil",    "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_abg"]},
+      {"id": 50, "name": "Бацинет с кольчугой",              "name_en": "Bascinet with mail",            "tags": ["closetop", "fullhead", "colors_afgh"]},
+      {"id": 51, "name": "Раскрашенный норманский шлем",     "name_en": "Painted Norman helmet",         "tags": ["closetop", "fullhead", "colors_abcfh"]},
+      {"id": 52, "name": "Шапель с вырезами",                "name_en": "Kettle hat with cutouts",       "tags": ["closetop", "fullhead", "colors_afgh"]},
+      {"id": 53, "name": "Корона с серьгами",                "name_en": "Crown with earrings",           "tags": ["closetop", "fullhead", "colors_afg"]},
+      {"id": 54, "name": "Корона с камнем под платком",      "name_en": "Jeweled crown under a veil",    "tags": ["closetop", "fullhead", "colors_abg"]},
       {"id": 55, "name": "Широкополая соломенная шляпа",     "name_en": "Wide-brimmed straw hat",        "tags": ["closetop", "fullhead", "colors_ae"]},
-      {"id": 56, "name": "Свечной шлем",                     "name_en": "Candle helmet",                 "tags": ["closetop", "fullhead", "hidebeardheight", "colors_aef"]},
-      {"id": 57, "name": "57",                               "name_en": "57",                            "tags": ["closetop", "fullhead", "hidebeardwidth", "colors_abfg"]},
-      {"id": 58, "name": "Турнирный шлем",                   "name_en": "Tournament helmet",             "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "noface", "colors_f"]},
-      {"id": 59, "name": "Бацинет Хунсгугель",               "name_en": "Hounskull bascinet",            "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "noface", "colors_fgh"]},
-      {"id": 60, "name": "Бацинет Зиттен",                   "name_en": "Sitten bascinet",               "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "noface", "colors_fgh"]},
+      {"id": 56, "name": "Свечной шлем",                     "name_en": "Candle helmet",                 "tags": ["closetop", "fullhead", "colors_aef"]},
+      {"id": 57, "name": "57",                               "name_en": "57",                            "tags": ["closetop", "fullhead", "colors_abfg"]},
+      {"id": 58, "name": "Турнирный шлем",                   "name_en": "Tournament helmet",             "tags": ["closetop", "fullhead", "noface", "colors_f"]},
+      {"id": 59, "name": "Бацинет Хунсгугель",               "name_en": "Hounskull bascinet",            "tags": ["closetop", "fullhead", "noface", "colors_fgh"]},
+      {"id": 60, "name": "Бацинет Зиттен",                   "name_en": "Sitten bascinet",               "tags": ["closetop", "fullhead", "noface", "colors_fgh"]},
       {"id": 61, "name": "Высокий брыль",                    "name_en": "Tall bryl hat",                 "tags": ["closetop", "fullhead", "colors_ae"]},
-      {"id": 62, "name": "Плоский шапель",                   "name_en": "Flat Kettle",                   "tags": ["closetop", "fullhead", "hidebeardheight", "hidebeardwidth", "colors_abfgh"]}
+      {"id": 62, "name": "Плоский шапель",                   "name_en": "Flat Kettle",                   "tags": ["closetop", "fullhead", "colors_abfgh"]}
     ]
   },
 
@@ -865,7 +867,7 @@
       {"id": 14, "name": "Запорожец",       "name_en": "Cossack",       "path": "tache_14.png", "tache_back": null, "tags": [""]},
       {"id": 15, "name": "Морж",            "name_en": "Walrus",        "path": "tache_15.png", "tache_back": null, "tags": [""]},
       {"id": 16, "name": "Халк Хоган",      "name_en": "Hulk Hogan",    "path": "tache_16.png", "tache_back": null, "tags": [""]},
-      {"id": 17, "name": "пропуск",         "name_en": "Skip",          "path": "tache_17.png", "tache_back": null, "tags": ["mouth_factor"]},
+      {"id": 17, "name": "пропуск",         "name_en": "Skip",          "path": "tache_17.png", "tache_back": null, "tags": ["mouth_factor", "maskcut"]},
       {"id": 18, "name": "Доктор Работник", "name_en": "Dr. Robotnik",  "path": "tache_18.png", "tache_back": null, "tags": [""]},
       {"id": 19, "name": "19",              "name_en": "19",            "path": "tache_19.png", "tache_back": null, "tags": [""]},
       {"id": 20, "name": "20",              "name_en": "20",            "path": "tache_20.png", "tache_back": null, "tags": [""]},
@@ -1034,20 +1036,20 @@
       "dress_chest":            "dress_chest_{dress:3}_{size}.png"
     },
     "items": [
-      {"id":  0, "name": "Голый",                    "name_en": "No outfit",                                "tags": ["chest_open", "colors_none"]},
-      {"id":  1, "name": "Базовый",                  "name_en": "Basic",                                    "tags": ["chest_close", "colors_ahj"]},
-      {"id":  2, "name": "Кольчуга",                 "name_en": "Chainmail",     "gloves": 1,               "tags": ["chest_close", "colors_abghj"]},
-      {"id":  3, "name": "Подпоясанный кушаком",     "name_en": "Sashed outfit", "sleeves": 1, "gloves": 1, "tags": ["chest_close", "colors_abgj"]},
-      {"id":  4, "name": "Халат поверх",             "name_en": "Outer robe",    "gloves": 1,               "tags": ["chest_close", "colors_abcghj"]},
-      {"id":  5, "name": "Запашной халат",           "name_en": "Wrap robe",     "sleeves": 1,              "tags": ["chest_close", "colors_abcgj"]},
-      {"id":  6, "name": "Кафтан с разговорами",     "name_en": "Frogged kaftan","gloves": 1,               "tags": ["chest_close", "colors_abcghj"]},
-      {"id":  7, "name": "Юбка с меховым подкладом", "name_en": "Fur-lined skirt",                          "tags": ["chest_open", "colors_abegj"]},
-      {"id":  8, "name": "Кольчуга с акетоном",      "name_en": "",              "gloves": 1,               "tags": ["chest_close", "colors_abcghjk"]},
-      {"id":  9, "name": "Хауберг",                  "name_en": "",              "sleeves": 8, "gloves": 8, "tags": ["chest_close", "colors_aghijk"]},
-      {"id": 10, "name": "Кожаный пиджак",           "name_en": "",              "gloves": 1,               "tags": ["chest_close", "colors_abgijk"]},
-      {"id": 11, "name": "Акетон",                   "name_en": "",              "gloves": 1,               "tags": ["chest_close", "colors_abcjk"]},
-      {"id": 12, "name": "Кираса на дублете",        "name_en": "",              "gloves": 1,               "tags": ["chest_none", ""]},
-      {"id": 13, "name": "Кираса с кольчугой",       "name_en": "",              "sleeves": 2, "gloves": 1, "tags": ["chest_none", ""]}
+      {"id":  0, "name": "Голый",                    "name_en": "No outfit",                                      "tags": ["chest_open", "colors_none"]},
+      {"id":  1, "name": "Базовый",                  "name_en": "Basic",                                          "tags": ["chest_close", "colors_ahj"]},
+      {"id":  2, "name": "Кольчуга",                 "name_en": "Chainmail",       "gloves":   1,                 "tags": ["chest_close", "colors_abghj"]},
+      {"id":  3, "name": "Подпоясанный кушаком",     "name_en": "Sashed outfit",   "sleeves":  1, "gloves":  1,   "tags": ["chest_close", "colors_abgj"]},
+      {"id":  4, "name": "Халат поверх",             "name_en": "Outer robe",      "gloves":   1,                 "tags": ["chest_close", "colors_abcghj"]},
+      {"id":  5, "name": "Запашной халат",           "name_en": "Wrap robe",       "sleeves":  1,                 "tags": ["chest_close", "colors_abcgj"]},
+      {"id":  6, "name": "Кафтан с разговорами",     "name_en": "Frogged kaftan",  "gloves":   1,                 "tags": ["chest_close", "colors_abcghj"]},
+      {"id":  7, "name": "Юбка с меховым подкладом", "name_en": "Fur-lined skirt",                                "tags": ["chest_open", "colors_abegj"]},
+      {"id":  8, "name": "Кольчуга с акетоном",      "name_en": "",                "gloves":   1,                 "tags": ["chest_close", "colors_abcghjk"]},
+      {"id":  9, "name": "Хауберг",                  "name_en": "",                "sleeves":  8, "gloves":  8,   "tags": ["chest_close", "colors_aghijk"]},
+      {"id": 10, "name": "Кожаный пиджак",           "name_en": "",                "gloves":   1,                 "tags": ["chest_close", "colors_abgijk"]},
+      {"id": 11, "name": "Акетон",                   "name_en": "",                "gloves":   1,                 "tags": ["chest_close", "colors_abcjk"]},
+      {"id": 12, "name": "Кираса на дублете",        "name_en": "",                "gloves":   1,                 "tags": ["chest_none", "colors_aghjk"]},
+      {"id": 13, "name": "Кираса с кольчугой",       "name_en": "",                "sleeves":  2, "gloves":  1,   "tags": ["chest_none", "colors_abghijk"]}
     ]
   },
 

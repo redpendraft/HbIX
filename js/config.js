@@ -98,7 +98,7 @@ const Config = (function () {
             field: 'head',
             layers: [
                 'hair_tail', 'hair_helmet', 'skull', 'hair_back', 'ear_back', 'ear', 'jaw_back',
-                'beard_back', 'jaw_cheek', 'jaw_chin', 'stubble', 'beard_medium', 'earring', 'brow_back', 'iris',
+                'beard_back', 'jaw_cheek', 'jaw_chin', 'stubble', 'earring', 'brow_back', 'iris',
                 'eyes', 'brow_front', 'nose_back', 'tache_back', 'mouth_back', 'facemark_back', 'decor_back', 'beard_front', 'hair_side',
                 'teeth', 'mouth_front', 'tache', 'nose_front', 'facemark_front', 'decor_front', 'hair_front', 'earring_front'
             ]
@@ -163,7 +163,6 @@ const Config = (function () {
 
             'earring_front', 'brow_back', 'iris',
             'eyes', 'brow_front', 'nose_back', 'tache_back', 'mouth_back', 'facemark_back', 'decor_back',
-            'beard_medium',
             'beard_front', 'hair_side',
             'teeth', 'mouth_front',
             'dress_armright_back', 'pose_right', 'dress_armright', 'dress_front',
@@ -248,7 +247,6 @@ const Config = (function () {
         // Дополнительные слои берут путь из своего поля в категории.
         // Пустое поле скрывает слой, даже если у элемента есть основной path.
         layerCategory: {
-            beard_medium: 'beard',
             tache_back: 'tache',
             earring_front: 'earring'
         },
@@ -261,8 +259,6 @@ const Config = (function () {
         hideRules: [
             { layers: ['hair_front', 'hair_helmet'], whenCategory: 'helmet', hasTag: 'closetop' },
             { layers: ['ear', 'hair_tail', 'hair_back', 'hair_side'], whenCategory: 'helmet', hasTag: 'fullhead' },
-            { layers: ['beard_back'], whenCategory: 'helmet', hasTag: 'hidebeardwidth' },
-            { layers: ['beard_medium'], whenCategory: 'helmet', hasTag: 'hidebeardheight' },
             { layers: ['beard_front', 'tache', 'earring', 'ear_back', 'earring_front', 'decor_back', 'decor_front'], whenCategory: 'helmet', hasTag: 'noface' }
         ],
 
